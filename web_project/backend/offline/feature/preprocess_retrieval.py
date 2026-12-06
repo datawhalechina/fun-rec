@@ -189,7 +189,7 @@ def generate_train_eval_samples(
             # 训练集物品特征
             for col in item_columns:
                 train_data_dict["hist_" + col].append(add_padding(grouped_feats[col].tolist()[:i], padding_value, max_hist_seq_len))
-                train_data_dict[col].append(add_padding(grouped_feats[col].tolist()[i], padding_value, max_hist_seq_len))
+                train_data_dict[col].append(add_padding(grouped_feats[col].tolist()[i], padding_value, max_feat_seq_len))
 
     # 转换为 numpy 数组
     print("转换为 numpy 数组...")
