@@ -27,7 +27,7 @@ ingest-to-redis:
 
 index-movies-to-elasticsearch:
 	# 索引电影到 Elasticsearch
-	uv run scripts/index_movies_elasticsearch.py
+	uv run scripts/index_movies_elasticsearch.py --recreate-index
 
 ingest-data-to-database:
 	# 将数据导入数据库

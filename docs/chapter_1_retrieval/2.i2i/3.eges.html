@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     
-    <title>2.2.3. EGES：用属性信息增强序列 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+    <title>1.2.3. 增强图嵌入模型：用属性信息增强序列 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/sphinx_materialdesign_theme.css" type="text/css" />
@@ -18,6 +18,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
     <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
     <script src="../../_static/jquery.js"></script>
     <script src="../../_static/underscore.js"></script>
@@ -28,17 +29,17 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="2.2.4. Airbnb：将业务目标融入序列" href="4.airbnb.html" />
-    <link rel="prev" title="2.2.2. Item2Vec：最直接的迁移" href="2.item2vec.html" /> 
+    <link rel="next" title="1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列" href="4.airbnb.html" />
+    <link rel="prev" title="1.2.2. Item2Vec 模型：最直接的迁移" href="2.item2vec.html" /> 
   </head>
 <body>
     <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
     <div class="mdl-layout__header-row">
         
         <nav class="mdl-navigation breadcrumb">
-            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">2. </span>快速候选召回</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link" href="index.html"><span class="section-number">2.2. </span>I2I召回</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link is-active"><span class="section-number">2.2.3. </span>EGES：用属性信息增强序列</a>
+            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">1. </span>快速候选召回</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">1.2. </span>I2I 召回算法</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">1.2.3. </span>增强图嵌入模型：用属性信息增强序列</a>
         </nav>
         <div class="mdl-layout-spacer"></div>
         <nav class="mdl-navigation">
@@ -59,14 +60,6 @@
       </div>
 </form>
         
-<a id="button-show-source"
-    class="mdl-button mdl-js-button mdl-button--icon"
-    href="../../_sources/chapter_1_retrieval/2.i2i/3.eges.rst.txt" rel="nofollow">
-  <i class="material-icons">code</i>
-</a>
-<div class="mdl-tooltip" data-mdl-for="button-show-source">
-Show Source
-</div>
         </nav>
     </div>
     <div class="mdl-layout__header-row header-links">
@@ -102,119 +95,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 快速候选召回</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">1. 快速候选召回</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.2. I2I召回</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">1.2. I2I 召回算法</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -248,119 +232,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 快速候选召回</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">1. 快速候选召回</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.2. I2I召回</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">1.2. I2I 召回算法</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -377,104 +352,103 @@ Show Source
     <div class="document">
         <div class="page-content" role="main">
         
-  <section id="eges">
-<h1><span class="section-number">2.2.3. </span>EGES：用属性信息增强序列<a class="headerlink" href="#eges" title="Permalink to this heading">¶</a></h1>
-<p>Item2Vec虽然验证了序列建模在推荐系统中的可行性，但其简单的设计也带来了明显的局限性。首先，将用户交互历史简单视为无序集合，忽略了时序信息可能丢失重要的用户行为模式。其次，对于新上架的物品由于缺乏用户交互历史，Item2Vec无法生成有意义的向量表示。</p>
-<p>EGES（Enhanced Graph Embedding with Side Information）
-<span id="id1">(<a class="reference internal" href="../../chapter_references/references.html#id30" title="Wang, J., Huang, P., Zhao, H., Zhang, Z., Zhao, B., &amp; Lee, D. L. (2018). Billion-scale commodity embedding for e-commerce recommendation in alibaba. Proceedings of the 24th ACM SIGKDD international conference on knowledge discovery &amp; data mining (pp. 839–848).">Wang <em>et al.</em>, 2018</a>)</span>
-正是为了解决这些核心挑战而提出的。该方法通过两个关键创新来改进传统的序列建模：一是基于会话构建更精细的商品关系图来更好地反映用户行为模式，二是融合商品的辅助信息来解决冷启动问题。</p>
-<section id="id2">
-<h2><span class="section-number">2.2.3.1. </span>构建商品关系图<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h2>
-<p>EGES的第一个创新是将物品序列的概念从简单的用户交互扩展为更精细的会话级序列。考虑到用户行为的复杂性和计算效率，研究者设置了一小时的时间窗口，只选择窗口内的用户行为构建商品关系图。</p>
-<p>具体构建过程如图所示：当两个商品在同一会话（时间窗口内）的用户行为序列中连续出现时，在它们之间建立一条有向边，边的权重等于这种商品转移模式在所有用户行为历史中出现的频率。相比于传统方法将整个用户历史视为一个序列，这种基于会话的图构建方法能够更准确地捕捉用户在特定时间段内的连续兴趣转移模式。</p>
-<figure class="align-default" id="id5">
-<span id="eges-item-graph"></span><a class="reference internal image-reference" href="../../_images/eges_item_graph.png"><img alt="../../_images/eges_item_graph.png" src="../../_images/eges_item_graph.png" style="width: 500px;" /></a>
-<figcaption>
-<p><span class="caption-number">图2.2.2 </span><span class="caption-text">商品图构建过程</span><a class="headerlink" href="#id5" title="Permalink to this image">¶</a></p>
-</figcaption>
-</figure>
-<p>在构建好的商品图上，EGES采用带权随机游走策略生成训练序列。从一个节点出发，转移概率由边权重决定：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-0">
-<span class="eqno">(2.2.4)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-0" title="Permalink to this equation">¶</a></span>\[\begin{split}P(v_j|v_i) = \begin{cases}
-\frac{M_{ij}}{\sum_{j=1}^{|N_+(v_i)|}M_{ij}} &amp; \text{if } v_j \in N_+(v_i) \\
-0 &amp; \text{if } e_{ij} \notin E
-\end{cases}\end{split}\]</div>
-<p>其中<span class="math notranslate nohighlight">\(M_{ij}\)</span>表示节点<span class="math notranslate nohighlight">\(v_i\)</span>到节点<span class="math notranslate nohighlight">\(v_j\)</span>的边权重，<span class="math notranslate nohighlight">\(N_+(v_i)\)</span>表示节点<span class="math notranslate nohighlight">\(v_i\)</span>的邻居集合。通过这种随机游走过程，可以生成大量的商品序列用于后续的Embedding学习。</p>
-</section>
+  <section id="id1">
+<h1><span class="section-number">1.2.3. </span>增强图嵌入模型：用属性信息增强序列<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h1>
+<p>Item2Vec
+模型虽然验证了序列建模在推荐系统中的可行性，但其简单的设计也带来了明显的局限性。首先，将用户交互历史简单视为无序集合，忽略了时序信息可能丢失重要的用户行为模式。其次，对于新上架的物品，由于缺乏用户交互历史，Item2Vec
+模型无法生成有意义的向量表示。</p>
+<p>增强图嵌入模型（Enhanced Graph Embedding with Side Information，EGES）<span id="id2"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id30" title="Wang J, Huang P, Zhao H, et al. Billion-scale commodity embedding for e-commerce recommendation in Alibaba[C]//Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining, 2018: 839-848.">11</a>]</sup></span>正是为了应对这些核心挑战而提出的。该模型通过两个关键创新来改进传统的序列建模：一是基于会话构建更精细的商品关系图来更好地反映用户行为模式，二是融合商品的辅助信息来解决冷启动问题。</p>
 <section id="id3">
-<h2><span class="section-number">2.2.3.2. </span>融合辅助信息解决稀疏性问题<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h2>
-<p>基于上述商品图和随机游走策略，我们可以采用类似Word2Vec的方法学习商品的向量表示。然而，这种纯粹基于行为序列的方法面临一个关键挑战：对于用户交互稀少的商品，由于缺乏足够的共现信息，很难学习到高质量的Embedding表示。</p>
-<p>为了解决这种稀疏性问题，EGES方法的第二个创新是引入商品的辅助信息（如类别、品牌、价格区间等）来增强商品的向量表示。</p>
-<p>GES的核心思想是将商品本身的Embedding与其各种属性的Embedding进行平均聚合：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-1">
-<span class="eqno">(2.2.5)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-1" title="Permalink to this equation">¶</a></span>\[H_v=\frac{1}{n+1} \sum_{s=0}^n{W_v^s}\]</div>
-<p>其中<span class="math notranslate nohighlight">\(W_v^s\)</span>表示商品<span class="math notranslate nohighlight">\(v\)</span>的第<span class="math notranslate nohighlight">\(s\)</span>种属性的向量表示，<span class="math notranslate nohighlight">\(W_v^0\)</span>表示商品ID的向量表示。这种方法虽然有效缓解了稀疏性问题，但存在一个明显的局限：它假设所有类型的辅助信息对商品表示的贡献是相等的，这显然不符合实际情况。</p>
-<p><strong>EGES的核心创新</strong>在于认识到不同类型的辅助信息应该有不同的重要性。对于手机，品牌可能比价格更重要；对于日用品，价格可能比品牌更关键。</p>
+<h2><span class="section-number">1.2.3.1. </span>构建商品关系图<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h2>
+<p>EGES
+模型的第一个创新是将物品序列的概念从简单的用户交互扩展为更精细的会话级序列。考虑到用户行为的复杂性和计算效率，研究者设置了一小时的时间窗口，只选择窗口内的用户行为构建商品关系图。</p>
+<p><a class="reference internal" href="#eges-item-graph"><span class="std std-numref">图1.2.2</span></a>
+展示了从原始用户行为到训练序列的完整流程。图中 (a)
+是三位用户按时间排列的行为序列，虚线处是会话切分点；(b)
+是由商品节点和有向边组成的商品关系图，边权重表示某一商品转移在所有会话中出现的频率，本例中每种转移只出现一次，各边权重均为
+1，图中从略；(c) 是在关系图上做带权随机游走生成的训练序列。</p>
 <figure class="align-default" id="id6">
-<span id="eges-model"></span><a class="reference internal image-reference" href="../../_images/eges_model.png"><img alt="../../_images/eges_model.png" src="../../_images/eges_model.png" style="width: 400px;" /></a>
+<span id="eges-item-graph"></span><a class="reference internal image-reference" href="../../_images/1-2-3-eges_item_graph.svg"><img alt="../../_images/1-2-3-eges_item_graph.svg" src="../../_images/1-2-3-eges_item_graph.svg" width="490px" /></a>
 <figcaption>
-<p><span class="caption-number">图2.2.3 </span><span class="caption-text">EGES模型架构</span><a class="headerlink" href="#id6" title="Permalink to this image">¶</a></p>
+<p><span class="caption-number">图1.2.2 </span><span class="caption-text">商品关系图的构建与随机游走</span><a class="headerlink" href="#id6" title="Permalink to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>对于具有<span class="math notranslate nohighlight">\(n\)</span>种辅助信息的商品<span class="math notranslate nohighlight">\(v\)</span>，EGES为其维护<span class="math notranslate nohighlight">\(n+1\)</span>个向量表示：一个商品ID的向量表示，以及<span class="math notranslate nohighlight">\(n\)</span>个属性的向量表示。商品的最终向量表示通过加权聚合得到：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-2">
-<span class="eqno">(2.2.6)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-2" title="Permalink to this equation">¶</a></span>\[H_v = \frac{\sum_{j=0}^n e^{a_v^j} W_v^j}{\sum_{j=0}^n e^{a_v^j}}\]</div>
-<p>其中<span class="math notranslate nohighlight">\(a_v^j\)</span>是可学习的权重参数。这种设计的精妙之处在于，不同类型的辅助信息对不同商品的重要性是不同的——对于手机，品牌可能比价格更重要；对于日用品，价格可能比品牌更关键。</p>
+<p>从 <a class="reference internal" href="#eges-item-graph"><span class="std std-numref">图1.2.2</span></a>
+可以看到，系统首先按会话切分每位用户的行为序列，再在同一会话中连续出现的商品对之间建立一条有向边，边的权重等于该转移模式在所有用户行为历史中出现的频率。相比于传统方法将整个用户历史视为一个序列，这种基于会话的图构建方法能够更准确地捕捉用户在特定时间段内的连续兴趣转移模式。</p>
+<p>在构建好的商品关系图上，EGES
+模型采用带权随机游走策略生成训练序列。从一个节点出发，转移概率由边权重决定。</p>
+<div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-0">
+<span class="eqno">(1.2.4)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-0" title="Permalink to this equation">¶</a></span>\[\begin{split}P(v_j \mid v_i) = \begin{cases}
+\dfrac{M_{ij}}{\sum_{k \in \mathcal{N}_+(v_i)} M_{ik}} &amp; \text{if } v_j \in \mathcal{N}_+(v_i) \\
+0 &amp; \text{otherwise}
+\end{cases}\end{split}\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(P(v_j\mid v_i)\)</span> 表示从商品节点 <span class="math notranslate nohighlight">\(v_i\)</span> 转移到商品节点
+<span class="math notranslate nohighlight">\(v_j\)</span> 的概率，<span class="math notranslate nohighlight">\(M_{ij}\)</span> 表示从节点 <span class="math notranslate nohighlight">\(v_i\)</span> 到节点
+<span class="math notranslate nohighlight">\(v_j\)</span> 的边权重，<span class="math notranslate nohighlight">\(\mathcal{N}_+(v_i)\)</span> 表示节点 <span class="math notranslate nohighlight">\(v_i\)</span>
+的出邻居集合。通过这种随机游走过程，可以生成大量的商品序列用于后续的嵌入向量学习。</p>
 </section>
 <section id="id4">
-<h2><span class="section-number">2.2.3.3. </span>代码实践<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h2>
-<p>EGES的核心在于商品特定注意力层（ItemSpecificAttentionLayer），它为每个商品学习一组特征权重：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">item_indices</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    参数:</span>
-<span class="sd">        inputs: 特征嵌入 [batch_size, n+1, emb_dim]</span>
-<span class="sd">        item_indices: 商品索引 [batch_size]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># 获取每个商品对应的权重参数 a_v^j</span>
-    <span class="n">batch_attention_weights</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attention_weights</span><span class="p">,</span> <span class="n">item_indices</span><span class="p">)</span>
-
-    <span class="c1"># 计算 e^(a_v^j)</span>
-    <span class="n">exp_attention</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">batch_attention_weights</span><span class="p">)</span>  <span class="c1"># [batch_size, n+1]</span>
-
-    <span class="c1"># 归一化权重: e^(a_v^j) / sum(e^(a_v^j))</span>
-    <span class="n">attention_sum</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">exp_attention</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">normalized_attention</span> <span class="o">=</span> <span class="n">exp_attention</span> <span class="o">/</span> <span class="n">attention_sum</span>
-
-    <span class="c1"># 应用权重到特征嵌入</span>
-    <span class="n">normalized_attention</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">normalized_attention</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">weighted_embedding</span> <span class="o">=</span> <span class="n">inputs</span> <span class="o">*</span> <span class="n">normalized_attention</span>  <span class="c1"># [batch_size, n+1, emb_dim]</span>
-
-    <span class="c1"># 求和得到最终的商品表示 H_v</span>
-    <span class="n">output</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">weighted_embedding</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># [batch_size, emb_dim]</span>
-
-    <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">normalized_attention</span>
-</pre></div>
-</div>
-<p>这里的<code class="docutils literal notranslate"><span class="pre">attention_weights</span></code>是一个形状为<span class="math notranslate nohighlight">\(|V| \times (n+1)\)</span>的参数矩阵，其中<span class="math notranslate nohighlight">\(|V|\)</span>是商品总数，<span class="math notranslate nohighlight">\(n+1\)</span>是特征数量（商品ID
-+
-<span class="math notranslate nohighlight">\(n\)</span>种辅助信息）。对于每个商品，模型会学习到一组特定的权重，自动发现哪些特征对该商品更重要。这种商品特定的注意力机制是EGES相比简单平均聚合的关键优势。</p>
-<p><strong>冷启动商品的处理</strong>：对于新上架且没有任何用户交互历史的商品，EGES提供了有效的冷启动解决方案。由于这类商品缺乏行为数据，无法通过随机游走生成训练序列，因此既不存在基于ID的向量表示，也没有经过训练的注意力权重参数<span class="math notranslate nohighlight">\(a_v^j\)</span>。</p>
-<p>在这种情况下，系统采用简单而有效的mean
-pooling策略：直接对该商品的所有辅助信息向量（类别、品牌、价格区间等）进行平均聚合来构建商品表示。虽然这种方法无法体现不同属性的差异化重要性，但能够有效利用商品的内容特征，从而支持基于向量相似度的商品召回（I2I召回）。</p>
-<p><strong>训练优化.</strong> EGES采用与Word2Vec类似的负采样策略，但损失函数经过了优化：</p>
+<h2><span class="section-number">1.2.3.2. </span>用融合辅助信息解决稀疏性问题<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h2>
+<p>基于上述商品关系图和随机游走策略，我们可以采用类似 Word2Vec
+模型的方法学习商品的向量表示。然而，这种纯粹基于行为序列的方法面临一个关键挑战：对于用户交互稀少的商品，由于缺乏足够的共现信息，很难学习到高质量的嵌入向量（embedding）。</p>
+<p>为了解决这种稀疏性问题，EGES
+模型的第二个创新是引入商品的辅助信息（如类别、品牌、价格区间等）来增强商品的向量表示。EGES
+模型在此之前有一个过渡版本，即图嵌入与侧信息模型（Graph Embedding with
+Side Information，GES）。GES
+对不同类型的属性一视同仁，直接把商品本身的嵌入向量与其各种属性的嵌入向量做平均聚合。</p>
+<div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-1">
+<span class="eqno">(1.2.5)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-1" title="Permalink to this equation">¶</a></span>\[\boldsymbol{H}_v = \frac{1}{n+1} \sum_{s=0}^n \boldsymbol{W}_v^s\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\boldsymbol{H}_v\)</span> 表示商品 <span class="math notranslate nohighlight">\(v\)</span>
+的聚合向量表示，<span class="math notranslate nohighlight">\(\boldsymbol{W}_v^0\)</span> 表示商品 <span class="math notranslate nohighlight">\(v\)</span> 的 ID
+向量表示，<span class="math notranslate nohighlight">\(\boldsymbol{W}_v^s\; (s=1,\ldots,n)\)</span> 表示商品
+<span class="math notranslate nohighlight">\(v\)</span> 在第 <span class="math notranslate nohighlight">\(s\)</span> 种属性上的向量表示，<span class="math notranslate nohighlight">\(n\)</span>
+表示辅助信息的类型数量。这种方法虽然有效缓解了稀疏性问题，但存在一个明显的局限：它假设所有类型的辅助信息对商品表示的作用是相等的，这显然不符合实际情况。</p>
+<p><strong>EGES
+模型的核心创新</strong>在于认识到不同类型的辅助信息应该有不同的重要性，因此在
+GES 模型的基础上引入了商品级别的注意力权重。 <a class="reference internal" href="#eges-model"><span class="std std-numref">图1.2.3</span></a>
+展示了 EGES 模型的整体架构。图中下方的特征 0 是商品 ID，特征 1～特征
+<span class="math notranslate nohighlight">\(n\)</span> 是类别、品牌、价格区间等 <span class="math notranslate nohighlight">\(n\)</span>
+种辅助信息，它们各自从稀疏特征映射为一个稠密嵌入，上方的注意力权重负责为这些向量分配不同的重要性，最后加权汇总为商品的最终表示。</p>
+<figure class="align-default" id="id7">
+<span id="eges-model"></span><a class="reference internal image-reference" href="../../_images/1-2-3-eges_model.svg"><img alt="../../_images/1-2-3-eges_model.svg" src="../../_images/1-2-3-eges_model.svg" width="470px" /></a>
+<figcaption>
+<p><span class="caption-number">图1.2.3 </span><span class="caption-text">EGES 模型架构</span><a class="headerlink" href="#id7" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>从 <a class="reference internal" href="#eges-model"><span class="std std-numref">图1.2.3</span></a> 可以看到，对于具有 <span class="math notranslate nohighlight">\(n\)</span> 种辅助信息的商品
+<span class="math notranslate nohighlight">\(v\)</span>，EGES 模型为其维护 <span class="math notranslate nohighlight">\(n+1\)</span> 个向量表示（一个商品 ID
+向量加上 <span class="math notranslate nohighlight">\(n\)</span> 个属性向量），并通过一组可学习的权重
+<span class="math notranslate nohighlight">\(a_v^0, a_v^1, \ldots, a_v^n\)</span> 对它们做加权聚合。</p>
+<div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-2">
+<span class="eqno">(1.2.6)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-2" title="Permalink to this equation">¶</a></span>\[\boldsymbol{H}_v = \frac{\sum_{j=0}^n e^{a_v^j} \boldsymbol{W}_v^j}{\sum_{j=0}^n e^{a_v^j}}\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\boldsymbol{H}_v\)</span> 表示商品 <span class="math notranslate nohighlight">\(v\)</span>
+的最终聚合向量，<span class="math notranslate nohighlight">\(\boldsymbol{W}_v^j\)</span> 表示商品 <span class="math notranslate nohighlight">\(v\)</span> 在第
+<span class="math notranslate nohighlight">\(j\)</span> 种特征上的向量表示，<span class="math notranslate nohighlight">\(a_v^j\)</span> 是商品 <span class="math notranslate nohighlight">\(v\)</span> 在第
+<span class="math notranslate nohighlight">\(j\)</span> 种特征上的可学习权重（<span class="math notranslate nohighlight">\(j=0\)</span> 对应商品
+ID）。这一加权机制的关键在于，不同类型的辅助信息对不同商品的重要性是不同的：对手机这类强品牌商品而言，品牌信息往往比价格区间更能解释用户选择；对日用品这类价格敏感商品而言，价格区间可能比品牌更关键。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">1.2.3.3. </span>新商品的冷启动与训练目标<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h2>
+<p>对于新上架且没有任何用户交互历史的商品，EGES
+模型提供了有效的冷启动解决方案。由于这类商品缺乏行为数据，无法通过随机游走生成训练序列，因此既不存在基于
+ID 的向量表示，也没有经过训练的注意力权重参数 <span class="math notranslate nohighlight">\(a_v^j\)</span>。</p>
+<p>在这种情况下，系统采用简单而有效的平均池化（mean
+pooling）策略：直接对该商品的所有辅助信息向量（类别、品牌、价格区间等）进行平均聚合来构建商品表示。虽然这种方法无法体现不同属性的差异化重要性，但能够有效利用商品的内容特征，从而支持基于向量相似度的商品召回（I2I
+召回算法）。</p>
+<p>此处，EGES 模型采用与 Word2Vec
+模型类似的负采样策略，将多分类问题转化为二分类，损失函数如下所示。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-2-i2i-3-eges-3">
-<span class="eqno">(2.2.7)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-3" title="Permalink to this equation">¶</a></span>\[L(v,u,y) = -[y\log(\sigma(H_v^TZ_u)) + (1-y)\log(1-\sigma(H_v^TZ_u))]\]</div>
-<p>其中<span class="math notranslate nohighlight">\(y\)</span>是标签（1表示正样本，0表示负样本），<span class="math notranslate nohighlight">\(H_v\)</span>是商品<span class="math notranslate nohighlight">\(v\)</span>的向量表示，<span class="math notranslate nohighlight">\(Z_u\)</span>是上下文节点<span class="math notranslate nohighlight">\(u\)</span>的向量表示。</p>
+<span class="eqno">(1.2.7)<a class="headerlink" href="#equation-chapter-1-retrieval-2-i2i-3-eges-3" title="Permalink to this equation">¶</a></span>\[\mathcal{L}(v, u, y) = -\big[ y \log \sigma(\boldsymbol{H}_v^\top \boldsymbol{Z}_u) + (1 - y) \log \big(1 - \sigma(\boldsymbol{H}_v^\top \boldsymbol{Z}_u)\big) \big]\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\mathcal{L}(v,u,y)\)</span> 表示样本 <span class="math notranslate nohighlight">\((v,u)\)</span>
+的二分类损失，<span class="math notranslate nohighlight">\(y\)</span> 是标签（1 表示正样本，0
+表示负样本），<span class="math notranslate nohighlight">\(\boldsymbol{H}_v\)</span> 是商品 <span class="math notranslate nohighlight">\(v\)</span>
+的聚合向量表示，<span class="math notranslate nohighlight">\(\boldsymbol{Z}_u\)</span> 是上下文节点 <span class="math notranslate nohighlight">\(u\)</span>
+的向量表示，<span class="math notranslate nohighlight">\(\sigma(\cdot)\)</span> 是 Sigmoid 函数。对应
+<a class="reference internal" href="#eges-model"><span class="std std-numref">图1.2.3</span></a> 顶部：输出矩阵的每一列是上下文节点向量
+<span class="math notranslate nohighlight">\(\boldsymbol{Z}_u\)</span>，P 为正样本节点，N 为负采样得到的负样本节点。</p>
 <p>通过这种方式，即使是刚上架、没有任何用户交互的新商品，也能通过其属性信息获得有意义的向量表示，从而被纳入推荐候选集。</p>
-<p>EGES在淘宝的实际部署效果显著：在包含十亿级训练样本的大规模数据集上，相比传统方法在推荐准确率上有了显著的提升，同时有效解决了新商品的冷启动问题。</p>
-<p>下面训练EGES并评估召回效果。</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">funrec</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_experiment</span>
-
-<span class="n">run_experiment</span><span class="p">(</span><span class="s1">&#39;eges&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="output highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+---------------+--------------+-----------+----------+----------------+---------------+</span>
-<span class="o">|</span>   <span class="n">hit_rate</span><span class="o">@</span><span class="mi">10</span> <span class="o">|</span>   <span class="n">hit_rate</span><span class="o">@</span><span class="mi">5</span> <span class="o">|</span>   <span class="n">ndcg</span><span class="o">@</span><span class="mi">10</span> <span class="o">|</span>   <span class="n">ndcg</span><span class="o">@</span><span class="mi">5</span> <span class="o">|</span>   <span class="n">precision</span><span class="o">@</span><span class="mi">10</span> <span class="o">|</span>   <span class="n">precision</span><span class="o">@</span><span class="mi">5</span> <span class="o">|</span>
-<span class="o">+===============+==============+===========+==========+================+===============+</span>
-<span class="o">|</span>        <span class="mf">0.0189</span> <span class="o">|</span>       <span class="mf">0.0129</span> <span class="o">|</span>    <span class="mf">0.0097</span> <span class="o">|</span>   <span class="mf">0.0078</span> <span class="o">|</span>         <span class="mf">0.0019</span> <span class="o">|</span>        <span class="mf">0.0026</span> <span class="o">|</span>
-<span class="o">+---------------+--------------+-----------+----------+----------------+---------------+</span>
-</pre></div>
-</div>
+<p>EGES
+模型在淘宝平台的实际部署中表现出较好的效果：在包含十亿级训练样本的大规模数据集上，相比传统方法提升了推荐准确率，同时有效缓解了新商品的冷启动问题。</p>
 </section>
 </section>
 
@@ -487,10 +461,10 @@ pooling策略：直接对该商品的所有辅助信息向量（类别、品牌�
       <span class="caption-text">Table Of Contents</span>
     </p>
     <ul>
-<li><a class="reference internal" href="#">2.2.3. EGES：用属性信息增强序列</a><ul>
-<li><a class="reference internal" href="#id2">2.2.3.1. 构建商品关系图</a></li>
-<li><a class="reference internal" href="#id3">2.2.3.2. 融合辅助信息解决稀疏性问题</a></li>
-<li><a class="reference internal" href="#id4">2.2.3.3. 代码实践</a></li>
+<li><a class="reference internal" href="#">1.2.3. 增强图嵌入模型：用属性信息增强序列</a><ul>
+<li><a class="reference internal" href="#id3">1.2.3.1. 构建商品关系图</a></li>
+<li><a class="reference internal" href="#id4">1.2.3.2. 用融合辅助信息解决稀疏性问题</a></li>
+<li><a class="reference internal" href="#id5">1.2.3.3. 新商品的冷启动与训练目标</a></li>
 </ul>
 </li>
 </ul>
@@ -505,14 +479,14 @@ pooling策略：直接对该商品的所有辅助信息向量（类别、品牌�
          <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
          <div class="pagenation-text">
             <span class="pagenation-direction">Previous</span>
-            <div>2.2.2. Item2Vec：最直接的迁移</div>
+            <div>1.2.2. Item2Vec 模型：最直接的迁移</div>
          </div>
      </a>
      <a id="button-next" href="4.airbnb.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
          <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
         <div class="pagenation-text">
             <span class="pagenation-direction">Next</span>
-            <div>2.2.4. Airbnb：将业务目标融入序列</div>
+            <div>1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</div>
         </div>
      </a>
   </div>

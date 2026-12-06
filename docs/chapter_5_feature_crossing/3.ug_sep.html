@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>5.3. UG-Sep：用户侧复用 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+
+    <link rel="stylesheet" href="../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/sphinx_materialdesign_theme.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fontawesome/all.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fonts.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/d2l.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5.4. UniMixer：统一混合框架" href="4.unimixer.html" />
+    <link rel="prev" title="5.2. TokenMixer-Large：百亿参数扩展" href="2.tokenmixer_large.html" /> 
+  </head>
+<body>
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
+    <div class="mdl-layout__header-row">
+        
+        <nav class="mdl-navigation breadcrumb">
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">5. </span>特征交叉架构演进</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">5.3. </span>UG-Sep：用户侧复用</a>
+        </nav>
+        <div class="mdl-layout-spacer"></div>
+        <nav class="mdl-navigation">
+        
+<form class="form-inline pull-sm-right" action="../search.html" method="get">
+      <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable mdl-textfield--floating-label mdl-textfield--align-right">
+        <label id="quick-search-icon" class="mdl-button mdl-js-button mdl-button--icon"  for="waterfall-exp">
+          <i class="material-icons">search</i>
+        </label>
+        <div class="mdl-textfield__expandable-holder">
+          <input class="mdl-textfield__input" type="text" name="q"  id="waterfall-exp" placeholder="Search" />
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </div>
+      </div>
+      <div class="mdl-tooltip" data-mdl-for="quick-search-icon">
+      Quick search
+      </div>
+</form>
+        
+        </nav>
+    </div>
+    <div class="mdl-layout__header-row header-links">
+      <div class="mdl-layout-spacer"></div>
+      <nav class="mdl-navigation">
+          
+              <a  class="mdl-navigation__link" href="https://funrec-notebooks.s3.eu-west-3.amazonaws.com/fun-rec.zip">
+                  <i class="fas fa-download"></i>
+                  Jupyter 记事本
+              </a>
+          
+              <a  class="mdl-navigation__link" href="https://github.com/datawhalechina/fun-rec">
+                  <i class="fab fa-github"></i>
+                  GitHub
+              </a>
+      </nav>
+    </div>
+</header><header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">5. 特征交叉架构演进</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+        <main class="mdl-layout__content" tabIndex="0">
+
+	<script type="text/javascript" src="../_static/sphinx_materialdesign_theme.js "></script>
+    <header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">5. 特征交叉架构演进</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+
+    <div class="document">
+        <div class="page-content" role="main">
+        
+  <section id="ug-sep">
+<span id="feature-crossing-ug-sep"></span><h1><span class="section-number">5.3. </span>UG-Sep：用户侧复用<a class="headerlink" href="#ug-sep" title="Permalink to this heading">¶</a></h1>
+<p>TokenMixer-Large
+把精排骨干推进到十亿、百亿级参数之后，线上服务的压力就不只来自单次前向计算了。一次真实的推荐请求通常要为一个用户的数百个候选物品打分，同一用户的画像、历史、上下文在这些候选项之间高度重复。如果模型每次都把用户侧和候选侧特征混在一起算，成本还是会随候选项数量线性增长。</p>
+<p>长序列模型可以把注意力中用户历史对应的键和值（key/value）存成 KV
+缓存（KV cache），供各候选项复用，但 TokenMixer
+这类稠密特征交叉模块难以直接照搬：Token 混合每一层都会把用户侧 Token
+和候选侧 Token
+重新混合，几层之后，所谓的“用户表示”里已经掺入候选信息，无法再跨候选项共享。UG-Sep<span id="id1"><sup>[<a class="reference internal" href="../chapter_references/references.html#id131" title="Lu H, Chai Z, Bai S, et al. Compute only once: UG-Separation for efficient large recommendation models[PP/OL]. V2. arXiv(2026-05-20)[2026-10-09]. https://doi.org/10.48550/arXiv.2602.10455.">72</a>]</sup></span>要在 TokenMixer
+路线下构建一条可跨候选项复用的用户侧计算路径。<a class="reference internal" href="#ug-sep-arch"><span class="std std-numref">图5.3.1</span></a>
+给出核心结构：输入 Token 被拆成用户侧的 U-token 与候选侧的 G-token（G 指
+group，一个 group 就是一个候选物品）。UG-Sep
+在混合层的输出上加一层掩码，保持 U-token 不掺入候选信息；Token 级 FFN
+也相应拆成可复用与不可复用两条路径，前者在一次请求内只需计算一次。</p>
+<figure class="align-default" id="id2">
+<span id="ug-sep-arch"></span><a class="reference internal image-reference" href="../_images/5-3-1-ug_sep_arch.svg"><img alt="../_images/5-3-1-ug_sep_arch.svg" src="../_images/5-3-1-ug_sep_arch.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图5.3.1 </span><span class="caption-text">UG-Sep 中的 U-token 与 G-token 分离</span><a class="headerlink" href="#id2" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="token-token">
+<h2><span class="section-number">5.3.1. </span>用户 Token 与候选 Token 分离<a class="headerlink" href="#token-token" title="Permalink to this heading">¶</a></h2>
+<p>UG-Sep 先在底层特征抽取阶段把 Token 拆成两类：U-token
+只包含用户侧信息，比如用户画像、长期兴趣，以及与当前候选项无关的历史摘要；G-token
+包含候选侧或用户-候选项相关的信息，比如物品特征、交叉统计、候选项相关的序列聚合结果。少数在结构上分不清用户侧与候选侧信息的模块，输出直接归入
+G 侧，因为只有确认不含候选信息的路径，才允许进入可复用分支。</p>
+<p>设输入 Token 为：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-5-feature-crossing-3-ug-sep-0">
+<span class="eqno">(5.3.1)<a class="headerlink" href="#equation-chapter-5-feature-crossing-3-ug-sep-0" title="Permalink to this equation">¶</a></span>\[\boldsymbol{X}=
+\text{Concat}(\boldsymbol{x}_{u^0},\ldots,\boldsymbol{x}_{u^{n-1}},
+\boldsymbol{x}_{g^0},\ldots,\boldsymbol{x}_{g^{m-1}})\]</div>
+<p>其中前 <span class="math notranslate nohighlight">\(n\)</span> 个是 U-token，后 <span class="math notranslate nohighlight">\(m\)</span> 个是 G-token。普通
+TokenMixer 的 Token 混合（即 <a class="reference internal" href="#ug-sep-arch"><span class="std std-numref">图5.3.1</span></a> 中的 Mixup
+层）会把所有 Token 的头混在一起，U-token 从这一步起便掺入了 G
+侧信息。UG-Sep 把 Mixup 输出的前 <span class="math notranslate nohighlight">\(c_u\)</span> 个 Token 划为
+U-token，并对它们加一层掩码（下称 U/G 掩码），把其中来自 G
+侧的维度清零：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-5-feature-crossing-3-ug-sep-1">
+<span class="eqno">(5.3.2)<a class="headerlink" href="#equation-chapter-5-feature-crossing-3-ug-sep-1" title="Permalink to this equation">¶</a></span>\[\begin{split}\text{mask}_{i,j}=
+\begin{cases}
+0, &amp; i&lt;c_u,\ j\ge nD' \\
+1, &amp; \text{otherwise}
+\end{cases}\end{split}\]</div>
+<div class="math notranslate nohighlight" id="equation-chapter-5-feature-crossing-3-ug-sep-2">
+<span class="eqno">(5.3.3)<a class="headerlink" href="#equation-chapter-5-feature-crossing-3-ug-sep-2" title="Permalink to this equation">¶</a></span>\[\boldsymbol{X}_{\text{masked}}=\text{Mixup}(\boldsymbol{X})\odot \text{broadcast}(\text{mask})\]</div>
+<p>式中 <span class="math notranslate nohighlight">\(i\)</span> 是输出 Token 的序号，<span class="math notranslate nohighlight">\(j\)</span> 是 Token
+内的维度序号，均从 0 起算，<span class="math notranslate nohighlight">\(D'\)</span> 是每个头的维度。混合后的 Token
+由各原始 Token 的同一个头拼接而成，其中前 <span class="math notranslate nohighlight">\(n\)</span> 段来自
+U-token，因此掩码保留前 <span class="math notranslate nohighlight">\(c_u\)</span> 个输出 Token 的前 <span class="math notranslate nohighlight">\(nD'\)</span>
+维，清零这些 Token 的其余维度。这一步之后，U-token
+的输出重新回到纯用户侧信息，可以跨候选项复用。</p>
+</section>
+<section id="token-ffn">
+<h2><span class="section-number">5.3.2. </span>可复用的 Token 级 FFN<a class="headerlink" href="#token-ffn" title="Permalink to this heading">¶</a></h2>
+<p>掩码解决了 Token 混合这一步的信息混入，U-token
+的输出从此与候选项无关。但要省下 U-token
+在各候选项上的重复计算，TokenMixer 模块里的 Token 级 FFN（PFFN）也得把
+U-token 与 G-token 分开计算。UG-Sep 把 PFFN 拆成两条路径：可复用
+PFFN（Reusable PFFN）只处理 U-token，每个请求算一次；不可复用
+PFFN（Non-Reusable PFFN）处理 G-token，仍按候选项逐个计算。U-token
+部分的计算量由此从每个候选项都要算一次的
+<span class="math notranslate nohighlight">\(O(C)\)</span>，降到每个请求算一次的 <span class="math notranslate nohighlight">\(O(1)\)</span>，<span class="math notranslate nohighlight">\(C\)</span>
+是候选项数量。</p>
+<p>如果 TokenMixer 用了金字塔式的 Token 压缩（逐层减少 Token
+数量），输入和输出中 U-token 与 G-token 的比例可能不一样，直接做残差会让
+G 侧信息重新混进 U-token。UG-Sep 借用交叉注意力的形式做残差：以输出
+Token 为查询、输入 Token
+为键和值做注意力，结果再加回输出。注意力计算中同样加上 U/G 掩码，保证
+U-token 仍不含候选信息。这样 UG-Sep 就不必局限于固定 Token
+数的浅层模块，同样能用在更复杂的金字塔式 TokenMixer 结构上。</p>
+<p>架构上“U-token 不依赖候选项”只是必要条件，在线服务时还需要一条让 U-token
+只算一次的执行路径。一个推理批次里，同一用户的多条候选样本连续排列成一组，UG-Sep
+用一个 <code class="docutils literal notranslate"><span class="pre">candidate_size_tensor</span></code>
+记录每组的候选项数量。先对它做前缀和（Cumsum），得到每组的起始位置，再用聚集（Gather）从每组里取出第一条样本的
+U-token；同一用户的 U-token 本来就相同，取一条即可。可复用 PFFN
+只对这批去重后的 U-token 算一次，算完再用复制（Repeat）按
+<code class="docutils literal notranslate"><span class="pre">candidate_size_tensor</span></code> 广播回每个候选位置，和 G-token 的输出拼接。</p>
+<p>U/G 掩码是有代价的：为保证 U-token 不含候选信息，一部分 U-token 与
+G-token 之间的交互被直接屏蔽。UG-Sep 论文的实验显示，U-token 与 G-token
+的数量比例为 1:1、1:2 时，效果损失可以忽略；U-token 占比一旦偏高（2:1
+及以上），G-token 能接触到的用户信息不足，效果明显下降。</p>
+<p>UG-Sep 的补偿办法是把 U-token 投影后加到 G-token
+上，补回用户信息。信息只从 U-token 流向
+G-token，不会反向流回，复用路径因此不受影响：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-5-feature-crossing-3-ug-sep-3">
+<span class="eqno">(5.3.4)<a class="headerlink" href="#equation-chapter-5-feature-crossing-3-ug-sep-3" title="Permalink to this equation">¶</a></span>\[\hat{\boldsymbol{U}}=\text{Proj}(\boldsymbol{U}),\qquad
+\boldsymbol{G}_{\text{comp}}=\boldsymbol{G}+\hat{\boldsymbol{U}}\]</div>
+<p>式中 Proj 是可学习的线性投影，把 U-token 投影到与 G-token
+相同的特征维度。G-token 由此恢复了被掩码屏蔽的部分用户上下文，U-token
+仍不依赖候选项。</p>
+</section>
+</section>
+
+
+        </div>
+        <div class="side-doc-outline">
+            <div class="side-doc-outline--content"> 
+<div class="localtoc">
+    <p class="caption">
+      <span class="caption-text">Table Of Contents</span>
+    </p>
+    <ul>
+<li><a class="reference internal" href="#">5.3. UG-Sep：用户侧复用</a><ul>
+<li><a class="reference internal" href="#token-token">5.3.1. 用户 Token 与候选 Token 分离</a></li>
+<li><a class="reference internal" href="#token-ffn">5.3.2. 可复用的 Token 级 FFN</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+            </div>
+        </div>
+
+      <div class="clearer"></div>
+    </div><div class="pagenation">
+     <a id="button-prev" href="2.tokenmixer_large.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="P">
+         <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
+         <div class="pagenation-text">
+            <span class="pagenation-direction">Previous</span>
+            <div>5.2. TokenMixer-Large：百亿参数扩展</div>
+         </div>
+     </a>
+     <a id="button-next" href="4.unimixer.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
+         <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
+        <div class="pagenation-text">
+            <span class="pagenation-direction">Next</span>
+            <div>5.4. UniMixer：统一混合框架</div>
+        </div>
+     </a>
+  </div>
+        
+        </main>
+    </div>
+  </body>
+</html>

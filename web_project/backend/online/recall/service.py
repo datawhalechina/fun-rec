@@ -46,9 +46,9 @@ class RecallService:
         # 初始化召回策略
         self.strategies: List[RecallStrategy] = [                                    
             UserPreferenceRecallStrategy(),
-            # ItemEmbeddingRecallStrategy(),
+            ItemEmbeddingRecallStrategy(),
             # GlobalTrendingRecallStrategy(),
-            # YouTubeDNNRecallStrategy(),
+            YouTubeDNNRecallStrategy(),
         ]
         
         self.initialized = True
@@ -152,7 +152,8 @@ class RecallService:
         协调多通道召回
         """
         user_id = user_features.get("user_id")
-        
+        redis_features = {}
+
         # 如果可用，使用 Redis 数据补充
         if user_id:
             redis_features = self._fetch_user_features_from_redis(user_id)
@@ -162,14 +163,22 @@ class RecallService:
             for k, v in redis_features.items():
                 if k not in user_features or not user_features[k]:
                     user_features[k] = v
-        
+
+        # 用户评过的电影不再推荐。请求里只带最近 50 条历史，完整历史取自 Redis；
+        # 每路多取相应条数，过滤后仍能凑满 top_k
+        rated_ids = set(user_features.get("hist_movie_ids") or []) | set(redis_features.get("hist_movie_ids", []))
+
         tasks = []
         for strategy in self.strategies:
-            tasks.append(strategy.recall(user_features, top_k))
-            
+            tasks.append(strategy.recall(user_features, top_k + len(rated_ids)))
+
         # 并行执行
         results_list = await asyncio.gather(*tasks, return_exceptions=True)
-        
+        results_list = [
+            r if isinstance(r, Exception) else [x for x in r if x["movie_id"] not in rated_ids][:top_k]
+            for r in results_list
+        ]
+
         # 使用轮询合并结果
         return self._merge_results_round_robin(results_list, top_k)
         

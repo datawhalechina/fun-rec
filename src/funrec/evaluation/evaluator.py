@@ -707,6 +707,10 @@ def evaluate_ranking_model(
     # 预测
     logger.debug("排序模型预测开始...")
     predictions = main_model.predict(test_features, batch_size=128, verbose=0)
+    group_features = test_features
+    if "group_user_id" in evaluation_config:
+        user_key = evaluation_config["group_user_id"]
+        group_features = {"user_id": processed_data["test"]["eval_data"][user_key]}
 
     # 处理多任务输出：预测可以是列表/元组
     metrics: Dict[str, float] = {}
@@ -766,7 +770,7 @@ def evaluate_ranking_model(
             metrics[f"auc{suffix}"] = auc
 
             # 每个任务的gAUC
-            gauc, valid_users = group_auc(test_features, labels_array, preds)
+            gauc, valid_users = group_auc(group_features, labels_array, preds)
             metrics[f"gauc{suffix}"] = gauc
             metrics[f"val_user{suffix}"] = valid_users
             evaluated_task_count += 1
@@ -799,7 +803,7 @@ def evaluate_ranking_model(
             test_labels_array = test_labels
 
         auc = roc_auc_score(test_labels_array, predictions.flatten())
-        gauc, valid_users = group_auc(test_features, test_labels_array, predictions)
+        gauc, valid_users = group_auc(group_features, test_labels_array, predictions)
         return {"auc": auc, "gauc": gauc, "val_user": valid_users}
 
 

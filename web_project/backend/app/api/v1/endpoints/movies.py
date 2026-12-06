@@ -15,9 +15,14 @@ from app.schemas import (
     MovieCast, MovieCrew, CastMember, CrewMember, MovieCreate
 )
 from app.config import settings
+from app.dataset import get_profile
 from app.services.elasticsearch_service import es_service
 
 router = APIRouter()
+
+# 没有 IMDb 评分的数据集按站内评分排序时，评分数至少要有这么多（热门行更严）
+MIN_RATING_COUNT = 20
+POPULAR_MIN_RATING_COUNT = 100
 
 
 @router.post("/movies", response_model=MovieDetail, status_code=201, tags=["movies"])
@@ -172,10 +177,17 @@ async def get_movies(
     if min_rating:
         query = query.filter(Movie.imdb_rating >= min_rating)
     
+    has_imdb = get_profile()["imdb"]
+    if sort_by == "rating" and not has_imdb:
+        query = query.filter(Movie.rating_count >= MIN_RATING_COUNT)
+    
     total = query.count()
     
     if sort_by == "rating":
-        query = query.order_by(Movie.imdb_rating.desc().nullslast())
+        if has_imdb:
+            query = query.order_by(Movie.imdb_rating.desc().nullslast())
+        else:
+            query = query.order_by(Movie.avg_rating.desc().nullslast())
     elif sort_by == "year":
         query = query.order_by(Movie.year.desc().nullslast())
     elif sort_by == "title":
@@ -210,16 +222,25 @@ async def get_popular_movies(
     limit: int = Query(20, ge=1, le=100, description="返回的电影数量"),
     db: Session = Depends(get_db)
 ):
-    """获取热门电影 - 基于 IMDb 评分和投票数"""
+    """获取热门电影 - 基于 IMDb 评分和投票数；数据集没有 IMDb 评分时基于站内评分和评分数"""
     
-    movies = (
-        db.query(Movie)
-        .filter(Movie.imdb_votes >= 1000)
-        .filter(Movie.imdb_rating.isnot(None))
-        .order_by(Movie.imdb_rating.desc())
-        .limit(limit)
-        .all()
-    )
+    if get_profile()["imdb"]:
+        movies = (
+            db.query(Movie)
+            .filter(Movie.imdb_votes >= 1000)
+            .filter(Movie.imdb_rating.isnot(None))
+            .order_by(Movie.imdb_rating.desc())
+            .limit(limit)
+            .all()
+        )
+    else:
+        movies = (
+            db.query(Movie)
+            .filter(Movie.rating_count >= POPULAR_MIN_RATING_COUNT)
+            .order_by(Movie.avg_rating.desc())
+            .limit(limit)
+            .all()
+        )
     
     return [
         MovieListItem(
@@ -271,8 +292,10 @@ async def get_movie_cast(
     """获取指定电影的演员阵容"""
     
     movie = db.query(Movie).filter(Movie.movie_id == movie_id).first()
-    if not movie or not movie.imdb_id:
+    if not movie:
         raise HTTPException(status_code=404, detail=f"电影 {movie_id} 不存在")
+    if not movie.imdb_id:
+        return MovieCast(movie_id=movie_id, movie_title=movie.title, cast=[])
     
     principals = (
         db.query(TitlePrincipal, NameBasics)
@@ -322,10 +345,12 @@ async def get_movie_crew(
     """获取指定电影的导演和编剧"""
     
     movie = db.query(Movie).filter(Movie.movie_id == movie_id).first()
-    if not movie or not movie.imdb_id:
+    if not movie:
         raise HTTPException(status_code=404, detail=f"电影 {movie_id} 不存在")
     
-    crew = db.query(TitleCrew).filter(TitleCrew.tconst == movie.imdb_id).first()
+    crew = None
+    if movie.imdb_id:
+        crew = db.query(TitleCrew).filter(TitleCrew.tconst == movie.imdb_id).first()
     
     if not crew:
         return MovieCrew(

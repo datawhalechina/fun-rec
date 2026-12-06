@@ -21,6 +21,7 @@ from typing import List, Dict, Any, Optional
 import redis
 
 from app.config import settings
+from app.dataset import get_profile
 from app.services.elasticsearch_service import es_service
 from app.database import SessionLocal
 from app.models import Genre
@@ -107,13 +108,8 @@ class UCBGenreStrategy(ColdStartStrategy):
         return self._available_genres
     
     def _get_fallback_genres(self) -> List[str]:
-        """数据库不可用时的降级类型列表。"""
-        return [
-            "Action", "Adventure", "Animation", "Children", "Comedy",
-            "Crime", "Documentary", "Drama", "Fantasy", "Film-Noir",
-            "Horror", "Musical", "Mystery", "Romance", "Sci-Fi",
-            "Thriller", "War", "Western"
-        ]
+        """数据库不可用时的降级类型列表（取自数据集设定）。"""
+        return list(get_profile()["genres"])
     
     def can_handle(self, user_features: Dict[str, Any]) -> bool:
         """UCB 可以处理任何用户，但在有一些评分历史时效果最好。"""

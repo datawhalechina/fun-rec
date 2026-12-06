@@ -12,52 +12,28 @@ English | [中文](./README.md)
 > **Note: This project is still under development and is being updated frequently. Pull Requests are not accepted at this moment.**
 > If you have any suggestions or encounter any issues, please feel free to provide feedback via [Issue](https://github.com/datawhalechina/fun-rec/issues).
 
-This book systematically covers the full technical evolution of recommendation systems, from classical cascade architectures to the generative paradigm. It is organized into two parts: the first covers candidate retrieval techniques including collaborative filtering, embedding-based retrieval, and sequential retrieval, along with ranking and re-ranking methods such as feature crossing, multi-objective modeling, and multi-scenario modeling; the second focuses on frontier generative recommendation, encompassing LLM foundations, Scaling Law architecture exploration, end-to-end generative modeling, chain-of-thought reasoning, and diffusion-based recommendation, culminating in a hands-on production-grade system project. Ideal for readers with a machine learning background who want to systematically master both the theory and engineering practice of recommendation algorithms.
+This book traces recommendation systems from cascade architectures to generative approaches. Chapters 1–3 cover retrieval, ranking, and re-ranking. Chapters 4–7 cover generative recommendation fundamentals, item tokenization, feature crossing and unified sequence modeling, followed by OneRec, generative search, and OneReason. Chapter 8 connects offline training, online serving, and frontend interaction through a movie recommendation system. It is intended for readers with a machine learning background who want to understand both recommendation algorithms and their engineering practice.
 
 ## 📖 Table of Contents
 
-**Part I: Cascade Architecture**
+Front matter: [Preface](https://datawhalechina.github.io/fun-rec/chapter_preface/index.html) · [Notation](https://datawhalechina.github.io/fun-rec/chapter_notation/index.html) · [Introduction: What Is a Recommendation System?](https://datawhalechina.github.io/fun-rec/chapter_0_introduction/index.html)
 
-- **1. Introduction to Recommendation Systems**
-  - What is a Recommendation System? / Book Overview
-- **2. Fast Candidate Retrieval**
-  - Collaborative Filtering: Item-based CF / User-based CF / Matrix Factorization
-  - Embedding-based Retrieval: I2I / U2I
-  - Sequential Retrieval: User Interest Representation / Full-history Modeling & Streaming Index
-- **3. Precise Preference Prediction**
-  - Memorization & Generalization
-  - Feature Crossing: 2nd-order / Higher-order
-  - Sequential Modeling: Local Activation Attention / Interest Evolution Modeling / Behavior-to-Session Modeling
-  - Multi-objective Modeling: Architecture Evolution / Task Dependency Modeling / Multi-loss Optimization
-  - Multi-scenario Modeling: Multi-tower Architecture / Dynamic Weight Modeling
-- **4. Re-ranking & Diversity Modeling**
-  - Greedy-based Re-ranking: Maximum Marginal Relevance / Determinantal Point Process
-  - Personalized Re-ranking: Transformer Re-ranking Model / Permutation-based Re-ranking Model
+**Cascade architecture (Chapters 1–3)**
 
-**Part II: Generative Paradigm**
+- **[1. Fast Candidate Retrieval](https://datawhalechina.github.io/fun-rec/chapter_1_retrieval/index.html)**: collaborative filtering, I2I retrieval, two-tower models, sequential retrieval, and streaming-index retrieval.
+- **[2. Precise Preference Prediction](https://datawhalechina.github.io/fun-rec/chapter_2_ranking/index.html)**: memorization and generalization, feature crossing, sequence modeling, multi-objective modeling, and multi-scenario modeling.
+- **[3. Re-ranking and Diversity Modeling](https://datawhalechina.github.io/fun-rec/chapter_3_rerank/index.html)**: greedy and personalized re-ranking strategies.
 
-- **5. Foundations of Generative Recommendation**
-  - Evolution of Recommendation Paradigms: Discriminative Modeling / Generative Core Ideas / Essential Differences
-  - Building Blocks of Generative Architectures: Transformer / Diffusion Models
-  - Fundamentals of LLM Modeling: Three-stage Paradigm / From LLM to Generative Recommendation
-  - Tokenizer Techniques for Recommendation: Paradigm Evolution / End-to-end Discretization / Industrial Solutions / Key Challenges
-- **6. Scaling Law Architecture Exploration**
-  - HSTU Architecture Evolution: First Scaling Law Exploration / Engineering Breakthrough / Hybrid Paradigm Breakthrough
-  - Hardware-aware Architecture Design: HW-Aware Unified Architecture / Unified Sequence & Feature Interaction Modeling
-- **7. End-to-End Generative Modeling**
-  - OneRec Architecture Evolution: OneRec-V1 Pioneering Exploration / OneRec-V2 Efficiency & Performance Breakthrough
-  - Query Completion & Product Retrieval: OneSug Query Completion / OneSearch Product Retrieval
-  - Auction Mechanisms & Multi-scenario Advertising: EGA Unified Auction & Generation / GPR Pretrained Ad Generation
-- **8. Reasoning-enhanced Recommendation**
-  - Unifying Collaborative and Linguistic Semantics: Item Index Learning / Semantic Alignment Training / PLUM Framework
-  - OneRec-Think Reasoning Framework: Item Alignment / Reasoning Activation / Reasoning Enhancement / Think-Ahead Architecture
-  - Exploration of Autonomous Reasoning: RecZero / RecOne / Future Directions
-- **9. Diffusion-based Recommendation**
-  - Fundamentals of Diffusion Models: Diffusion Taxonomy / Forward Noising & Reverse Denoising / Training & Sampling / Conditional Generation
-  - Diffusion-based Data Augmentation: DiffuASR Sequential Augmentation / Diff-MSR Cross-scenario Augmentation
-  - Feature Enhancement & Diversity Optimization: AsymDiffRec Feature Enhancement / DMSG Diversity Optimization
-- **10. Production-grade Recommendation System**
-  - Project Background & Goals / System Architecture Design / Offline Pipeline / Online Pipeline / Frontend & Interaction / Deployment & Operations
+**Generative approaches and architecture evolution (Chapters 4–7)**
+
+- **[4. Foundations of Generative Recommendation](https://datawhalechina.github.io/fun-rec/chapter_4_gr_basic/index.html)**: the evolution of recommendation paradigms and item tokenization.
+- **[5. Evolution of Feature-Crossing Architectures](https://datawhalechina.github.io/fun-rec/chapter_5_feature_crossing/index.html)**: RankMixer, TokenMixer-Large, UG-Sep, and UniMixer.
+- **[6. Unified Sequence and Feature Modeling](https://datawhalechina.github.io/fun-rec/chapter_6_unified_modeling/index.html)**: user-level sequence modeling, OneTrans, MixFormer, HyFormer, and Kunlun.
+- **[7. From End-to-End Generation to Reasoning](https://datawhalechina.github.io/fun-rec/chapter_7_gr_e2e/index.html)**: OneRec, OneSug and OneSearch, and OneReason.
+
+**System project**
+
+- **[8. Building a Production-Grade Recommendation System](https://datawhalechina.github.io/fun-rec/chapter_9_projects/index.html)**: project goals, system architecture, offline and online pipelines, frontend interaction, deployment, and operations.
 
 We also establish a **FunRec learning community (WeChat group + knowledge planet)**, where the WeChat group is convenient for daily communication and discussion, and the knowledge planet is convenient for content retention. Some early recorded videos related to technology are also on Bilibili [All technical sharing content is on Bilibili](https://space.bilibili.com/431850986/channel/collectiondetail?sid=339597). Since the WeChat group's QR code is only valid for 7 days, just add the following WeChat Code, with remark: **Fun-Rec**, you will be added into a Fun-Rec discussion group. If you think the WeChat group is too noisy, it is recommended to add the knowledge planet directly!
 

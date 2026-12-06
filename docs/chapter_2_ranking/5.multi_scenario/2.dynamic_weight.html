@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     
-    <title>3.5.2. 动态权重建模 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+    <title>2.5.2. 动态权重建模 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/sphinx_materialdesign_theme.css" type="text/css" />
@@ -18,6 +18,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
     <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
     <script src="../../_static/jquery.js"></script>
     <script src="../../_static/underscore.js"></script>
@@ -28,17 +29,17 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.6. 本章总结" href="../6.summary.html" />
-    <link rel="prev" title="3.5.1. 多塔结构" href="1.multi_tower.html" /> 
+    <link rel="next" title="2.6. 本章总结" href="../6.summary.html" />
+    <link rel="prev" title="2.5.1. 多塔结构建模" href="1.multi_tower.html" /> 
   </head>
 <body>
     <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
     <div class="mdl-layout__header-row">
         
         <nav class="mdl-navigation breadcrumb">
-            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">3. </span>精准偏好预测</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link" href="index.html"><span class="section-number">3.5. </span>多场景建模</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link is-active"><span class="section-number">3.5.2. </span>动态权重建模</a>
+            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">2. </span>精准偏好预测</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">2.5. </span>多场景建模</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">2.5.2. </span>动态权重建模</a>
         </nav>
         <div class="mdl-layout-spacer"></div>
         <nav class="mdl-navigation">
@@ -59,14 +60,6 @@
       </div>
 </form>
         
-<a id="button-show-source"
-    class="mdl-button mdl-js-button mdl-button--icon"
-    href="../../_sources/chapter_2_ranking/5.multi_scenario/2.dynamic_weight.rst.txt" rel="nofollow">
-  <i class="material-icons">code</i>
-</a>
-<div class="mdl-tooltip" data-mdl-for="button-show-source">
-Show Source
-</div>
         </nav>
     </div>
     <div class="mdl-layout__header-row header-links">
@@ -102,119 +95,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. 精准偏好预测</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 精准偏好预测</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.5. 多场景建模</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.5. 多场景建模</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -248,119 +232,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. 精准偏好预测</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 精准偏好预测</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.5. 多场景建模</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.5. 多场景建模</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -378,405 +353,331 @@ Show Source
         <div class="page-content" role="main">
         
   <section id="dynamic-weight">
-<span id="id1"></span><h1><span class="section-number">3.5.2. </span>动态权重建模<a class="headerlink" href="#dynamic-weight" title="Permalink to this heading">¶</a></h1>
-<p>在前一小节，我们探讨了 HMoE 和 STAR
-这类基于多塔结构的多场景建模方案。它们通过为不同场景构建独立的“专家”网络或塔底参数，有效地捕获了场景间的特异性信息，解决了模型在跨场景迁移时因参数冲突导致的性能下降问题。这类模型的核心思想是“分而治之”，通过物理隔离的参数空间来保障场景的独特性。</p>
-<p>为了在保持模型参数高效共享的同时，实现更细粒度、更灵活的场景感知能力，研究者们提出了“动态权重建模”的新范式。
-这类方法的核心理念不再是构建物理隔离的参数塔，而是让模型的核心网络参数在不同场景下共享一个基础，但通过动态生成的、与场景/样本高度相关的“权重”来调制（Modulate）这些共享参数的行为。这相当于为共享网络“注入”了场景和样本的上下文信息，使其能够根据当前上下文动态调整其计算逻辑。</p>
-<p>本节将重点介绍几种具有代表性的动态权重建模方案，它们展示了如何巧妙地设计“权重生成器”来调制共享网络。它们通过引入动态性，在参数效率、灵活性和性能之间取得了更优的平衡，为构建更加智能、自适应的多场景推荐系统提供了有力工具。</p>
+<span id="id1"></span><h1><span class="section-number">2.5.2. </span>动态权重建模<a class="headerlink" href="#dynamic-weight" title="Permalink to this heading">¶</a></h1>
+<p><a class="reference internal" href="1.multi_tower.html#multi-tower"><span class="std std-numref">2.5.1节</span></a> 介绍的 HMoE 模型和 STAR
+模型走的是“结构隔离”路线：为不同场景构建独立的专家网络或塔底参数，用物理隔离的参数空间保障各场景的独特性。这种做法捕获场景差异有效，但塔的数量和参数总量会随场景增加而线性扩张，部分场景的样本量也不足以支撑独立塔的训练。</p>
+<p>动态权重建模换了一条思路：不再为每个场景拷贝一份网络，而是让所有场景共用同一份主干网络参数，再用一个轻量的“权重生成器”读取场景上下文（场景
+ID、用户画像等先验特征），动态生成一组与当前样本/场景相关的权重，去调制主干网络的某些层、嵌入或参数。这样，主干网络的容量被充分共享，场景差异通过生成的动态权重注入到前向计算中。</p>
+<p>本节按“调制位置由浅到深”的顺序，介绍三种典型的动态权重建模方法：PEPNet
+模型在嵌入层和任务塔上做参数门控，APG
+模型直接为每个样本动态生成网络层参数，M2M
+模型则用元学习器为每个场景生成网络层参数。</p>
 <section id="pepnet">
-<h2><span class="section-number">3.5.2.1. </span>PEPNET<a class="headerlink" href="#pepnet" title="Permalink to this heading">¶</a></h2>
-<p>PEPNet（Parameter and Embedding Personalized Network）
-<span id="id2">(<a class="reference internal" href="../../chapter_references/references.html#id61" title="Chang, J., Zhang, C., Hui, Y., Leng, D., Niu, Y., Song, Y., &amp; Gai, K. (2023). Pepnet: parameter and embedding personalized network for infusing with personalized prior information. Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (pp. 3795–3804).">Chang <em>et al.</em>, 2023</a>)</span>
-核心目标是解决多场景多任务中的双重跷跷板效应（Double Seesaw
-Phenomenon）。</p>
-<ul class="simple">
-<li><p>场景跷跷板（Domain
-Seesaw）：混合训练时不同场景数据分布差异导致表征无法对齐；</p></li>
-<li><p>任务跷跷板（Task
-Seesaw）：多任务间稀疏性与依赖关系失衡导致目标相互抑制；</p></li>
-</ul>
-<p>PEPNet通过两大模块实现动态权重调控，形成“底层场景适配 +
-顶层任务适配”的分层个性化，这也是PEPNet实现参数个性化的核心思路，PEPNet模型结构如下：</p>
-<figure class="align-default" id="id8">
-<span id="pepnet-model-structure"></span><a class="reference internal image-reference" href="../../_images/pepnet.png"><img alt="../../_images/pepnet.png" src="../../_images/pepnet.png" style="width: 600px;" /></a>
+<h2><span class="section-number">2.5.2.1. </span>PEPNet 模型<a class="headerlink" href="#pepnet" title="Permalink to this heading">¶</a></h2>
+<p>PEPNet 模型（Parameter and Embedding Personalized Network）<span id="id2"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id62" title="Chang J, Zhang C, Hui Y, et al. PEPNet: parameter and embedding personalized network for infusing with personalized prior information[C]//Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 2023: 3795-3804.">48</a>]</sup></span>想同时解决多场景和多任务联合建模时的双重跷跷板效应（Double Seesaw
+Phenomenon）：一方面是场景跷跷板（Domain
+Seesaw），混合训练时不同场景的数据分布差异导致底层表征无法对齐；另一方面是任务跷跷板（Task
+Seesaw），多任务之间的稀疏性与依赖关系失衡导致优化目标相互抑制。PEPNet
+模型把这两层个性化拆成两个模块：底层 EPNet
+做场景适配，作用在共享嵌入上；顶层 PPNet 做任务适配，作用在每个任务塔的
+DNN 层参数上。模型结构如 <a class="reference internal" href="#pepnet-model-structure"><span class="std std-numref">图2.5.5</span></a> 所示。</p>
+<figure class="align-default" id="id11">
+<span id="pepnet-model-structure"></span><a class="reference internal image-reference" href="../../_images/2-5-5-pepnet.svg"><img alt="../../_images/2-5-5-pepnet.svg" src="../../_images/2-5-5-pepnet.svg" width="510px" /></a>
 <figcaption>
-<p><span class="caption-number">图3.5.5 </span><span class="caption-text">PEPNet模型结构</span><a class="headerlink" href="#id8" title="Permalink to this image">¶</a></p>
+<p><span class="caption-number">图2.5.5 </span><span class="caption-text">PEPNet 模型结构</span><a class="headerlink" href="#id11" title="Permalink to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>在介绍PEPNet的量大核心组件之前，需要先简单介绍一个通过模块Gate
-NU，EPNet与PPNet均基于轻量级门控单元Gate
-NU构建，以极低参数量实现参数个性化，Gate NU受语音识别领域LHUC
-<span id="id3">(<a class="reference internal" href="../../chapter_references/references.html#id100" title="Swietojanski, P., Li, J., &amp; Renals, S. (2016). Learning hidden unit contributions for unsupervised acoustic model adaptation. IEEE/ACM Transactions on Audio, Speech, and Language Processing, 24(8), 1450–1463.">Swietojanski <em>et al.</em>, 2016</a>)</span>
-模型启发，通过两层网络生成动态缩放权重：</p>
+<p>EPNet 和 PPNet 使用同一种轻量级门控单元 Gate
+NU（结构见图左侧）来生成动态权重，它受语音识别领域的隐藏单元贡献学习（Learning
+Hidden Unit Contributions，LHUC）<span id="id3"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id101" title="Swietojanski P, Li J, Renals S. Learning hidden unit contributions for unsupervised acoustic model adaptation[J]. IEEE/ACM Transactions on Audio, Speech, and Language Processing, 2016, 24(8): 1450-1463.">49</a>]</sup></span>模型启发，用两层全连接网络把先验特征映射成一组缩放系数：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-0">
-<span class="eqno">(3.5.9)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-0" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
-&amp;\boldsymbol{x'} = \text{ReLU}(\boldsymbol{x} \boldsymbol{W_1} + \boldsymbol{b_1}) \\
-&amp;\delta = \gamma \cdot \text{Sigmoid}(\boldsymbol{x'} \boldsymbol{W_2} + \boldsymbol{b_2}) \quad \in [0, \gamma]
+<span class="eqno">(2.5.12)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-0" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+&amp;\boldsymbol{x'} = \text{ReLU}(\boldsymbol{x} \boldsymbol{W}_1 + \boldsymbol{b}_1) \\
+&amp;\boldsymbol{\delta} = \gamma \cdot \text{Sigmoid}(\boldsymbol{x'} \boldsymbol{W}_2 + \boldsymbol{b}_2), \quad \boldsymbol{\delta} \in [0, \gamma]
 \end{aligned}\end{split}\]</div>
-<p>其中<span class="math notranslate nohighlight">\(\boldsymbol{x}\)</span>为个性化先验特征（如场景ID或用户画像），<span class="math notranslate nohighlight">\(\gamma\)</span>为缩放强度（经验值设为2）。输出<span class="math notranslate nohighlight">\(\boldsymbol{\delta}\)</span>与目标参数维度对齐，通过逐元素相乘（<span class="math notranslate nohighlight">\(\otimes\)</span>）实现调制。Gate
-NU的代码实现如下：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GateNU</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Layer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    两层门控网络（NU）：用于为不同分支/专家动态生成权重或系数。</span>
-<span class="sd">    结构：Dense(ReLU) -&gt; Dense(Sigmoid) -&gt; gamma 缩放。</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                 <span class="n">hidden_units</span><span class="p">,</span>
-                 <span class="n">gamma</span><span class="o">=</span><span class="mf">2.</span><span class="p">,</span>
-                 <span class="n">l2_reg</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">hidden_units</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="n">gamma</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dense_layers</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">hidden_units</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">,</span> <span class="n">kernel_regularizer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">regularizers</span><span class="o">.</span><span class="n">l2</span><span class="p">(</span><span class="n">l2_reg</span><span class="p">)),</span>  <span class="c1"># 第一层：非线性特征提取</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">hidden_units</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">,</span> <span class="n">kernel_regularizer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">regularizers</span><span class="o">.</span><span class="n">l2</span><span class="p">(</span><span class="n">l2_reg</span><span class="p">))</span> <span class="c1"># 第二层：输出 (0,1) 门值</span>
-        <span class="p">]</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">GateNU</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">):</span>
-        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dense_layers</span><span class="p">[</span><span class="mi">0</span><span class="p">](</span><span class="n">inputs</span><span class="p">)</span>  <span class="c1"># [B, hidden_units[0]]</span>
-        <span class="c1"># 乘以 gamma 对 Sigmoid 输出进行缩放。</span>
-        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dense_layers</span><span class="p">[</span><span class="mi">1</span><span class="p">](</span><span class="n">output</span><span class="p">)</span>  <span class="c1"># [B, hidden_units[1]]</span>
-        <span class="k">return</span> <span class="n">output</span>
-</pre></div>
-</div>
+<p>其中，<span class="math notranslate nohighlight">\(\boldsymbol{x}\)</span> 是个性化先验特征（如场景 ID
+或用户画像）的嵌入，<span class="math notranslate nohighlight">\(\boldsymbol{W}_1, \boldsymbol{b}_1\)</span> 与
+<span class="math notranslate nohighlight">\(\boldsymbol{W}_2, \boldsymbol{b}_2\)</span>
+分别是两层全连接的权重和偏置，<span class="math notranslate nohighlight">\(\gamma\)</span>
+是输出范围的缩放强度（经验值取 2）。最终的 <span class="math notranslate nohighlight">\(\boldsymbol{\delta}\)</span>
+维度与待调制的目标参数对齐，与目标参数做哈达玛积（<span class="math notranslate nohighlight">\(\odot\)</span>）即完成调制。</p>
 <section id="epnet">
-<h3><span class="section-number">3.5.2.1.1. </span>EPNet：场景感知的嵌入个性化<a class="headerlink" href="#epnet" title="Permalink to this heading">¶</a></h3>
-<p>在实际的推荐模型中，特征Embedding层的参数量往往是最大的，共享底层Embedding也成为了业界标准的做法。但在多场景建模中，这种底层共享的机制更多的强调的是不同场景之间的共性，忽略了不同场景下Embedding的差异性。为此EPNet在Embedding层的基础上，将场景先验信息通过门控机制的方式以较低的参数量实现Embedding层的场景个性化。</p>
-<p>EPNet 中Embedding层的门控单元<span class="math notranslate nohighlight">\(U_{ep}\)</span>，以场景共享Embedding
-<span class="math notranslate nohighlight">\(E\)</span>和输入的场景先验特征的Embedding
-<span class="math notranslate nohighlight">\(E(\mathcal{F}_d)\)</span>拼接后的结果作为输入，EPNet的场景个性化输出<span class="math notranslate nohighlight">\(\delta_{domain}\)</span>表示如下：</p>
+<h3><span class="section-number">2.5.2.1.1. </span>EPNet：基于场景感知的嵌入个性化<a class="headerlink" href="#epnet" title="Permalink to this heading">¶</a></h3>
+<p>推荐模型中嵌入层的参数量往往是最大的，让所有场景共用同一份底层嵌入是业界常见做法。这种共享强调的是不同场景之间的共性，但忽略了同一个特征在不同场景下嵌入应有的差异。EPNet
+把场景先验通过一个 Gate NU
+注入共享嵌入，用极少的额外参数实现嵌入层的场景个性化。</p>
+<p>EPNet 的输入由两部分组成：场景先验特征的嵌入
+<span class="math notranslate nohighlight">\(E(\mathcal{F}_d)\)</span>，以及共享嵌入
+<span class="math notranslate nohighlight">\(\boldsymbol{E}\)</span>。两者拼接后送入门控单元
+<span class="math notranslate nohighlight">\(\mathcal{U}_{\text{ep}}\)</span>（图中 Gate NU
+0），得到场景个性化的缩放系数
+<span class="math notranslate nohighlight">\(\boldsymbol{\delta}_{\text{domain}}\)</span>：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-1">
-<span class="eqno">(3.5.10)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-1" title="Permalink to this equation">¶</a></span>\[\delta_{domain} = \mathcal{U}_{ep}(E(\mathcal{F}_d) \oplus (\oslash(E))),\]</div>
-<p>其中，<span class="math notranslate nohighlight">\(U_{ep}\)</span>是EPNet模块的Gate NU网络。</p>
-<p>为了让场景感知的个性化模块EPNet不影响底层共享Embedding的学习，在计算个性化门控结果时让共享Embedding层的梯度不反向传播，<span class="math notranslate nohighlight">\(\oslash\)</span>表示的是Stop
-Gredient。</p>
-<p>然后，通过元素级乘积得到场景个性化的Embedding表征<span class="math notranslate nohighlight">\(O_{ep}\)</span>：</p>
+<span class="eqno">(2.5.13)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-1" title="Permalink to this equation">¶</a></span>\[\boldsymbol{\delta}_{\text{domain}} = \mathcal{U}_{\text{ep}}(E(\mathcal{F}_d) \oplus (\oslash(\boldsymbol{E})))\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\mathcal{U}_{\text{ep}}\)</span> 即 EPNet 模块对应的 Gate NU
+网络，<span class="math notranslate nohighlight">\(\oplus\)</span> 表示拼接。注意到共享嵌入 <span class="math notranslate nohighlight">\(\boldsymbol{E}\)</span>
+上套了一个 <span class="math notranslate nohighlight">\(\oslash\)</span>，它表示停止梯度（Stop
+Gradient，本书其余各处记作 <span class="math notranslate nohighlight">\(\text{sg}[\cdot]\)</span>）——这样做是为了让
+EPNet
+的门控只读取共享嵌入的内容，但不通过门控梯度反过来影响共享嵌入的训练，避免破坏底层共享。</p>
+<p>得到 <span class="math notranslate nohighlight">\(\boldsymbol{\delta}_{\text{domain}}\)</span>
+后，把它与共享嵌入做哈达玛积，就得到场景个性化的嵌入表征
+<span class="math notranslate nohighlight">\(\boldsymbol{O}_{\text{ep}}\)</span>：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-2">
-<span class="eqno">(3.5.11)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-2" title="Permalink to this equation">¶</a></span>\[O_{ep} = \delta_{domain} \otimes E\]</div>
-<p>通过将场景个性化先验信息整合到Embedding层中，EPNet可以有效地平衡多场景之间的共性和差异。</p>
-<p>EPNet的实现代码如下：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">EPNet</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Layer</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                 <span class="n">l2_reg</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span>
-                 <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">l2_reg</span> <span class="o">=</span> <span class="n">l2_reg</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gate_nu</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">EPNet</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_shape</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
-        <span class="n">shape1</span><span class="p">,</span> <span class="n">shape2</span> <span class="o">=</span> <span class="n">input_shape</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gate_nu</span> <span class="o">=</span> <span class="n">GateNU</span><span class="p">(</span><span class="n">hidden_units</span><span class="o">=</span><span class="p">[</span><span class="n">shape2</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">shape2</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="n">l2_reg</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">l2_reg</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="n">domain</span><span class="p">,</span> <span class="n">emb</span> <span class="o">=</span> <span class="n">inputs</span>
-        <span class="c1"># stop_gradient 阻断系数支路对 emb 的反向梯度，避免过度耦合。</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gate_nu</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">domain</span><span class="p">,</span> <span class="n">tf</span><span class="o">.</span><span class="n">stop_gradient</span><span class="p">(</span><span class="n">emb</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">emb</span>  <span class="c1"># 输出形状 [B, D_emb]</span>
-</pre></div>
-</div>
+<span class="eqno">(2.5.14)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-2" title="Permalink to this equation">¶</a></span>\[\boldsymbol{O}_{\text{ep}} = \boldsymbol{\delta}_{\text{domain}} \odot \boldsymbol{E}\]</div>
 </section>
 <section id="ppnet">
-<h3><span class="section-number">3.5.2.1.2. </span>PPNet：用户感知的参数个性化<a class="headerlink" href="#ppnet" title="Permalink to this heading">¶</a></h3>
-<p>EPNet解决的是多场景跷跷板问题，PPNet则更多考虑的是多任务之间的跷跷板。相比MMOE，PLE等其他多任务模型是任务级的个性化而言，PPNet则可以看成是样本粒度的个性化。PEPNet将用户ID、内容ID及作者ID作为个性化的先验特征，同时拼接上述EPNet得到的场景个性化的Embedding
-<span class="math notranslate nohighlight">\(O_{ep}\)</span>作为所有任务塔DNN参数个性化门控<span class="math notranslate nohighlight">\(U_{pp}\)</span>的输入。</p>
+<h3><span class="section-number">2.5.2.1.2. </span>PPNet：基于用户感知的参数个性化<a class="headerlink" href="#ppnet" title="Permalink to this heading">¶</a></h3>
+<p>EPNet 解决的是场景跷跷板，PPNet 则针对任务跷跷板。MMoE 模型、PLE
+模型等多任务模型做的是任务级个性化（每个任务一组独立参数）；PPNet
+把粒度进一步细到样本级，让每条样本在每个任务塔上都得到一份动态参数。</p>
+<p>PPNet 的输入由两部分拼成：用户个性化先验
+<span class="math notranslate nohighlight">\(\boldsymbol{O}_{\text{prior}}\)</span>（由用户 ID、内容 ID、作者 ID
+三个特征的嵌入拼接而来），以及前文 EPNet 模块输出的场景个性化嵌入
+<span class="math notranslate nohighlight">\(\boldsymbol{O}_{\text{ep}}\)</span>。门控单元
+<span class="math notranslate nohighlight">\(\mathcal{U}_{\text{pp}}\)</span>（图中 Gate NU 1～<span class="math notranslate nohighlight">\(L\)</span>，每层
+DNN 一个，分别输出
+<span class="math notranslate nohighlight">\(\boldsymbol{\delta}^{(l)}_{\text{task}}\)</span>）接收这两部分，输出用户个性化门控系数
+<span class="math notranslate nohighlight">\(\boldsymbol{\delta}_{\text{task}}\)</span>：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-3">
-<span class="eqno">(3.5.12)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-3" title="Permalink to this equation">¶</a></span>\[\begin{split}O_{prior} = E(F_u) \oplus E(F_i) \oplus E(F_a) \\
-\delta_{task}  = \mathcal{U} _ {pp} (O_{prior} \oplus ( \odot (O_{ep} )))\end{split}\]</div>
-<p>为了防止PPNet模块影响到EPNet的参数更新，在计算<span class="math notranslate nohighlight">\(\delta_{task}\)</span>时<span class="math notranslate nohighlight">\(O_{ep}\)</span>部分不能梯度回传，<span class="math notranslate nohighlight">\(\delta_{task}\)</span>表示的是用户个性化门控的输出结果。</p>
-<p>在得到了用户个性化的门控结果后，将其应用在所有任务塔中每个DNN网络上，从模型的结构图中可以看出不同任务塔中DNN的个性化门控是共享一份的，对于某个task的第<span class="math notranslate nohighlight">\(l\)</span>层DNN网络的参数个性化表达如下：</p>
+<span class="eqno">(2.5.15)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-3" title="Permalink to this equation">¶</a></span>\[\begin{split}\boldsymbol{O}_{\text{prior}} = E(F_u) \oplus E(F_i) \oplus E(F_a) \\
+\boldsymbol{\delta}_{\text{task}} = \mathcal{U}_{\text{pp}}\!\left( \boldsymbol{O}_{\text{prior}} \oplus (\oslash(\boldsymbol{O}_{\text{ep}})) \right)\end{split}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(E(F_u), E(F_i), E(F_a)\)</span> 分别是用户、内容、作者 ID
+的嵌入；<span class="math notranslate nohighlight">\(\boldsymbol{O}_{\text{ep}}\)</span> 上的 <span class="math notranslate nohighlight">\(\oslash\)</span> 与
+EPNet 中含义一致，是停止梯度，避免 PPNet 的训练反过来扰动 EPNet
+的参数（原文公式中此处写为 <span class="math notranslate nohighlight">\(\odot\)</span>，按 EPNet 中 <span class="math notranslate nohighlight">\(\oslash\)</span>
+表停止梯度的约定，这里采用 <span class="math notranslate nohighlight">\(\oslash\)</span> 保持记号统一）。</p>
+<p>得到 <span class="math notranslate nohighlight">\(\boldsymbol{\delta}_{\text{task}}\)</span> 后，PPNet
+把它逐层作用在任务塔的 DNN 上。从 <a class="reference internal" href="#pepnet-model-structure"><span class="std std-numref">图2.5.5</span></a>
+可以看到，所有任务塔共享同一份
+<span class="math notranslate nohighlight">\(\boldsymbol{\delta}_{\text{task}}\)</span>。对于第 <span class="math notranslate nohighlight">\(l\)</span> 层 DNN：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-4">
-<span class="eqno">(3.5.13)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-4" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
-\boldsymbol{O}^{(l)}_{pp} &amp;= \delta^{(l)}_{task} \otimes \boldsymbol{H}^{(l)} \\
-\boldsymbol{H}^{(l+1)} &amp;= f\left( \boldsymbol{O}^{(l)}_{pp} \boldsymbol{W}^{(l)} + \boldsymbol{b}^{(l)} \right), l \in \{1, \ldots, L\}
+<span class="eqno">(2.5.16)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-4" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+\boldsymbol{H}^{(l)} &amp;= f\!\left( \boldsymbol{O}^{(l-1)}_{\text{pp}} \boldsymbol{W}^{(l)} + \boldsymbol{b}^{(l)} \right) \\
+\boldsymbol{O}^{(l)}_{\text{pp}} &amp;= \boldsymbol{\delta}^{(l)}_{\text{task}} \odot \boldsymbol{H}^{(l)}, \quad l \in \{1, \ldots, L\}
 \end{aligned}\end{split}\]</div>
-<p>其中，<span class="math notranslate nohighlight">\(L\)</span>表示任务塔DNN网络的总层数，<span class="math notranslate nohighlight">\(\boldsymbol{H}^{(l)}\)</span>表示第<span class="math notranslate nohighlight">\(l\)</span>层DNN的输出同时也是第<span class="math notranslate nohighlight">\(l+1\)</span>层DNN的输入，<span class="math notranslate nohighlight">\(\boldsymbol{O}^{(l)}_{pp}\)</span>表示的是任务塔中第<span class="math notranslate nohighlight">\(l\)</span>层DNN的输出乘上个性化参数门控<span class="math notranslate nohighlight">\(\delta_{task}\)</span>后的输出结果。</p>
-<p>PPNet实现代码如下：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">PPNet</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Layer</span><span class="p">):</span>
-    <span class="c1"># 核心：用 persona 生成逐层、逐塔的门控系数，对输出按维度缩放</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-                 <span class="n">multiples</span><span class="p">,</span>
-                 <span class="n">hidden_units</span><span class="p">,</span>
-                 <span class="n">activation</span><span class="p">,</span>
-                 <span class="n">dropout</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span>
-                 <span class="n">l2_reg</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span>
-                 <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_units</span> <span class="o">=</span> <span class="n">hidden_units</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">l2_reg</span> <span class="o">=</span> <span class="n">l2_reg</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">multiples</span> <span class="o">=</span> <span class="n">multiples</span>
-        <span class="c1"># 每个塔一份同结构的层</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dense_layers</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="p">[</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="n">activation</span><span class="p">,</span>
-                                   <span class="n">kernel_regularizer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">regularizers</span><span class="o">.</span><span class="n">l2</span><span class="p">(</span><span class="n">l2_reg</span><span class="p">))</span>
-             <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">hidden_units</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">multiples</span><span class="p">)</span>
-        <span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dropout_layers</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="p">[</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">dropout</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">hidden_units</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">multiples</span><span class="p">)</span>
-        <span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gate_nu</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">PPNet</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_shape</span><span class="p">):</span>
-        <span class="c1"># 为每层生成 gate：输出维度 units*multiples，后续按塔切片</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gate_nu</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">GateNU</span><span class="p">([</span><span class="n">units</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiples</span><span class="p">,</span> <span class="n">units</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiples</span><span class="p">],</span> <span class="n">l2_reg</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">l2_reg</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">units</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_units</span>
-        <span class="p">]</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="n">inputs</span><span class="p">,</span> <span class="n">persona</span> <span class="o">=</span> <span class="n">inputs</span>
-
-        <span class="c1"># 先计算各层 gate（persona ⊕ stop_gradient(inputs)）</span>
-        <span class="n">gate_list</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">concat_in</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">persona</span><span class="p">,</span> <span class="n">tf</span><span class="o">.</span><span class="n">stop_gradient</span><span class="p">(</span><span class="n">inputs</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">gate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gate_nu</span><span class="p">):</span>
-            <span class="n">g</span> <span class="o">=</span> <span class="n">gate</span><span class="p">(</span><span class="n">concat_in</span><span class="p">)</span>                     <span class="c1"># [B, units*multiples]</span>
-            <span class="n">g</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">multiples</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># 每塔 [B, units]</span>
-            <span class="n">gate_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
-
-        <span class="c1"># 按塔前向：逐层 Dense 后用 gate 做逐维调制</span>
-        <span class="n">outputs</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">multiples</span><span class="p">):</span>
-            <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span>
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_units</span><span class="p">)):</span>
-                <span class="n">x</span> <span class="o">=</span> <span class="n">gate_list</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">n</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dense_layers</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">i</span><span class="p">](</span><span class="n">x</span><span class="p">)</span>
-                <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout_layers</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">i</span><span class="p">](</span><span class="n">x</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="n">training</span><span class="p">)</span>
-            <span class="n">outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">outputs</span>
-</pre></div>
-</div>
-<p><strong>代码实践</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">funrec</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_experiment</span>
-
-<span class="n">run_experiment</span><span class="p">(</span><span class="s1">&#39;pepnet&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="output highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+----------------+-------------+-----------------+--------------+---------------------+</span>
-<span class="o">|</span>   <span class="n">auc_is_click</span> <span class="o">|</span>   <span class="n">auc_macro</span> <span class="o">|</span>   <span class="n">gauc_is_click</span> <span class="o">|</span>   <span class="n">gauc_macro</span> <span class="o">|</span>   <span class="n">val_user_is_click</span> <span class="o">|</span>
-<span class="o">+================+=============+=================+==============+=====================+</span>
-<span class="o">|</span>         <span class="mf">0.6774</span> <span class="o">|</span>      <span class="mf">0.6774</span> <span class="o">|</span>          <span class="mf">0.6247</span> <span class="o">|</span>       <span class="mf">0.6247</span> <span class="o">|</span>                 <span class="mi">217</span> <span class="o">|</span>
-<span class="o">+----------------+-------------+-----------------+--------------+---------------------+</span>
-</pre></div>
-</div>
+<p>其中 <span class="math notranslate nohighlight">\(L\)</span> 是任务塔 DNN 的总层数，<span class="math notranslate nohighlight">\(\boldsymbol{H}^{(l)}\)</span>
+是第 <span class="math notranslate nohighlight">\(l\)</span> 层 DNN 的输出，<span class="math notranslate nohighlight">\(\boldsymbol{O}^{(l)}_{\text{pp}}\)</span>
+是 <span class="math notranslate nohighlight">\(\boldsymbol{H}^{(l)}\)</span> 经动态门控
+<span class="math notranslate nohighlight">\(\boldsymbol{\delta}^{(l)}_{\text{task}}\)</span> 调制后的结果（也是第
+<span class="math notranslate nohighlight">\(l+1\)</span>
+层的输入），<span class="math notranslate nohighlight">\(\boldsymbol{W}^{(l)}, \boldsymbol{b}^{(l)}\)</span>
+为任务塔的层参数，<span class="math notranslate nohighlight">\(f\)</span>
+为激活函数；<span class="math notranslate nohighlight">\(\boldsymbol{O}^{(0)}_{\text{pp}}\)</span>
+为任务塔的输入，<span class="math notranslate nohighlight">\(\boldsymbol{O}^{(L)}_{\text{pp}}\)</span>
+送往输出（原论文式 (9) 按层输入编号，与其图差一位，这里按图统一）。</p>
 </section>
 </section>
 <section id="apg">
-<h2><span class="section-number">3.5.2.2. </span>APG<a class="headerlink" href="#apg" title="Permalink to this heading">¶</a></h2>
-<p>在上一小节中，介绍了PEPNet通过场景/个性化的先验信号作为门控网络的输入，然后将门控网络的输出作用在底层Embedding和多目标塔的DNN层上，分别实现了基于门控的场景和多任务塔参数的个性化。本节将要介绍的APG
-（Adaptive Parameter Generation） <span id="id4">(<a class="reference internal" href="../../chapter_references/references.html#id101" title="Yan, B., Wang, P., Zhang, K., Li, F., Deng, H., Xu, J., &amp; Zheng, B. (2022). Apg: adaptive parameter generation network for click-through rate prediction. Advances in Neural Information Processing Systems, 35, 24740–24752.">Yan <em>et al.</em>, 2022</a>)</span>
-模型同样希望实现样本粒度的个性化，但是做法却与PEPNet不太相同。APG
-的核心思想是根据样本的不同动态生成相应的参数，从而提升模型的容量和表达能力。</p>
-<p>APG通过<strong>样本感知的输入</strong>来生成自适应参数，这种方式可以应用在大多数的混合样本分布建模的问题中，多场景建模也不例外。具体来说，它提出了三种策略来生成样本的条件表示</p>
-<ol class="arabic simple">
-<li><p>Group-wise策略，适用于样本可以被分组成不同Group的情况，同一Group内的样本具有相似的模式，此时可以将Group相关特征作为输入</p></li>
-<li><p>Mix-wise策略，将多种因素考虑进来生成，能够实现更细粒度的样本组划分，甚至可以做到
-“千样本千模型”，如将&lt;user, item&gt; pair向量作为输入。</p></li>
-<li><p>Self-wise策略，不需要先验知识的输入，直接将Deep CTR
-Models的隐层输出作为参数生成的输入。</p></li>
-</ol>
-<p>在APG中通过MLP来自适应生成参数，将需要感知样本的输入<span class="math notranslate nohighlight">\(\boldsymbol{z_i}\)</span>输入到MLP中，然后Reshape成一个矩阵，</p>
+<h2><span class="section-number">2.5.2.2. </span>APG 模型<a class="headerlink" href="#apg" title="Permalink to this heading">¶</a></h2>
+<p>APG 模型（Adaptive Parameter Generation）<span id="id4"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id102" title="Yan B, Wang P, Zhang K, et al. APG: adaptive parameter generation network for click-through rate prediction[C]//Advances in Neural Information Processing Systems 35, 2022: 24740-24752.">50</a>]</sup></span>与 PEPNet
+模型同样追求样本级个性化，但思路更激进：PEPNet
+模型只对共享参数做缩放调制，APG
+模型则直接为每条样本动态生成一组完整的网络层参数。</p>
+<p>APG 模型的条件输入是任意能反映样本所处分布的特征
+<span class="math notranslate nohighlight">\(\boldsymbol{z}_i\)</span>。原论文给出三种构造 <span class="math notranslate nohighlight">\(\boldsymbol{z}_i\)</span>
+的策略：第一种是
+Group-wise，把所有样本按某种规则分组，组内样本共用一组生成参数，输入是组级特征——适合场景或人群粒度可枚举的情形；第二种是
+Mix-wise，把多种因素拼起来生成，粒度可以细到 <code class="docutils literal notranslate"><span class="pre">&lt;user,</span> <span class="pre">item&gt;</span></code>
+对，逼近“千样本千模型”；第三种是 Self-wise，不依赖外部先验，直接拿 CTR
+主干模型的隐层输出作为
+<span class="math notranslate nohighlight">\(\boldsymbol{z}_i\)</span>。三种策略对应不同的“样本相似度”假设，工程上选哪种取决于业务能枚举到什么粒度的先验。</p>
+<p>确定 <span class="math notranslate nohighlight">\(\boldsymbol{z}_i\)</span> 后，APG 模型用一个 MLP
+把它映射到目标层的参数张量，再重塑（reshape）成矩阵形状：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-5">
-<span class="eqno">(3.5.14)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-5" title="Permalink to this equation">¶</a></span>\[\boldsymbol{W}_i = \text{reshape}(\text{MLP}( \boldsymbol{z}_i ))\]</div>
-<p>生成的参数矩阵，等价于MLP网络中的参数矩阵，通过矩阵乘法和激活函数实现和MLP一样的功能，如点击率模型的预估可以表示如下：</p>
+<span class="eqno">(2.5.17)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-5" title="Permalink to this equation">¶</a></span>\[\boldsymbol{W}_i = \text{reshape}(\text{MLP}( \boldsymbol{z}_i ))\]</div>
+<p>得到的 <span class="math notranslate nohighlight">\(\boldsymbol{W}_i\)</span> 用法和普通 MLP
+层的权重一致，通过矩阵乘法加激活函数完成前向计算，例如对 CTR 预估：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-6">
-<span class="eqno">(3.5.15)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-6" title="Permalink to this equation">¶</a></span>\[y_i = \sigma(\boldsymbol{W}_i \boldsymbol{x}_i)\]</div>
-<p>APG的核心思想比较简单，但要实际的上生产还需要经过一些优化。</p>
-<p><strong>低秩参数优化</strong>：借鉴低秩相关方法，APG假设自适应参数存在低秩关系，将参数矩阵分解成三个子矩阵相乘的形式。通过设置较小的秩值，可以有效控制计算和存储开销，同时在需要时也可以通过增大秩值来增加参数空间，参数分解表达式如下：</p>
+<span class="eqno">(2.5.18)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-6" title="Permalink to this equation">¶</a></span>\[y_i = \sigma(\boldsymbol{W}_i \boldsymbol{x}_i)\]</div>
+<p>思路朴素，但落到工程上有两个明显的代价：动态生成的
+<span class="math notranslate nohighlight">\(\boldsymbol{W}_i\)</span>
+参数量与目标层尺寸成正比，每个样本都要重算一份；前向过程中
+<span class="math notranslate nohighlight">\(\boldsymbol{W}_i \boldsymbol{x}_i\)</span> 也要按样本独立计算。APG
+模型为此设计了三处优化——低秩参数化、分解前向计算、参数共享与过参数化——下面分别介绍。</p>
+<section id="id5">
+<h3><span class="section-number">2.5.2.2.1. </span>低秩参数化<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h3>
+<p>直接为每条样本生成完整的 <span class="math notranslate nohighlight">\(\boldsymbol{W}_i\)</span> 太重，APG
+模型借鉴低秩分解的思路，假设动态参数矩阵具有低秩结构，把它写成三个子矩阵的乘积——左因子
+<span class="math notranslate nohighlight">\(\boldsymbol{U}_i\)</span>、中间因子 <span class="math notranslate nohighlight">\(\boldsymbol{S}_i\)</span>、右因子
+<span class="math notranslate nohighlight">\(\boldsymbol{V}_i\)</span>，三者一起由生成器输出：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-7">
-<span class="eqno">(3.5.16)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-7" title="Permalink to this equation">¶</a></span>\[\boldsymbol{U}_i, \boldsymbol{S}_i, \boldsymbol{V}_i = \text{reshape}(\text{MLP}( \boldsymbol{z}_i ))\]</div>
-<figure class="align-default" id="id9">
-<span id="apg-parameter-decomposition"></span><a class="reference internal image-reference" href="../../_images/apg_1.png"><img alt="../../_images/apg_1.png" src="../../_images/apg_1.png" style="width: 300px;" /></a>
-<figcaption>
-<p><span class="caption-number">图3.5.6 </span><span class="caption-text">参数分解</span><a class="headerlink" href="#id9" title="Permalink to this image">¶</a></p>
-</figcaption>
-</figure>
-<p><strong>分解前向计算</strong>：在低秩参数化的基础上，APG设计了一种分解前向计算的方式，让输入依次乘以各个子矩阵。这种方式避免了计算开销较大的子矩阵乘操作，降低了整体的计算复杂度，</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-8">
-<span class="eqno">(3.5.17)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-8" title="Permalink to this equation">¶</a></span>\[y_i = \sigma(\boldsymbol{W}_i \boldsymbol{x}_i) = \sigma((\boldsymbol{U}_i \boldsymbol{S}_i \boldsymbol{V}_i) \boldsymbol{x}_i) = \sigma(\boldsymbol{U}_i (\boldsymbol{S}_i (\boldsymbol{V}_i \boldsymbol{x}_i)))\]</div>
-<figure class="align-default" id="id10">
-<span id="apg-forward-computation-optimization"></span><a class="reference internal image-reference" href="../../_images/apg_2.png"><img alt="../../_images/apg_2.png" src="../../_images/apg_2.png" style="width: 300px;" /></a>
-<figcaption>
-<p><span class="caption-number">图3.5.7 </span><span class="caption-text">前向计算优化</span><a class="headerlink" href="#id10" title="Permalink to this image">¶</a></p>
-</figcaption>
-</figure>
-<p><strong>参数共享和过参数化</strong>：得益于矩阵分解带来的灵活性，APG将参数矩阵分为私有参数和共享参数两类。私有参数用于刻画不同样本的特性，共享参数则用于刻画样本共性。通过这种划分，APG在生成自适应参数的同时，也保留了对样本共性的表达，丰富了模型的表达能力。而且，由于私有参数规模的缩减，整体的计算和存储开销也得到了降低。此外，APG
-将共享参数替代为两个大矩阵，这种设计不仅可以增加参数数量来提升模型容量，还具有隐含的正则效果，有助于防止过拟合。</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-9">
-<span class="eqno">(3.5.18)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-9" title="Permalink to this equation">¶</a></span>\[\begin{split}\boldsymbol{S}_{i}=\text{reshape}(\text{MLP}(\boldsymbol{z}_{i})) \\
-\boldsymbol{U} = \boldsymbol{U}^l \boldsymbol{U}^r, \boldsymbol{V} = \boldsymbol{V}^l \boldsymbol{V}^r \\
-y_{i}=\sigma(\boldsymbol{U}(\boldsymbol{S}_{i}\boldsymbol{V}\boldsymbol{x}_{i}))\end{split}\]</div>
-<figure class="align-default" id="id11">
-<span id="apg-parameter-sharing-and-overparameterization"></span><a class="reference internal image-reference" href="../../_images/apg_3.png"><img alt="../../_images/apg_3.png" src="../../_images/apg_3.png" style="width: 300px;" /></a>
-<figcaption>
-<p><span class="caption-number">图3.5.8 </span><span class="caption-text">参数共享及过参数化</span><a class="headerlink" href="#id11" title="Permalink to this image">¶</a></p>
-</figcaption>
-</figure>
-<p>APG Layer核心代码：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">APGLayer</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">Layer</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    APG 自适应参数生成层（简化版）</span>
-<span class="sd">    核心：共享 U/V（输入→K、K→输出） + 样本私有 S_i（K×K）。</span>
-<span class="sd">    用场景/样本嵌入逐样本生成 S_i，对 K 表示进行调制，体现“按样本生成参数”的低秩形式。</span>
-<span class="sd">    仅保留 K 路：输入到 K（共享）→ K×K 调制（私有）→ K 到输出（共享）。</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">,</span> <span class="n">scene_emb_dim</span><span class="p">,</span>
-                 <span class="n">activation</span><span class="o">=</span><span class="s1">&#39;relu&#39;</span><span class="p">,</span> <span class="n">generate_activation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                 <span class="n">inner_activation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mf_k</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">APGLayer</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">input_dim</span> <span class="o">=</span> <span class="n">input_dim</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">output_dim</span> <span class="o">=</span> <span class="n">output_dim</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">scene_emb_dim</span> <span class="o">=</span> <span class="n">scene_emb_dim</span>
-
-        <span class="c1"># 激活函数（可选）</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">get_activation</span><span class="p">(</span><span class="n">activation</span><span class="p">)</span> <span class="k">if</span> <span class="n">activation</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">inner_activation</span> <span class="o">=</span> <span class="n">get_activation</span><span class="p">(</span><span class="n">inner_activation</span><span class="p">)</span> <span class="k">if</span> <span class="n">inner_activation</span> <span class="k">else</span> <span class="kc">None</span>
-
-        <span class="c1"># 低秩维度 K：取输入/输出较小维度并缩减，强调“低秩”</span>
-        <span class="n">min_dim</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">min_dim</span> <span class="o">/</span> <span class="n">mf_k</span><span class="p">))</span>  <span class="c1"># K ≪ min(N, M)</span>
-
-        <span class="c1"># 私有因子 S_i：从场景嵌入生成逐样本的 K×K 权重与 K 偏置</span>
-        <span class="n">kk_weight_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span>  <span class="c1"># K×K</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">specific_weight_kk</span> <span class="o">=</span> <span class="n">DNNs</span><span class="p">([</span><span class="n">kk_weight_size</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="n">generate_activation</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">specific_bias_kk</span> <span class="o">=</span> <span class="n">DNNs</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="n">generate_activation</span><span class="p">)</span>
-
-        <span class="c1"># 共享因子 U/V：固定的 NK（输入→K）与 KM（K→输出）权重与偏置</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shared_weight_nk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_weight</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span><span class="p">),</span> <span class="n">initializer</span><span class="o">=</span><span class="s1">&#39;glorot_uniform&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;shared_weight_nk&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shared_bias_nk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_weight</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span><span class="p">,),</span> <span class="n">initializer</span><span class="o">=</span><span class="s1">&#39;zeros&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;shared_bias_nk&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shared_weight_km</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_weight</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span><span class="p">,</span> <span class="n">output_dim</span><span class="p">),</span> <span class="n">initializer</span><span class="o">=</span><span class="s1">&#39;glorot_uniform&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;shared_weight_km&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">shared_bias_km</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_weight</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">output_dim</span><span class="p">,),</span> <span class="n">initializer</span><span class="o">=</span><span class="s1">&#39;zeros&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;shared_bias_km&#39;</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        前向（分解前向）：</span>
-<span class="sd">        x → NK（共享U）→ K → S_i（样本私有KK调制）→ K_mod → KM（共享V）→ 输出 → activation</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">x</span><span class="p">,</span> <span class="n">scene_emb</span> <span class="o">=</span> <span class="n">inputs</span>
-
-        <span class="c1"># 生成样本私有 KK 权重/偏置（S_i）</span>
-        <span class="n">specific_weight_kk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">specific_weight_kk</span><span class="p">(</span><span class="n">scene_emb</span><span class="p">)</span>              <span class="c1"># [B, K*K]</span>
-        <span class="n">specific_weight_kk</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">specific_weight_kk</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_dim</span><span class="p">))</span>  <span class="c1"># [B, K, K]</span>
-        <span class="n">specific_bias_kk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">specific_bias_kk</span><span class="p">(</span><span class="n">scene_emb</span><span class="p">)</span>                  <span class="c1"># [B, K]</span>
-
-        <span class="c1"># NK：输入到 K（共享 U）</span>
-        <span class="n">k</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">shared_weight_nk</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">shared_bias_nk</span>        <span class="c1"># [B, K]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner_activation</span><span class="p">:</span>
-            <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner_activation</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-
-        <span class="c1"># KK：样本私有调制（批量矩阵乘）：[B,1,K] × [B,K,K] → [B,1,K]</span>
-        <span class="n">k_mod</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">specific_weight_kk</span><span class="p">)</span>          <span class="c1"># [B, 1, K]</span>
-        <span class="n">k_mod</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="n">k_mod</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">specific_bias_kk</span>                      <span class="c1"># [B, K]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner_activation</span><span class="p">:</span>
-            <span class="n">k_mod</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner_activation</span><span class="p">(</span><span class="n">k_mod</span><span class="p">)</span>
-
-        <span class="c1"># KM：K 到输出（共享 V）</span>
-        <span class="n">output</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">k_mod</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">shared_weight_km</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">shared_bias_km</span>
-
-        <span class="c1"># 最终激活（可选）</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">:</span>
-            <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">output</span>
-</pre></div>
-</div>
-<p><strong>代码实践</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">run_experiment</span><span class="p">(</span><span class="s1">&#39;apg&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="output highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+--------+--------+------------+</span>
-<span class="o">|</span>    <span class="n">auc</span> <span class="o">|</span>   <span class="n">gauc</span> <span class="o">|</span>   <span class="n">val_user</span> <span class="o">|</span>
-<span class="o">+========+========+============+</span>
-<span class="o">|</span> <span class="mf">0.6669</span> <span class="o">|</span> <span class="mf">0.6369</span> <span class="o">|</span>        <span class="mi">217</span> <span class="o">|</span>
-<span class="o">+--------+--------+------------+</span>
-</pre></div>
-</div>
-</section>
-<section id="m2m">
-<h2><span class="section-number">3.5.2.3. </span>M2M<a class="headerlink" href="#m2m" title="Permalink to this heading">¶</a></h2>
-<p>在推荐系统的多场景建模中，动态参数生成技术展现出了巨大的潜力。除了 APG
-模型外，基于元学习的多场景多任务商家建模（M2M）
-<span id="id5">(<a class="reference internal" href="../../chapter_references/references.html#id102" title="Zhang, Q., Liao, X., Liu, Q., Xu, J., &amp; Zheng, B. (2022). Leaving no one behind: a multi-scenario multi-task meta learning approach for advertiser modeling. Proceedings of the Fifteenth ACM International Conference on Web Search and Data Mining (pp. 1368–1376).">Zhang <em>et al.</em>, 2022</a>)</span>
-是另一个在该领域具有重要影响的模型。M2M模型结构中主要包含底层的主干网络和顶层的元学习网络，下面将分别展开详细的介绍。</p>
+<span class="eqno">(2.5.19)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-7" title="Permalink to this equation">¶</a></span>\[\boldsymbol{U}_i, \boldsymbol{S}_i, \boldsymbol{V}_i = \text{reshape}(\text{MLP}( \boldsymbol{z}_i ))\]</div>
+<p>只要把中间因子的秩 <span class="math notranslate nohighlight">\(K\)</span> 设得足够小（<span class="math notranslate nohighlight">\(\boldsymbol{W}_i\)</span> 为
+<span class="math notranslate nohighlight">\(N\times M\)</span> 时取
+<span class="math notranslate nohighlight">\(K \ll \min(N, M)\)</span>），整体生成的参数量和存储开销就能被严格控制；秩值也作为旋钮，需要更大模型容量时可以适当调大。参数分解的形式如
+<a class="reference internal" href="#apg-parameter-decomposition"><span class="std std-numref">图2.5.6</span></a> 所示：(a) 是所有样本共用一个
+<span class="math notranslate nohighlight">\(\boldsymbol{W}\)</span> 的普通模型，(b) 是按样本生成完整
+<span class="math notranslate nohighlight">\(\boldsymbol{W}_i\)</span> 的基础 APG 模型，(c) 是低秩参数化。</p>
 <figure class="align-default" id="id12">
-<span id="m2m-model-structure"></span><a class="reference internal image-reference" href="../../_images/m2m.png"><img alt="../../_images/m2m.png" src="../../_images/m2m.png" style="width: 500px;" /></a>
+<span id="apg-parameter-decomposition"></span><a class="reference internal image-reference" href="../../_images/2-5-6-apg_decomposition.svg"><img alt="../../_images/2-5-6-apg_decomposition.svg" src="../../_images/2-5-6-apg_decomposition.svg" width="450px" /></a>
 <figcaption>
-<p><span class="caption-number">图3.5.9 </span><span class="caption-text">M2M模型结构</span><a class="headerlink" href="#id12" title="Permalink to this image">¶</a></p>
+<p><span class="caption-number">图2.5.6 </span><span class="caption-text">参数分解</span><a class="headerlink" href="#id12" title="Permalink to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
 <section id="id6">
-<h3><span class="section-number">3.5.2.3.1. </span>主干网络<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h3>
-<p>主干网络中包括三部分内容：专家信息表征<span class="math notranslate nohighlight">\(E_i\)</span>，任务信息表征<span class="math notranslate nohighlight">\(T_t\)</span>，场景信息表征<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span></p>
-<p><strong>专家信息表征</strong>：主干网络中有一个多专家的网络结构，每个专家输入的特征是将序列特征和其他特征拼接后的结果，而序列特征都由多头注意力机制进行聚合，第<span class="math notranslate nohighlight">\(i\)</span>个专家的数学表示为：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-10">
-<span class="eqno">(3.5.19)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-10" title="Permalink to this equation">¶</a></span>\[\begin{aligned}
-\boldsymbol{E}_i = f_{MLP}(\text{Concat}(X_{seq}, X_{other}))
-\end{aligned}\]</div>
-<p>其中，<span class="math notranslate nohighlight">\(X_{seq},X_{other}\)</span>分别表示序列特征和除序列特征以外的其他特征，其中序列特征使用多头注意力网络进行聚合，其他特征Embedding直接进行拼接。<span class="math notranslate nohighlight">\(f_{MLP}\)</span>表示MLP网络，<span class="math notranslate nohighlight">\(MAH\)</span>表示多头注意力网络。</p>
-<p><strong>任务信息表征</strong>:
-为了更好的表达不同任务的差异性，M2M将不同类别的任务进行全局表征，也就是对于每一条样本都会有对应多个任务表征特征。第t个任务对应的特征表征的数学形式：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-11">
-<span class="eqno">(3.5.20)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-11" title="Permalink to this equation">¶</a></span>\[\boldsymbol{T}_t = f_{MLP}(\text{Embedding}(t))\]</div>
-<p><strong>场景信息表征</strong>：与任务信息表征类似，为了更好的表达场景之间的差异性，通过MLP网络对场景信息进行单独的表征，其输入的信息不仅包括了直接与场景相关的特征<span class="math notranslate nohighlight">\(S\)</span>还有跟广告主相关的特征<span class="math notranslate nohighlight">\(A\)</span>，场景信息表征<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>的数学形式为：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-12">
-<span class="eqno">(3.5.21)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-12" title="Permalink to this equation">¶</a></span>\[\tilde{\boldsymbol{S}}  = f_{MLP}(\boldsymbol{S}, \boldsymbol{A})\]</div>
-<p>与任务信息表征不同的是，每条样本都有所属的场景，所以场景表达并不是全局的，此外由于该方法最早提出来是为了解决广告业务的，在实际的应用场景中，我们也可以将广告主相关的特征替换成我们业务中更合适的特征。</p>
+<h3><span class="section-number">2.5.2.2.2. </span>分解前向计算<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h3>
+<p>参数本身做了低秩化，前向计算还可以再省一笔——直接算
+<span class="math notranslate nohighlight">\(\boldsymbol{U}_i \boldsymbol{S}_i \boldsymbol{V}_i\)</span>
+这个矩阵乘积代价较大，但利用矩阵乘法的结合律，可以把输入
+<span class="math notranslate nohighlight">\(\boldsymbol{x}_i\)</span> 依次和最右侧子矩阵相乘，逐步压低维度：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-8">
+<span class="eqno">(2.5.20)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-8" title="Permalink to this equation">¶</a></span>\[y_i = \sigma(\boldsymbol{W}_i \boldsymbol{x}_i) = \sigma((\boldsymbol{U}_i \boldsymbol{S}_i \boldsymbol{V}_i) \boldsymbol{x}_i) = \sigma(\boldsymbol{U}_i (\boldsymbol{S}_i (\boldsymbol{V}_i \boldsymbol{x}_i)))\]</div>
+<p>这样每一步都是低维向量与子矩阵相乘，避免了显式构造完整的
+<span class="math notranslate nohighlight">\(\boldsymbol{W}_i\)</span>。前向过程如
+<a class="reference internal" href="#apg-forward-computation-optimization"><span class="std std-numref">图2.5.7</span></a> 所示。</p>
+<figure class="align-default" id="id13">
+<span id="apg-forward-computation-optimization"></span><a class="reference internal image-reference" href="../../_images/2-5-7-apg_forward.svg"><img alt="../../_images/2-5-7-apg_forward.svg" src="../../_images/2-5-7-apg_forward.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图2.5.7 </span><span class="caption-text">分解前向计算</span><a class="headerlink" href="#id13" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id7">
-<h3><span class="section-number">3.5.2.3.2. </span>元学习网络<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h3>
-<p>在传统的机器学习中，权重<span class="math notranslate nohighlight">\((W, b)\)</span>通过反向传播在固定数据集上优化，学习目标是任务本身的表示。在M2M模型的元学习网络中，用一个MLP（元学习器）根据输入特征动态生成另一个网络（任务模型）的权重<span class="math notranslate nohighlight">\((W, b)\)</span>。这相当于让MLP学会“如何针对不同输入特征生成合适的任务模型参数”，而非直接学习任务本身，使任务模型动态适应不同任务/输入分布，这正是元学习的核心目标。</p>
-<figure class="align-default" id="id13">
-<span id="m2m-meta-unit-structure"></span><a class="reference internal image-reference" href="../../_images/m2m_meta_unit.png"><img alt="../../_images/m2m_meta_unit.png" src="../../_images/m2m_meta_unit.png" style="width: 800px;" /></a>
+<h3><span class="section-number">2.5.2.2.3. </span>参数共享与过参数化<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h3>
+<p>低秩分解让参数矩阵被切成三块，APG
+模型进一步把这三块按“是否随样本变”分成两类：中间因子
+<span class="math notranslate nohighlight">\(\boldsymbol{S}_i\)</span>
+是样本私有的，仍由生成器动态产出，用来承载样本差异；左右因子
+<span class="math notranslate nohighlight">\(\boldsymbol{U}, \boldsymbol{V}\)</span>
+改为所有样本共享，用来承载样本共性。这样一来动态生成的参数规模进一步缩小，共享部分则可以充分利用全量样本进行训练。在共享部分上，APG
+模型还额外做了过参数化——把 <span class="math notranslate nohighlight">\(\boldsymbol{U}\)</span> 和
+<span class="math notranslate nohighlight">\(\boldsymbol{V}\)</span> 各自分解成两个大矩阵相乘
+<span class="math notranslate nohighlight">\(\boldsymbol{U} = \boldsymbol{U}^l \boldsymbol{U}^r\)</span>、<span class="math notranslate nohighlight">\(\boldsymbol{V} = \boldsymbol{V}^l \boldsymbol{V}^r\)</span>，在不改变表达能力上限的前提下增加可训练参数量，起到隐式正则化的作用：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-9">
+<span class="eqno">(2.5.21)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-9" title="Permalink to this equation">¶</a></span>\[\begin{split}\boldsymbol{S}_{i} = \text{reshape}(\text{MLP}(\boldsymbol{z}_{i})) \\
+\boldsymbol{U} = \boldsymbol{U}^l \boldsymbol{U}^r, \quad \boldsymbol{V} = \boldsymbol{V}^l \boldsymbol{V}^r \\
+y_{i} = \sigma\!\left(\boldsymbol{U}(\boldsymbol{S}_{i}\boldsymbol{V}\boldsymbol{x}_{i})\right)\end{split}\]</div>
+<p>参数共享与过参数化结构如
+<a class="reference internal" href="#apg-parameter-sharing-and-overparameterization"><span class="std std-numref">图2.5.8</span></a> 所示：训练时
+<span class="math notranslate nohighlight">\(\boldsymbol{U}\)</span>、<span class="math notranslate nohighlight">\(\boldsymbol{V}\)</span>
+各以两段矩阵参与计算（图
+(a)，同色描边框里的两段合成一个矩阵），推理时先把两段乘好，合并成
+<span class="math notranslate nohighlight">\(\boldsymbol{U}\)</span>、<span class="math notranslate nohighlight">\(\boldsymbol{V}\)</span>（图 (b)）。</p>
+<figure class="align-default" id="id14">
+<span id="apg-parameter-sharing-and-overparameterization"></span><a class="reference internal image-reference" href="../../_images/2-5-8-apg_sharing.svg"><img alt="../../_images/2-5-8-apg_sharing.svg" src="../../_images/2-5-8-apg_sharing.svg" width="510px" /></a>
 <figcaption>
-<p><span class="caption-number">图3.5.10 </span><span class="caption-text">Meta Unit网络结构</span><a class="headerlink" href="#id13" title="Permalink to this image">¶</a></p>
+<p><span class="caption-number">图2.5.8 </span><span class="caption-text">参数共享与过参数化</span><a class="headerlink" href="#id14" title="Permalink to this image">¶</a></p>
 </figcaption>
 </figure>
-<p><strong>元学习单元原理</strong>
-在M2M中元学习单元用来显式建模场景信息，为了更好的捕捉动态的场景相关信息，元学习单元将上述主干网络中得到的场景信息表征<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>作为元学习单元的输入，元学习单元通过通过MLP网络将<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>转换成每个场景动态的网络参数<span class="math notranslate nohighlight">\((W,b)\)</span>，然后再将生成的参数作用于输入的特征上，下面<span class="math notranslate nohighlight">\(Meta\)</span>函数中包含了完整的元学习处理过程。</p>
+</section>
+</section>
+<section id="m2m">
+<h2><span class="section-number">2.5.2.3. </span>M2M 模型<a class="headerlink" href="#m2m" title="Permalink to this heading">¶</a></h2>
+<p>M2M 模型（Multi-Scenario Multi-Task）<span id="id8"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id103" title="Zhang Q, Liao X, Liu Q, et al. Leaving no one behind: a multi-scenario multi-task meta learning approach for advertiser modeling[C]//Proceedings of the Fifteenth ACM International Conference on Web Search and Data Mining, 2022: 1368-1376.">51</a>]</sup></span>把动态参数生成的思路推到元学习框架内：APG 模型用一个 MLP
+当生成器，按样本生成层参数；M2M 模型则用一个元学习单元（Meta
+Unit）按场景生成层参数，并把这套元学习器嵌进多专家融合与多任务塔的多个位置。</p>
+<p>M2M
+模型整体由两部分组成——底层的主干网络生成任务相关的表示，顶层的元学习网络利用场景信息为下游模块生成自适应参数，结构如
+<a class="reference internal" href="#m2m-model-structure"><span class="std std-numref">图2.5.9</span></a> 所示（图最上方是两个任务的输出）。</p>
+<figure class="align-default" id="id15">
+<span id="m2m-model-structure"></span><a class="reference internal image-reference" href="../../_images/2-5-9-m2m.svg"><img alt="../../_images/2-5-9-m2m.svg" src="../../_images/2-5-9-m2m.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图2.5.9 </span><span class="caption-text">M2M 模型结构</span><a class="headerlink" href="#id15" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="id9">
+<h3><span class="section-number">2.5.2.3.1. </span>主干网络<a class="headerlink" href="#id9" title="Permalink to this heading">¶</a></h3>
+<p>主干网络负责把原始特征整理成三组表征，供上层元学习网络使用：专家信息表征
+<span class="math notranslate nohighlight">\(\boldsymbol{E}_i\)</span>、任务信息表征 <span class="math notranslate nohighlight">\(\boldsymbol{T}_t\)</span>
+和场景信息表征
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>（场景信息表征只供元学习单元使用，图中画在元学习网络一侧）。</p>
+<p><strong>专家信息表征</strong>。主干网络保留多专家的结构，每个专家的输入由两类特征拼接而成：序列特征（图中的「多类型行为与表现序列」）经共享底层嵌入后，先由多头注意力机制（图中的「Transformer
+层」）聚合成一个固定长度的向量，再与其他非序列特征的嵌入拼起来，送入一个
+MLP 网络。第 <span class="math notranslate nohighlight">\(i\)</span> 个专家的输出写成：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-10">
+<span class="eqno">(2.5.22)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-10" title="Permalink to this equation">¶</a></span>\[\boldsymbol{E}_i = f_{\mathrm{MLP}}\!\left(\text{Concat}\!\left(\mathrm{MHA}(\boldsymbol{X}_{\text{seq}}),\, \boldsymbol{X}_{\text{other}}\right)\right)\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\boldsymbol{X}_{\text{seq}}\)</span>
+是序列特征，<span class="math notranslate nohighlight">\(\boldsymbol{X}_{\text{other}}\)</span>
+是其他非序列特征的嵌入，<span class="math notranslate nohighlight">\(\mathrm{MHA}(\cdot)\)</span>
+表示多头注意力（Multi-Head
+Attention）聚合，<span class="math notranslate nohighlight">\(f_{\mathrm{MLP}}(\cdot)\)</span> 表示 MLP 网络。</p>
+<p><strong>任务信息表征</strong>。为了显式刻画不同任务之间的差异，M2M
+模型为每个任务学一个全局表征——该表征对所有样本共享，每条样本在多任务塔上各取一份对应的任务信息表征。第
+<span class="math notranslate nohighlight">\(t\)</span> 个任务的表征写成：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-11">
+<span class="eqno">(2.5.23)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-11" title="Permalink to this equation">¶</a></span>\[\boldsymbol{T}_t = f_{\mathrm{MLP}}\!\left(\text{Embedding}(t)\right)\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\text{Embedding}(t)\)</span> 是任务 <span class="math notranslate nohighlight">\(t\)</span>
+的查表嵌入（图中的「任务编码」）。</p>
+<p><strong>场景信息表征</strong>。场景信息与任务信息的角色类似，但每条样本所属的场景是确定的，所以场景信息表征不是全局而是按样本计算的。主干网络用
+MLP 把场景相关特征 <span class="math notranslate nohighlight">\(\boldsymbol{S}\)</span> 与商家相关特征
+<span class="math notranslate nohighlight">\(\boldsymbol{A}\)</span> 联合编码：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-12">
+<span class="eqno">(2.5.24)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-12" title="Permalink to this equation">¶</a></span>\[\tilde{\boldsymbol{S}} = f_{\mathrm{MLP}}\!\left(\boldsymbol{S} \oplus \boldsymbol{A}\right)\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\boldsymbol{S}\)</span> 是场景 ID
+等场景级特征的嵌入，<span class="math notranslate nohighlight">\(\boldsymbol{A}\)</span> 是商家级特征的嵌入（M2M
+模型最初提出于阿里妈妈的广告主建模场景，落到其他业务时把
+<span class="math notranslate nohighlight">\(\boldsymbol{A}\)</span> 替换为对应的实体级特征即可），<span class="math notranslate nohighlight">\(\oplus\)</span>
+表示拼接。</p>
+</section>
+<section id="id10">
+<h3><span class="section-number">2.5.2.3.2. </span>元学习网络<a class="headerlink" href="#id10" title="Permalink to this heading">¶</a></h3>
+<p>传统机器学习里，网络权重 <span class="math notranslate nohighlight">\((\boldsymbol{W}, \boldsymbol{b})\)</span>
+通过反向传播在固定数据集上优化，学习目标是任务自身的输入-输出映射。M2M
+模型的元学习网络换了一层抽象：用一个元学习单元以场景信息表征
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span> 作为输入，动态生成另一个网络的权重
+<span class="math notranslate nohighlight">\((\boldsymbol{W}, \boldsymbol{b})\)</span>。这个被生成参数的网络才是真正处理特征的网络，元学习器学的是“在不同场景下应该长出什么样的任务网络参数”。元学习单元的结构如
+<a class="reference internal" href="#m2m-meta-unit-structure"><span class="std std-numref">图2.5.10</span></a> (b) 所示。</p>
+<figure class="align-default" id="id16">
+<span id="m2m-meta-unit-structure"></span><a class="reference internal image-reference" href="../../_images/2-5-10-m2m_meta_unit.svg"><img alt="../../_images/2-5-10-m2m_meta_unit.svg" src="../../_images/2-5-10-m2m_meta_unit.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图2.5.10 </span><span class="caption-text">元学习网络细节与元学习单元结构</span><a class="headerlink" href="#id16" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><strong>元学习单元原理</strong>。元学习单元的对外接口是一个把输入特征
+<span class="math notranslate nohighlight">\(\boldsymbol{h}^{\text{input}}\)</span> 映射到输出特征
+<span class="math notranslate nohighlight">\(\boldsymbol{h}^{\text{output}}\)</span> 的函数，记作
+<span class="math notranslate nohighlight">\(\text{Meta}(\cdot)\)</span>：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-13">
-<span class="eqno">(3.5.22)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-13" title="Permalink to this equation">¶</a></span>\[h^{output} = \text{Meta}(h^{input}),\]</div>
-<p>其中，元学习单元处理的过程如下：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-14">
-<span class="eqno">(3.5.23)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-14" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
-\text{输入：} &amp; \quad \text{场景信息表征 } \tilde{\boldsymbol{S}}, \text{ 输入特征 } \boldsymbol{h}_{\text{input}} \\
-\text{输出：} &amp; \quad \text{输出特征 } \boldsymbol{h}^{\text{output}} \\
+<span class="eqno">(2.5.25)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-13" title="Permalink to this equation">¶</a></span>\[\boldsymbol{h}^{\text{output}} = \text{Meta}(\boldsymbol{h}^{\text{input}})\]</div>
+<p>它内部并不直接学习这个映射，而是先用场景信息表征
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span> 生成一个 <span class="math notranslate nohighlight">\(K\)</span> 层小型 MLP
+的所有层参数，再用这个临时 MLP 处理
+<span class="math notranslate nohighlight">\(\boldsymbol{h}^{\text{input}}\)</span>。具体过程如下：</p>
+<div class="pseudocode">
+\[
+\begin{aligned}
+\text{输入：} & \quad \text{场景信息表征 } \tilde{\boldsymbol{S}}, \text{ 输入特征 } \boldsymbol{h}^{\text{input}} \\
+\text{输出：} & \quad \text{输出特征 } \boldsymbol{h}^{\text{output}} \\
 \text{步骤：} \\
-&amp; 1. \quad \text{初始化：} \\
-&amp; \quad \quad \boldsymbol{h}^{(0)} = \boldsymbol{h}_{\text{input}} \\
-&amp; 2. \quad \text{动态参数生成：} \\
-&amp; \quad \quad \text{对于每一层元学习处理（} i \text{ 从 } 1 \text{ 到 } K \text{）：} \\
-&amp; \quad \quad \quad \boldsymbol{W}^{(i-1)} = \text{Reshape}(\boldsymbol{V}_w \tilde{\boldsymbol{S}} + \boldsymbol{v}_w) \\
-&amp; \quad \quad \quad \boldsymbol{b}^{(i-1)} = \text{Reshape}(\boldsymbol{V}_b \tilde{\boldsymbol{S}} + \boldsymbol{v}_b) \\
-&amp; 3. \quad \text{元学习处理：} \\
-&amp; \quad \quad \text{对于每一层元学习处理（} i \text{ 从 } 1 \text{ 到 } K \text{）：} \\
-&amp; \quad \quad \quad \boldsymbol{h}^{(i)} = \sigma(\boldsymbol{W}^{(i-1)} \boldsymbol{h}^{(i-1)} + \boldsymbol{b}^{(i-1)}) \\
-&amp; 4. \quad \text{输出：} \\
-&amp; \quad \quad \boldsymbol{h}^{\text{output}} = \boldsymbol{h}^{(K)}
-\end{aligned}\end{split}\]</div>
-<p>元学习单元在后续多专家融合、多任务塔的建模中都有使用，为了方便理解，我们可以将经过元学习单元处理过的特征看成是，特征处理时注入了场景信息的一种类似MLP的通用结构。</p>
-<p><strong>Attention元网络</strong></p>
-<p>传统的多专家融合方式是将样本中的部分特征输入到门控网络中得到多个专家的融合参数，这种方式在模型训练的过程中，门控网络可以学习到任务与专家之间的关系，却忽略了场景的因素。为此，Attention网络在计算融合权重时引入场景信息，实现了不同场景的融合参数是更个性化的，权重系数的计算如下：</p>
+& 1. \quad \text{初始化：} \\
+& \quad \quad \boldsymbol{h}^{(0)} = \boldsymbol{h}^{\text{input}} \\
+& 2. \quad \text{动态参数生成（} i \text{ 从 } 1 \text{ 到 } K \text{）：} \\
+& \quad \quad \boldsymbol{W}^{(i-1)} = \text{reshape}(\boldsymbol{V}^{(i-1)}_w \tilde{\boldsymbol{S}} + \boldsymbol{v}^{(i-1)}_w) \\
+& \quad \quad \boldsymbol{b}^{(i-1)} = \text{reshape}(\boldsymbol{V}^{(i-1)}_b \tilde{\boldsymbol{S}} + \boldsymbol{v}^{(i-1)}_b) \\
+& 3. \quad \text{元学习前向（} i \text{ 从 } 1 \text{ 到 } K \text{）：} \\
+& \quad \quad \boldsymbol{h}^{(i)} = \sigma(\boldsymbol{W}^{(i-1)} \boldsymbol{h}^{(i-1)} + \boldsymbol{b}^{(i-1)}) \\
+& 4. \quad \text{输出：} \\
+& \quad \quad \boldsymbol{h}^{\text{output}} = \boldsymbol{h}^{(K)}
+\end{aligned}
+\]
+</div><p>其中
+<span class="math notranslate nohighlight">\(\boldsymbol{V}^{(i-1)}_w, \boldsymbol{v}^{(i-1)}_w, \boldsymbol{V}^{(i-1)}_b, \boldsymbol{v}^{(i-1)}_b\)</span>
+是元学习器自身的可训练参数，用于把 <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>
+映射到任务网络第 <span class="math notranslate nohighlight">\(i\)</span> 层的参数，即图 (b) 中各层的
+<span class="math notranslate nohighlight">\(\text{FCN}_{\text{meta}}\)</span>，被生成的每一层即图中的
+FCN（原论文式中省略了层标记）。</p>
+<p>可以把经过元学习单元处理后的输出，看作“在普通 MLP
+的前向中注入了场景信息”——网络结构本身像
+MLP，但每一层的参数都依赖当前样本的场景。下面把这个通用模块用在多专家融合和多任务塔两处。</p>
+<p><strong>注意力元网络</strong>位于 <a class="reference internal" href="#m2m-meta-unit-structure"><span class="std std-numref">图2.5.10</span></a> (a)
+的左侧。常规的多专家融合靠一个门控网络读取部分输入特征，输出各专家的融合权重——这种做法能学到任务与专家之间的关系，但场景信息没有显式参与。M2M
+模型把门控网络替换成元学习单元
+<span class="math notranslate nohighlight">\(\text{Meta}_t(\cdot)\)</span>，让融合权重也按场景动态生成：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-14">
+<span class="eqno">(2.5.26)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-14" title="Permalink to this equation">¶</a></span>\[\begin{split}a_{t_i} = \boldsymbol{v}^\top \text{Meta}_t\!\left([\boldsymbol{E}_i \parallel \boldsymbol{T}_t]\right) \\
+\alpha_{t_i} = \frac{\exp(a_{t_i})}{\sum_{j=1}^k \exp(a_{t_j})} \\
+\boldsymbol{R}_t = \sum_{i=1}^k \alpha_{t_i} \boldsymbol{E}_i\end{split}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(k\)</span> 为专家数，<span class="math notranslate nohighlight">\(\boldsymbol{E}_i\)</span> 是第 <span class="math notranslate nohighlight">\(i\)</span>
+个专家的输出表征，<span class="math notranslate nohighlight">\(\boldsymbol{T}_t\)</span> 是任务 <span class="math notranslate nohighlight">\(t\)</span>
+的任务信息表征，<span class="math notranslate nohighlight">\([\boldsymbol{E}_i \parallel \boldsymbol{T}_t]\)</span>
+表示两者拼接，<span class="math notranslate nohighlight">\(\boldsymbol{v}\)</span> 是把 <span class="math notranslate nohighlight">\(\text{Meta}_t\)</span>
+输出投影成标量的向量参数；<span class="math notranslate nohighlight">\(a_{t_i}\)</span> 经 Softmax 归一化得到任务
+<span class="math notranslate nohighlight">\(t\)</span> 对第 <span class="math notranslate nohighlight">\(i\)</span> 个专家的融合权重
+<span class="math notranslate nohighlight">\(\alpha_{t_i}\)</span>；<span class="math notranslate nohighlight">\(\boldsymbol{R}_t\)</span> 是任务 <span class="math notranslate nohighlight">\(t\)</span>
+融合多专家后的表征。<span class="math notranslate nohighlight">\(\text{Meta}_t\)</span> 内部依赖场景信息表征
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>，因此整套权重的生成过程都是场景感知的。</p>
+<p><strong>任务塔元网络</strong>位于图 (a)
+的右侧。任务塔的部分也用同一套元学习单元来增强场景表达，并以残差连接的形式叠加多层：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-15">
-<span class="eqno">(3.5.24)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-15" title="Permalink to this equation">¶</a></span>\[\begin{split}a_{t_i} = \boldsymbol{v}^T \text{Meta}_t([\boldsymbol{E}_i \parallel \boldsymbol{T}_t]) \\
-\alpha_{t_i} = \frac{\exp(a_{t_i})}{\sum_{j=1}^M \exp(a_{t_j})} \\
-\boldsymbol{R}_t = \sum_{i=1}^k \alpha_{t_i} \boldsymbol{E}_{t_i}\end{split}\]</div>
-<p>其中，<span class="math notranslate nohighlight">\(\boldsymbol{R}_t\)</span>是任务<span class="math notranslate nohighlight">\(t\)</span>融合多专家后的表征，<span class="math notranslate nohighlight">\(E_i,T_t\)</span>分别是第<span class="math notranslate nohighlight">\(i\)</span>个专家的特征和任务<span class="math notranslate nohighlight">\(t\)</span>的任务信息表征。</p>
-<p><strong>Tower元网络</strong>
-为了进一步增强场景信息的表征能力，和Attention元网络类似，在多任务塔输出时也引入了元学习单元，并且通过残差的方式实现，Tower元网络的数学形式如下：</p>
-<div class="math notranslate nohighlight" id="equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-16">
-<span class="eqno">(3.5.25)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-16" title="Permalink to this equation">¶</a></span>\[\begin{split}\boldsymbol{L}_t^{(0)} = \boldsymbol{R}_t, \\
-\boldsymbol{L}_t^{(j)} = \sigma( \text{Meta}^{(j-1)}( \boldsymbol{L}_t^{(j-1)} ) + \boldsymbol{L}_t^{(j-1)} ), \quad \forall j \in 1, 2, \ldots, L\end{split}\]</div>
-<p><strong>代码实践</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">run_experiment</span><span class="p">(</span><span class="s1">&#39;m2m&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="output highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+----------------+-------------+-----------------+--------------+---------------------+</span>
-<span class="o">|</span>   <span class="n">auc_is_click</span> <span class="o">|</span>   <span class="n">auc_macro</span> <span class="o">|</span>   <span class="n">gauc_is_click</span> <span class="o">|</span>   <span class="n">gauc_macro</span> <span class="o">|</span>   <span class="n">val_user_is_click</span> <span class="o">|</span>
-<span class="o">+================+=============+=================+==============+=====================+</span>
-<span class="o">|</span>         <span class="mf">0.6681</span> <span class="o">|</span>      <span class="mf">0.6681</span> <span class="o">|</span>          <span class="mf">0.6119</span> <span class="o">|</span>       <span class="mf">0.6119</span> <span class="o">|</span>                 <span class="mi">217</span> <span class="o">|</span>
-<span class="o">+----------------+-------------+-----------------+--------------+---------------------+</span>
-</pre></div>
-</div>
+<span class="eqno">(2.5.27)<a class="headerlink" href="#equation-chapter-2-ranking-5-multi-scenario-2-dynamic-weight-15" title="Permalink to this equation">¶</a></span>\[\begin{split}\boldsymbol{L}_t^{(0)} = \boldsymbol{R}_t \\
+\boldsymbol{L}_t^{(j)} = \sigma\!\left( \text{Meta}^{(j-1)}\!\left( \boldsymbol{L}_t^{(j-1)} \right) + \boldsymbol{L}_t^{(j-1)} \right), \quad j \in \{1, 2, \ldots, L\}\end{split}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\boldsymbol{L}_t^{(j)}\)</span> 是任务 <span class="math notranslate nohighlight">\(t\)</span> 在第 <span class="math notranslate nohighlight">\(j\)</span>
+层任务塔的输出，初值取自融合后的表征
+<span class="math notranslate nohighlight">\(\boldsymbol{R}_t\)</span>；<span class="math notranslate nohighlight">\(\text{Meta}^{(j-1)}(\cdot)\)</span> 是第
+<span class="math notranslate nohighlight">\(j-1\)</span> 层的元学习单元，它根据 <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{S}}\)</span>
+动态生成任务塔的层参数，残差连接保证训练稳定。</p>
 </section>
 </section>
 </section>
@@ -790,16 +691,21 @@ y_{i}=\sigma(\boldsymbol{U}(\boldsymbol{S}_{i}\boldsymbol{V}\boldsymbol{x}_{i}))
       <span class="caption-text">Table Of Contents</span>
     </p>
     <ul>
-<li><a class="reference internal" href="#">3.5.2. 动态权重建模</a><ul>
-<li><a class="reference internal" href="#pepnet">3.5.2.1. PEPNET</a><ul>
-<li><a class="reference internal" href="#epnet">3.5.2.1.1. EPNet：场景感知的嵌入个性化</a></li>
-<li><a class="reference internal" href="#ppnet">3.5.2.1.2. PPNet：用户感知的参数个性化</a></li>
+<li><a class="reference internal" href="#">2.5.2. 动态权重建模</a><ul>
+<li><a class="reference internal" href="#pepnet">2.5.2.1. PEPNet 模型</a><ul>
+<li><a class="reference internal" href="#epnet">2.5.2.1.1. EPNet：基于场景感知的嵌入个性化</a></li>
+<li><a class="reference internal" href="#ppnet">2.5.2.1.2. PPNet：基于用户感知的参数个性化</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#apg">3.5.2.2. APG</a></li>
-<li><a class="reference internal" href="#m2m">3.5.2.3. M2M</a><ul>
-<li><a class="reference internal" href="#id6">3.5.2.3.1. 主干网络</a></li>
-<li><a class="reference internal" href="#id7">3.5.2.3.2. 元学习网络</a></li>
+<li><a class="reference internal" href="#apg">2.5.2.2. APG 模型</a><ul>
+<li><a class="reference internal" href="#id5">2.5.2.2.1. 低秩参数化</a></li>
+<li><a class="reference internal" href="#id6">2.5.2.2.2. 分解前向计算</a></li>
+<li><a class="reference internal" href="#id7">2.5.2.2.3. 参数共享与过参数化</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#m2m">2.5.2.3. M2M 模型</a><ul>
+<li><a class="reference internal" href="#id9">2.5.2.3.1. 主干网络</a></li>
+<li><a class="reference internal" href="#id10">2.5.2.3.2. 元学习网络</a></li>
 </ul>
 </li>
 </ul>
@@ -816,14 +722,14 @@ y_{i}=\sigma(\boldsymbol{U}(\boldsymbol{S}_{i}\boldsymbol{V}\boldsymbol{x}_{i}))
          <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
          <div class="pagenation-text">
             <span class="pagenation-direction">Previous</span>
-            <div>3.5.1. 多塔结构</div>
+            <div>2.5.1. 多塔结构建模</div>
          </div>
      </a>
      <a id="button-next" href="../6.summary.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
          <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
         <div class="pagenation-text">
             <span class="pagenation-direction">Next</span>
-            <div>3.6. 本章总结</div>
+            <div>2.6. 本章总结</div>
         </div>
      </a>
   </div>

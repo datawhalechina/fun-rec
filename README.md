@@ -12,52 +12,65 @@
 > **注意：本项目仍在开发中，代码与内容更新较为频繁，暂不接受 Pull Request。**
 > 如果您有任何建议或问题，欢迎通过 [Issue](https://github.com/datawhalechina/fun-rec/issues) 进行反馈。
 
-本书系统介绍了推荐系统从传统级联架构到生成式范式的完整技术演进。内容分为两大板块：上篇覆盖协同过滤、向量召回、序列召回等候选检索技术，以及特征交叉、多目标建模、多场景建模等精排与重排方法；下篇聚焦前沿生成式推荐，涵盖大模型基础、Scaling Law 架构探索、端到端生成式建模、思维链推理与扩散模型推荐等最新范式，并附有完整的生产级系统实战项目。适合具备机器学习基础、希望系统掌握推荐算法核心原理与工程实践的读者。
+本书从级联架构讲到生成式范式。第 1–3 章介绍召回、精排与重排；第 4–7 章讨论生成式推荐基础、物品 Token 化、特征交叉与序列统一建模，以及 OneRec、生成式搜索和 OneReason；第 8 章通过电影推荐系统串起离线训练、在线服务与前端交互。适合具备机器学习基础、希望系统掌握推荐算法原理与工程实践的读者。
+
+## 💻 配套环境与代码
+
+书中讲解算法原理和系统方法，随书代码的安装、数据下载和运行方式在这里维护。第 8 章电影推荐项目的部署步骤见 [`web_project/README.md`](web_project/README.md)。先安装 `uv`（例如 `pip install uv`），以下命令均在仓库根目录执行。TensorFlow 和 PyTorch 使用各自的依赖环境，可以分别运行。
+
+### 数据下载
+
+将 [MovieLens latest-small 和 1M](https://grouplens.org/datasets/movielens/) 分别解压到 `data/raw/ml-latest-small/`、`data/raw/ml-1m/`；运行排序和多任务模型的真实数据实验，还需将 [KuaiRand-1K](https://github.com/chongminggao/KuaiRand) 解压到 `data/raw/kuairand/KuaiRand-1K/`。重排样例来自[电商重排公开数据](https://github.com/zyhfjx2019/drr/tree/master/dataset)，放在 `data/raw/e_commerce/sample_data/`。数据放在其他位置时，可复制 [`.env.example`](.env.example) 为 `.env` 并填写原始数据和预处理缓存的路径。完整的 KuaiRand 预处理可能占用较多内存，可先对原始日志及对应元数据抽样，再使用独立缓存目录运行。
+
+### 分别验证模型代码
+
+TensorFlow 环境使用 Python 3.10。下面的命令在真实 MovieLens latest-small 数据上训练和评估第 5–6 章的六个统一排序示例，输出 AUC、gAUC 和有效用户数；首次运行会生成预处理缓存。
+
+```bash
+uv sync --locked --python 3.10
+FUNREC_RAW_DATA_PATH="$PWD/data/raw" FUNREC_PROCESSED_DATA_PATH="$PWD/tmp/tf-cache" \
+  uv run --locked python book/test_models.py --model \
+  rankmixer tokenmixer_large unimixer onetrans mixformer hyformer
+```
+
+PyTorch 环境使用 Python 3.12，目前锁定 Linux x86-64 CPU。下面的命令用合成样本检查 44 个已注册模型的训练、评估和 checkpoint 写入，不需要下载数据；`Passed 44/44` 表示运行路径通过，并不代表 44 个模型均已完成真实数据效果验证。
+
+```bash
+uv sync --locked --project torch_project --python 3.12
+uv run --project torch_project --locked python scripts/test_torch_models.py \
+  --model all --smoke --epochs 1 --batch-size 32 --output-dir tmp/torch-smoke
+```
+
+需要用真实数据验证 PyTorch 模型时，去掉 `--smoke`，按需指定模型、原始数据目录和独立缓存目录。下面用 MovieLens latest-small 验证 RankMixer 和 ItemCF。
+
+```bash
+uv run --project torch_project --locked python scripts/test_torch_models.py \
+  --model rankmixer item_cf --epochs 1 --raw-data-dir data/raw \
+  --processed-data-dir tmp/torch-cache --output-dir tmp/torch-models
+```
+
+TensorFlow 和 PyTorch 的实现分别位于 [`src/funrec/`](src/funrec/) 和 [`src/funrec_torch/`](src/funrec_torch/)。两套实现共用 [`src/funrec_core/`](src/funrec_core/) 中的配置、数据处理、特征和指标代码。第 5–6 章的六个统一模型是可训练的教学实现，未覆盖论文中的全部大规模训练优化。参考的 UniRank 代码固定于[此提交](https://github.com/salmon1802/UniRank/tree/90bb99a60724e975ec565836266fd86dcad0039d)，相关许可与修改说明见 [`LICENSE-UniRank.txt`](LICENSE-UniRank.txt) 和源码文件头。
 
 ## 📖 章节目录
 
-**上篇：级联架构**
+前置内容：[前言](https://datawhalechina.github.io/fun-rec/chapter_preface/index.html) · [符号](https://datawhalechina.github.io/fun-rec/chapter_notation/index.html) · [引言：推荐系统是什么](https://datawhalechina.github.io/fun-rec/chapter_0_introduction/index.html)
 
-- **1. 推荐系统概述**
-  - 推荐系统是什么？/ 本书概览
-- **2. 快速候选召回**
-  - 协同过滤：物品CF / 用户CF / 矩阵分解
-  - 向量召回：I2I / U2I
-  - 序列召回：用户兴趣表示 / 全量兴趣建模与流式索引
-- **3. 精准偏好预测**
-  - 记忆与泛化
-  - 特征交叉：二阶 / 高阶
-  - 序列建模：局部激活注意力机制 / 兴趣演化建模 / 行为到会话序列建模
-  - 多目标建模：基础结构演进 / 任务依赖建模 / 多目标损失融合
-  - 多场景建模：多塔结构 / 动态权重建模
-- **4. 重排多样性建模**
-  - 基于贪心的重排：最大边际相关性 / 行列式点过程
-  - 基于个性化的重排：Transformer重排模型 / 基于排列组合的重排模型
+**级联架构（第 1–3 章）**
 
-**下篇：生成式范式**
+- **[1. 快速候选召回](https://datawhalechina.github.io/fun-rec/chapter_1_retrieval/index.html)**：协同过滤、I2I 召回、双塔模型、序列召回、流式索引召回。
+- **[2. 精准偏好预测](https://datawhalechina.github.io/fun-rec/chapter_2_ranking/index.html)**：记忆与泛化、特征交叉、序列建模、多目标建模、多场景建模。
+- **[3. 重排多样性建模](https://datawhalechina.github.io/fun-rec/chapter_3_rerank/index.html)**：基于贪心算法与个性化模型的重排策略。
 
-- **5. 生成式推荐基础**
-  - 推荐范式的演进：判别式建模 / 生成式核心思想 / 两种范式的本质区别
-  - 生成式架构的基石：Transformer / Diffusion模型
-  - LLM建模的基本流程：三阶段范式 / 从LLM到生成式推荐
-  - 推荐中的Tokenizer技术：范式演进 / 端到端离散化 / 工业级方案 / 核心挑战
-- **6. Scaling Law架构探索**
-  - HSTU架构演进：Scaling Law首次探索 / 生成式推荐的工程突破 / 混合范式的突破
-  - 硬件感知架构设计：Hardware-Aware统一架构 / 统一序列与特征交叉建模
-- **7. 端到端生成式建模**
-  - OneRec的架构演进：OneRec-V1开创性探索 / OneRec-V2效率与性能突破
-  - 查询补全与商品检索：OneSug查询补全生成 / OneSearch商品检索生成
-  - 竞价机制与多场景广告：EGA统一竞价与生成 / GPR预训练驱动广告生成
-- **8. 会思考的推荐模型**
-  - 协同语义与语言语义的统一：物品索引学习 / 语义对齐训练 / PLUM框架
-  - OneRec-Think的思考框架：物品对齐 / 推理激活 / 推理增强 / Think-Ahead架构
-  - 自主推理的探索：RecZero / RecOne / 未来图景
-- **9. 基于扩散的推荐模型**
-  - 推荐中的扩散模型基础：Diffusion分类 / 前向加噪与反向去噪 / 训练与采样 / 条件生成
-  - 基于扩散的数据增强：DiffuASR序列增强 / Diff-MSR跨场景增强
-  - 特征增强与多样性优化：AsymDiffRec特征增强 / DMSG多样性优化
-- **10. 生产级推荐系统构建**
-  - 项目背景与目标 / 系统架构设计 / 离线流水线 / 在线流程 / 前端与交互 / 部署与运维
+**生成式范式与架构演进（第 4–7 章）**
+
+- **[4. 生成式推荐基础](https://datawhalechina.github.io/fun-rec/chapter_4_gr_basic/index.html)**：推荐范式的演进、生成式推荐中的物品 Token 化。
+- **[5. 特征交叉架构演进](https://datawhalechina.github.io/fun-rec/chapter_5_feature_crossing/index.html)**：RankMixer、TokenMixer-Large、UG-Sep、UniMixer。
+- **[6. 序列与特征统一建模](https://datawhalechina.github.io/fun-rec/chapter_6_unified_modeling/index.html)**：用户级序列建模、OneTrans、MixFormer、HyFormer、Kunlun。
+- **[7. 从端到端生成到推理](https://datawhalechina.github.io/fun-rec/chapter_7_gr_e2e/index.html)**：OneRec、OneSug 与 OneSearch、OneReason。
+
+**项目实践**
+
+- **[8. 生产级推荐系统构建](https://datawhalechina.github.io/fun-rec/chapter_9_projects/index.html)**：项目背景、系统架构、离线与在线流程、前端交互、部署运维。
 
 
 为了方便学习和交流，**我们建立了FunRec学习社区（微信群+知识星球）**，微信群方便大家平时日常交流和讨论，知识星球方便沉淀内容，B站上还有一些早期录制的相关视频[跟技术相关的分享内容都放在了B站](https://space.bilibili.com/431850986/channel/collectiondetail?sid=339597)。由于微信群的二维码只有7天内有效，所以直接加下面这个微信，备注：**Fun-Rec**，会被拉到Fun-Rec交流群，如果觉得微信群比较吵建议直接加知识星球！。

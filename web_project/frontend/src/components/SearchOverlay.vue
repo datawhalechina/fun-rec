@@ -31,7 +31,7 @@
                 ref="searchInput"
                 v-model="searchQuery"
                 type="text"
-                placeholder="Search movies by title, genre, or description..."
+                placeholder="按片名、类型或简介搜索电影…"
                 class="w-full pl-12 pr-20 py-4 bg-datawhale-lightgray text-gray-800 text-lg rounded-lg border-2 border-gray-200 focus:border-datawhale-blue focus:outline-none transition-colors placeholder-gray-400"
                 @keydown.esc="closeSearch"
               />
@@ -56,7 +56,7 @@
               <button
                 @click="closeSearch"
                 class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                title="Close (ESC)"
+                title="关闭（Esc）"
               >
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -72,9 +72,9 @@
             <!-- 搜索统计 -->
             <div v-if="searchQuery && !isSearching" class="mt-3 text-sm text-gray-500">
               <span v-if="searchResults.length > 0">
-                Found {{ searchResults.length }} movie{{ searchResults.length !== 1 ? 's' : '' }}
+                找到 {{ searchResults.length }} 部电影
               </span>
-              <span v-else-if="hasSearched">No results found</span>
+              <span v-else-if="hasSearched">没有找到结果</span>
             </div>
           </div>
         </div>
@@ -85,7 +85,7 @@
           <div v-if="isSearching" class="flex justify-center items-center py-20">
             <div class="flex items-center space-x-3">
               <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-datawhale-blue"></div>
-              <span class="text-gray-500 text-lg">Searching...</span>
+              <span class="text-gray-500 text-lg">搜索中…</span>
             </div>
           </div>
 
@@ -104,8 +104,8 @@
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-            <h3 class="text-2xl font-semibold text-gray-500 mb-2">Start typing to search</h3>
-            <p class="text-gray-400">Find movies by title, genre, or description</p>
+            <h3 class="text-2xl font-semibold text-gray-500 mb-2">输入关键词开始搜索</h3>
+            <p class="text-gray-400">可按片名、类型或简介查找电影</p>
           </div>
 
           <!-- 空状态 - 无结果 -->
@@ -123,8 +123,8 @@
                 d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h3 class="text-2xl font-semibold text-gray-500 mb-2">No results found</h3>
-            <p class="text-gray-400">Try different keywords or check your spelling</p>
+            <h3 class="text-2xl font-semibold text-gray-500 mb-2">没有找到结果</h3>
+            <p class="text-gray-400">换个关键词试试</p>
           </div>
 
           <!-- 结果网格 -->
@@ -262,7 +262,7 @@ const clearSearch = () => {
 }
 
 const handleImageError = (event) => {
-  event.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23333"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="%23666"%3ENo Poster%3C/text%3E%3C/svg%3E'
+  event.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect width="200" height="300" fill="%23333"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="20" fill="%23666"%3E%E6%9A%82%E6%97%A0%E6%B5%B7%E6%8A%A5%3C/text%3E%3C/svg%3E'
 }
 </script>
 

@@ -18,6 +18,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css" />
     <link rel="stylesheet" type="text/css" href="_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
     <script src="_static/jquery.js"></script>
     <script src="_static/underscore.js"></script>
@@ -55,14 +56,6 @@
       </div>
 </form>
         
-<a id="button-show-source"
-    class="mdl-button mdl-js-button mdl-button--icon"
-    href="_sources/index.rst.txt" rel="nofollow">
-  <i class="material-icons">code</i>
-</a>
-<div class="mdl-tooltip" data-mdl-for="button-show-source">
-Show Source
-</div>
         </nav>
     </div>
     <div class="mdl-layout__header-row header-links">
@@ -98,119 +91,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -244,119 +228,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -637,272 +612,247 @@ Show Source
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="chapter_0_introduction/index.html">1. 推荐系统是什么？</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_0_introduction/index.html#id2">1.1. 微观视角：推荐问题的两种根本范式</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_0_introduction/index.html#id3">1.2. 工业视角：规模化的两条技术路线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_0_introduction/index.html#id4">1.3. 宏观视角：构建多方共赢的生态系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html#wide">2.1.1. Wide 部分：记忆的捷径</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html#deep">2.1.2. Deep 部分：学习复杂关系</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html#wide-deep">2.1.3. Wide 部分和 Deep 部分相结合</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/3.sequence.html">3.3. 序列建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/3.sequence.html#id2">3.3.1. 局部激活的注意力机制</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/3.sequence.html#id4">3.3.2. 兴趣的演化建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/3.sequence.html#id6">3.3.3. 从行为序列到会话序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/3.sequence.html">2.3. 序列建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/3.sequence.html#din">2.3.1. DIN 模型：基于局部激活的注意力机制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/3.sequence.html#dien">2.3.2. DIEN 模型：兴趣的演化建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/3.sequence.html#dsin">2.3.3. DSIN 模型：从行为序列到会话序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/1.greedy.html#id2">4.1.1. 最大边际相关性重排</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/1.greedy.html#id4">4.1.2. 行列式点过程重排</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/1.greedy.html#sec-mmr-rerank">3.1.1. 最大边际相关性重排</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/1.greedy.html#id5">3.1.2. 行列式点过程重排</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/2.personalized.html#transformer">4.2.1. Transformer个性化重排模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/2.personalized.html#id3">4.2.2. 基于排列组合的重排模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/2.personalized.html#transformer">3.2.1. 基于 Transformer 的个性化重排模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_3_rerank/2.personalized.html#id7">3.2.2. 基于排列组合的重排模型</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/1.gr_intro.html#id2">5.1.1. 判别式推荐的建模方式</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/1.gr_intro.html#id3">5.1.2. 生成式推荐的核心思想</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/1.gr_intro.html#id4">5.1.3. 两种范式的本质区别</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/1.gr_intro.html#id2">4.1.1. 判别式推荐的建模方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/1.gr_intro.html#id3">4.1.2. 生成式推荐的核心思想</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/1.gr_intro.html#id4">4.1.3. 两种范式的本质区别</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/2.gr_arch_base.html#transformer">5.2.1. Transformer架构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/2.gr_arch_base.html#diffusion">5.2.2. Diffusion模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html#id1">4.2.1. 物品 Token 化范式的演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html#id18">4.2.2. 端到端离散化技术</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html#id32">4.2.3. 工业级方案</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_4_gr_basic/4.codebook.html#id42">4.2.4. 核心挑战与应对思路</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/3.llm_base.html#id1">5.3.1. LLM建模的三阶段范式</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/3.llm_base.html#id10">5.3.2. 从LLM到生成式推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html#id1">5.4.1. Tokenizer范式演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html#id16">5.4.2. 端到端离散化技术</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html#id25">5.4.3. 工业级方案</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_5_gr_basic/4.codebook.html#id33">5.4.4. 核心挑战与应对</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html#token">5.1.1. 特征 Token 化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html#id2">5.1.2. 异构特征交叉的取舍</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html#token-ffn">5.1.3. Token 级 FFN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/1.rankmixer.html#id3">5.1.4. 稀疏专家扩容与训练推理分离</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/2.tokenmixer_large.html#id2">5.2.1. 混合与还原</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/2.tokenmixer_large.html#id3">5.2.2. 深层训练稳定化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/2.tokenmixer_large.html#token">5.2.3. Token 级稀疏混合专家</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id3">6.1.1. 范式转变：从物品序列到行为序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id5">6.1.2. 统一异构特征空间</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id6">6.1.3. 训练效率的飞跃</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id7">6.1.4. HSTU架构：为推荐优化的序列模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id10">6.1.5. 训练与推理的工程优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id11">6.1.6. 推荐系统的Scaling Law</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/1.hstu.html#id12">6.1.7. 为什么HSTU能够突破？</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/3.ug_sep.html#token-token">5.3.1. 用户 Token 与候选 Token 分离</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/3.ug_sep.html#token-ffn">5.3.2. 可复用的 Token 级 FFN</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/2.gen_rank.html#id1">6.2.1. 追本溯源：什么才是本质</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/2.gen_rank.html#action-oriented">6.2.2. Action-Oriented：重新理解任务本质</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/2.gen_rank.html#id3">6.2.3. 位置与时间：该学习什么、该编码什么</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html#id3">5.4.1. 从置换矩阵到可学习混合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html#id4">5.4.2. 从统一视角看三条路线</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html#unimixing-lite">5.4.3. UniMixing-Lite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_5_feature_crossing/4.unimixer.html#id5">5.4.4. 深度扩展与训练策略</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/3.mtgr.html#vs">6.3.1. 范式的再思考：生成 vs 判别</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/3.mtgr.html#id4">6.3.2. 架构创新的原理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html#id3">6.4.1. RankMixer整体架构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html#token-mixing">6.4.2. Token Mixing机制</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html#per-token-ffn">6.4.3. Per-Token FFN</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/4.rankmixer.html#sparse-moe">6.4.4. Sparse MoE扩展</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html#hstu">6.1.1. HSTU：从逐候选项打分到用户级序列建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html#scaling-law">6.1.2. 推荐场景下 Scaling Law 的验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html#genrank">6.1.3. GenRank：自回归的必要性与结构简化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html#mtgr">6.1.4. MTGR：交叉特征重新纳入生成式架构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/1.user_sequence.html#id6">6.1.5. 序列建模效率与交叉特征保留的两难</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html#tokenization">6.5.1. 统一 Tokenization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html#mixed-parameterization">6.5.2. Mixed Parameterization 的核心机制</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html#pyramid-stack">6.5.3. Pyramid Stack 渐进式蒸馏</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html#cross-request-kv-caching">6.5.4. Cross-Request KV Caching</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_6_scaling/5.one_trans.html#id3">6.5.5. 统一建模的本质</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html#token">6.2.1. 序列与非序列 Token</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html#id2">6.2.2. 参数共享与归一化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html#kv">6.2.3. 因果方向注意力与 KV 缓存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/2.onetrans.html#id3">6.2.4. 金字塔式序列压缩</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html#id2">6.3.1. 共缩放问题</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html#id3">6.3.2. 头划分与查询混合器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html#id4">6.3.3. 交叉注意力检索与信号融合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/3.mixformer.html#ui-mixformer">6.3.4. UI-MixFormer：用户侧与物品侧的解耦复用</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html#onerec-v1">7.1.1. OneRec-V1：开创性探索</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html#onerec-v2">7.1.2. OneRec-V2：效率与性能突破</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/4.hyformer.html#token">6.4.1. 全局 Token 与查询生成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/4.hyformer.html#id2">6.4.2. 查询解码与增强</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/4.hyformer.html#id3">6.4.3. 分层堆叠与多序列建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html#onesug">7.2.1. OneSug：查询补全生成</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html#onesearch">7.2.2. OneSearch：商品检索生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/5.kunlun.html#id2">6.5.1. 序列建模与特征交互的双向协同</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/5.kunlun.html#id3">6.5.2. 从时间编码到全局交互池化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_6_unified_modeling/5.kunlun.html#id5">6.5.3. 计算跳过与事件级个性化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/3.ad.html#ega">7.3.1. EGA：统一竞价与生成</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/3.ad.html#gpr">7.3.2. GPR：预训练驱动的广告生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html#onerec-v1">7.1.1. OneRec-V1：统一检索与排序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/1.recommendation.html#onerec-v2">7.1.2. OneRec-V2：高效生成与规模化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html#onesug">7.2.1. OneSug：查询补全</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/2.search.html#onesearch">7.2.2. OneSearch：商品检索</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html#llm">7.3.1. LLM 与推荐模型：建模范式的差异</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html#id4">7.3.2. 感知与认知：推荐推理框架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html#id5">7.3.3. 预训练、监督微调与强化学习</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_7_gr_e2e/3.reasoning.html#onereason-onerec">7.3.4. 快慢协同：OneReason 与 OneRec</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/1.semantic_alignment.html#id3">8.1.1. 物品索引学习</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/1.semantic_alignment.html#id4">8.1.2. 语义对齐训练</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/1.semantic_alignment.html#plum">8.1.3. 工业级语义对齐：PLUM框架</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/1.intro.html#id2">8.1.1. 项目背景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/1.intro.html#id3">8.1.2. 项目目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/1.intro.html#id4">8.1.3. 从离线实验到在线系统</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/1.intro.html#id5">8.1.4. 系统构成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/1.intro.html#id6">8.1.5. 配套代码与阅读路径</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html#id2">8.2.1. 物品对齐</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html#id3">8.2.2. 推理激活</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html#id7">8.2.3. 推理增强</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/2.reasoning_framework.html#think-ahead">8.2.4. Think-Ahead架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/2.architecture.html#id2">8.2.1. 整体架构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/2.architecture.html#id3">8.2.2. 两条核心流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/2.architecture.html#id6">8.2.3. 关键设计取舍</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/3.autonomous_reasoning.html#reczero">8.3.1. RecZero:纯强化学习的自主推理</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/3.autonomous_reasoning.html#recone">8.3.2. RecOne:冷启动增强的混合范式</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_8_thinking/3.autonomous_reasoning.html#id8">8.3.3. 自主推理的未来图景</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html#id2">8.3.1. 代码结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html#id3">8.3.2. 特征工程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html#id13">8.3.3. 召回模型训练</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html#id17">8.3.4. 排序模型训练</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/3.offline_pipeline.html#id20">8.3.5. 特征上线与模型部署</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html#id2">8.4.1. 代码结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html#id3">8.4.2. 冷启动检测与处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html#id7">8.4.3. 多路召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html#id11">8.4.4. 精准排序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html#id14">8.4.5. 多样性重排</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/4.online_pipeline.html#api">8.4.6. API 集成与服务启动</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/1.basics.html#diffusion">9.1.1. Diffusion模型的分类</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/1.basics.html#id6">9.1.2. 前向加噪与反向去噪过程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/1.basics.html#id11">9.1.3. 扩散模型的训练与采样</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/1.basics.html#id17">9.1.4. 条件生成与可控性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/5.frontend.html">8.5. 前端与交互</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#id2">8.5.1. 前端概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#id3">8.5.2. 项目结构与路由配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#id6">8.5.3. 核心组件设计</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#id10">8.5.4. 页面实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#api">8.5.5. API 集成与状态管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#id15">8.5.6. 搜索功能实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/5.frontend.html#id16">8.5.7. 用户认证与冷启动</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/2.augmentation.html#diffuasr">9.2.1. 序列增强：DiffuASR</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/2.augmentation.html#diff-msr">9.2.2. 跨场景增强：Diff-MSR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/6.deployment.html">8.6. 部署与运维</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/6.deployment.html#docker-compose">8.6.1. 为什么使用 Docker Compose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/6.deployment.html#id2">8.6.2. Docker Compose 配置详解</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/6.deployment.html#id6">8.6.3. 环境准备与启动流程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chapter_9_projects/6.deployment.html#id15">8.6.4. 服务健康检查与调试</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/3.application.html#asymdiffrec">9.3.1. 特征增强：AsymDiffRec</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_9_diffusion/3.application.html#dmsg">9.3.2. 多样性优化：DMSG</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/1.intro.html#id2">10.1.1. 本章的目标</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/1.intro.html#id3">10.1.2. 离线与在线的差异</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/1.intro.html#id4">10.1.3. 技术选型与数据集</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/1.intro.html#id5">10.1.4. 获取项目代码</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/1.intro.html#id6">10.1.5. 本章的学习路径</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/2.architecture.html#id2">10.2.1. 离线与在线系统</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/2.architecture.html#id3">10.2.2. 整体架构图</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/2.architecture.html#id8">10.2.3. 关键设计决策</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html#id2">10.3.1. 代码结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html#id3">10.3.2. 特征工程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html#id7">10.3.3. 召回模型训练</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html#id11">10.3.4. 排序模型训练</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/3.offline_pipeline.html#id14">10.3.5. 特征上线与模型部署</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html#id2">10.4.1. 代码结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html#id3">10.4.2. 冷启动检测与处理</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html#id7">10.4.3. 多路召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html#id10">10.4.4. 精准排序</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html#id13">10.4.5. 多样性重排</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/4.online_pipeline.html#api">10.4.6. API 集成与服务启动</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/5.frontend.html">10.5. 前端与交互</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/5.frontend.html#id2">10.5.1. 前端概述</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/5.frontend.html#id3">10.5.2. 项目结构与路由配置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/5.frontend.html#id6">10.5.3. 核心组件设计</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/5.frontend.html#api">10.5.4. API 集成与状态管理</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/5.frontend.html#id14">10.5.5. 搜索功能实现</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/5.frontend.html#id15">10.5.6. 用户认证与冷启动</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/6.deployment.html">10.6. 部署与运维</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/6.deployment.html#docker-compose">10.6.1. 为什么使用 Docker Compose</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/6.deployment.html#id2">10.6.2. Docker Compose 配置详解</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/6.deployment.html#id6">10.6.3. 环境准备与启动流程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="chapter_10_projects/6.deployment.html#id15">10.6.4. 服务健康检查与调试</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>

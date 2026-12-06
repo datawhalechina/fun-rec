@@ -1,4 +1,4 @@
-"""MovieLens 1M + IMDb 评分数据导入脚本
+"""电影数据导入脚本（MovieLens 1M + IMDb 评分，或数据目录 dataset.json 所描述的其他数据集）
 
 本脚本处理以下任务:
 - 数据库初始化（创建/重置表）
@@ -34,6 +34,7 @@ from app.models import (
 )
 from app.config import settings
 from app.core.security import get_password_hash
+from app.dataset import load_profile
 
 
 def load_pickle_file(file_path: str) -> pd.DataFrame:
@@ -427,8 +428,8 @@ def ingest_genres(db: Session, df_movies: pd.DataFrame):
     return list(all_genres)
 
 
-def create_test_user(db: Session, email: str = "test@funrec.com", password: str = "test123456"):
-    """创建用于开发的测试超级用户（偏好科幻类型）"""
+def create_test_user(db: Session, profile: Dict, email: str = "test@funrec.com", password: str = "test123456"):
+    """创建用于开发的测试超级用户（偏好类型与职业取自数据集设定，缺省为科幻、Engineer）"""
     print("\n=== 创建测试超级用户 ===")
     
     # 检查用户是否已存在
@@ -438,14 +439,14 @@ def create_test_user(db: Session, email: str = "test@funrec.com", password: str 
         print(f"⚠️  用户 {email} 已存在 (user_id={existing_user.user_id})")
         print(f"  超级用户: {'是' if existing_user.is_superuser else '否'}")
         print(f"  偏好类型: {existing_user.preferred_genres}")
-        # 如果 preferred_genres 未设置，则更新为科幻类型
+        # 如果 preferred_genres 未设置，则更新为数据集设定的偏好类型
         if not existing_user.preferred_genres:
-            existing_user.preferred_genres = ["Sci-Fi"]
+            existing_user.preferred_genres = list(profile["test_user"]["preferred_genres"])
             db.commit()
             print(f"  更新偏好类型为: {existing_user.preferred_genres}")
         return existing_user
     
-    # 创建新的测试超级用户（偏好科幻类型，用于冷启动演示）
+    # 创建新的测试超级用户（偏好类型用于冷启动演示）
     hashed_password = get_password_hash(password)
     
     test_user = User(
@@ -454,8 +455,8 @@ def create_test_user(db: Session, email: str = "test@funrec.com", password: str 
         hashed_password=hashed_password,
         gender="M",
         age="25",
-        occupation="Engineer",
-        preferred_genres=["Sci-Fi"],  # Cold start preference
+        occupation=profile["test_user"]["occupation"],
+        preferred_genres=list(profile["test_user"]["preferred_genres"]),  # Cold start preference
         is_active=1,
         is_superuser=1  # Superuser for admin operations
     )
@@ -475,7 +476,7 @@ def create_test_user(db: Session, email: str = "test@funrec.com", password: str 
 def main():
     """主导入流程"""
     parser = argparse.ArgumentParser(
-        description="将 MovieLens + IMDb 数据导入 PostgreSQL",
+        description="将电影数据（缺省为 MovieLens + IMDb）导入 PostgreSQL",
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
@@ -510,10 +511,13 @@ def main():
     else:
         data_dir = Path(settings.data_dir)
     
+    profile = load_profile(str(data_dir))
+    
     print("=" * 60)
-    print("MovieLens + IMDb 数据导入")
+    print("电影数据导入")
     print("=" * 60)
     print(f"数据目录: {data_dir}")
+    print(f"数据集: {profile['name']}")
     print(f"重置数据库: {args.reset}")
     print(f"跳过评分: {args.skip_ratings}")
     print(f"创建测试用户: {args.create_test_user}")
@@ -582,9 +586,9 @@ def main():
         # 10. 导入电影类型 (用于用户偏好选择)
         ingest_genres(db, df_movies)
         
-        # 11. 创建测试用户 (偏好科幻类型)
+        # 11. 创建测试用户 (偏好类型取自数据集设定)
         if args.create_test_user:
-            create_test_user(db)
+            create_test_user(db, profile)
         
         print("\n" + "=" * 60)
         print("✅ 导入完成!")
@@ -607,7 +611,7 @@ def main():
             print("   邮箱: test@funrec.com")
             print("   密码: test123456")
             print("   超级用户: 是 (可以添加电影)")
-            print("   偏好类型: Sci-Fi (用于冷启动)")
+            print(f"   偏好类型: {', '.join(profile['test_user']['preferred_genres'])} (用于冷启动)")
             print("   前端: http://localhost:3000/login")
             print("   后端: http://localhost:8000/docs")
         

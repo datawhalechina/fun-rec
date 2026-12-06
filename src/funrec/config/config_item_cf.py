@@ -1,49 +1,26 @@
-"""
-配置文件: ITEM_CF_CONFIG
+"""TensorFlow settings for item_cf and its existing config import."""
 
-使用方式:
-    from funrec.config.config_item_cf import CONFIG
-    config = CONFIG
-"""
+from funrec_core.config.config_item_cf import CONFIG as SHARED_CONFIG
 
-from typing import Dict, Any
+from ._tensorflow import tensorflow_config
 
-
-# 配置来源: config_item_cf.yaml
-CONFIG: Dict[str, Any] = {
-    "data": {
-        "dataset_name": "ml_latest_small_classical",        
-        "rating_threshold": 4.0,
-        "batch_size": 1000,
-    },
-    "features": {
-        "feature_columns": [
-        ],
-    },
-    "training": {
+CONFIG = tensorflow_config(
+    SHARED_CONFIG,
+    training={
         "build_function": "funrec.models.item_cf.build_item_cf_model",
-        "model_params": {
-            "k_neighbors": 20,
-            "min_similarity": 0.1,
-        },
         "classical_model": True,
     },
-    "evaluation": {
+    evaluation={
         "metrics": [
             "hit_rate@5",
             "hit_rate@10",
             "precision@5",
             "precision@10",
         ],
-        "k_list": [
-            5,
-            10,
-        ],
         "exclude_train": True,
         "classical_model": True,
     },
-}
-
+)
 
 # 为了向后兼容，也提供原始变量名
 ITEM_CF_CONFIG = CONFIG

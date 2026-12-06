@@ -46,9 +46,8 @@ class YouTubeDNNRecallStrategy(RecallStrategy):
             movie_le = encoders["movie_id"]
             for mid in hist_mids_raw:
                 try:
-                    # 确保 mid 与编码器类型兼容
-                    # 如果 classes 是 int 类型，mid 应该是 int
-                    # 如果 classes 是 string 类型，mid 应该是 string
+                    # 词表里的电影 ID 是字符串，数据库给的是整数，先统一成字符串
+                    mid = str(mid)
                     if mid in movie_le.classes_:
                          enc = movie_le.transform([mid])[0] + 1
                          hist_mids_encoded.append(enc)

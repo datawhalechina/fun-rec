@@ -1,6 +1,6 @@
 # FunRec Recsys
 
-一个完整的电影推荐系统示例项目，涵盖离线训练、在线服务、前端展示的全流程实现。基于 MovieLens-1M 数据集构建。
+一个完整的电影推荐系统示例项目，涵盖离线训练、在线服务、前端展示的全流程实现。默认使用 MovieLens-1M 数据集，也可换用 `synthetic/` 生成的虚构片库（见「数据集」）。
 
 **核心特性**：
 - **多路召回**：YoutubeDNN 向量召回 + I2I 相似度召回 + 偏好类目召回，Snake Merge 融合
@@ -22,6 +22,22 @@
 - 冷启动检测 → 多路召回（YoutubeDNN + I2I + 偏好类目）→ 精排（DeepFM）→ 重排（打散）→ 结果组装
 
 **存储**：PostgreSQL（业务数据）、Redis（特征缓存）、Elasticsearch（搜索索引）
+
+## 数据集
+
+代码里不写死数据集，换数据就是换数据目录（`.env` 里的 `FUNREC_RAW_DATA_PATH`）。数据目录里的 `dataset.json` 写明代码无法从数据本身推出的几项设定，没有这个文件时按 MovieLens 处理（缺省值见 `backend/app/dataset.py`）：
+
+| 键 | 作用 | MovieLens（缺省） |
+|---|---|---|
+| `genres` | 类型表：冷启动的降级列表、添加电影的类型勾选 | MovieLens 的 18 个类型 |
+| `home_rows` | 首页按类型展示的各行（类型与行标题） | 动作片、喜剧片、剧情片、科幻片 |
+| `test_user` | 测试用户的偏好类型与职业 | Sci-Fi、Engineer |
+| `imdb` | 有无 IMDb 编号与评分。为 false 时不显示 IMDb 外链和录入栏，首页热门与各类型行按站内评分排序 | true |
+| `search_analyzer` | 搜索分词，中文片名用 `cjk` | standard |
+
+`synthetic/` 下的生成器可生成一份虚构片库（中文片名与简介、程序绘制的海报，不含演职员），并一并写出 `dataset.json`，用法见 `synthetic/README.md`。
+
+换数据集后：改 `.env` 里的两个路径，重新执行 `docker compose up --build`（后端在启动时读取一次设定，容器重建后生效），再按「本地运行」第 4 步重新导入数据库、重建搜索索引、运行离线 pipeline。在宿主机上运行的导入、建索引脚本从 `.env` 的 `FUNREC_RAW_DATA_PATH` 找设定文件。
 
 ## 本地运行
 ### 1. 下载数据[funrec-movielens-1m.zip](https://funrec-datasets.s3.eu-west-3.amazonaws.com/funrec-movielens-1m.zip)并且解压，记录数据绝对路径
@@ -57,14 +73,14 @@ make ingest-data-to-database
    - 评分数据（~100 万条用户-电影评分记录）
 3. **导入 IMDb 元数据**：演员、导演、编剧、别名等
 4. **计算统计信息**：基于评分数据更新每部电影的平均分和评分数
-5. **创建测试用户**：`test@funrec.com` / `test123456`（管理员权限，偏好 Sci-Fi）
+5. **创建测试用户**：`test@funrec.com` / `test123456`（管理员权限，偏好类型取自数据集设定，MovieLens 下为 Sci-Fi）
 
 * 索引电影到 Elasticsearch（支持搜索功能）
 ```bash
 make index-movies-to-elasticsearch
 ```
 此命令会：
-1. 连接 Elasticsearch 并创建索引（如不存在）
+1. 连接 Elasticsearch 并重建索引（分词方式取自数据集设定）
 2. 从 PostgreSQL 读取所有电影数据
 3. 批量写入 Elasticsearch（含标题、类型、年份、评分等字段）
 4. 完成后即可使用前端搜索功能

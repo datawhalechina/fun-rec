@@ -59,7 +59,7 @@
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
                 <span class="text-gray-800 font-bold">{{ movie.imdb_rating.toFixed(1) }}/10</span>
-                <span class="text-gray-500 text-sm">({{ movie.imdb_votes?.toLocaleString() }} votes)</span>
+                <span class="text-gray-500 text-sm">（{{ movie.imdb_votes?.toLocaleString() }} 人评分）</span>
               </div>
               </div>
 
@@ -81,7 +81,7 @@
 
               <!-- 星级评分（仅登录用户可见） -->
               <div v-if="authStore.isAuthenticated" class="mb-6">
-                <h3 class="text-gray-800 text-lg font-semibold mb-2">Rate This Movie</h3>
+                <h3 class="text-gray-800 text-lg font-semibold mb-2">为这部电影评分</h3>
                 <StarRating 
                   :movie-id="movie.movie_id" 
                   @rated="handleRated" 
@@ -98,7 +98,7 @@
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                   </svg>
-                  <span>Back</span>
+                  <span>返回</span>
                 </button>
               </div>
             </div>
@@ -111,7 +111,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <!-- 演员阵容 -->
           <div v-if="cast && cast.length" class="lg:col-span-2">
-            <h2 class="text-gray-800 text-2xl font-bold mb-6">Cast</h2>
+            <h2 class="text-gray-800 text-2xl font-bold mb-6">演员</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
               <div
                 v-for="member in cast.slice(0, 6)"
@@ -128,7 +128,7 @@
           <div class="space-y-8">
             <!-- 导演 -->
             <div v-if="crew && crew.directors && crew.directors.length">
-              <h3 class="text-gray-800 text-lg font-semibold mb-3">Directors</h3>
+              <h3 class="text-gray-800 text-lg font-semibold mb-3">导演</h3>
               <div class="space-y-2">
                 <div
                   v-for="director in crew.directors"
@@ -142,7 +142,7 @@
 
             <!-- 编剧 -->
             <div v-if="crew && crew.writers && crew.writers.length">
-              <h3 class="text-gray-800 text-lg font-semibold mb-3">Writers</h3>
+              <h3 class="text-gray-800 text-lg font-semibold mb-3">编剧</h3>
               <div class="space-y-2">
                 <div
                   v-for="writer in crew.writers.slice(0, 3)"
@@ -156,13 +156,13 @@
 
             <!-- 附加信息 -->
             <div>
-              <h3 class="text-gray-800 text-lg font-semibold mb-3">Movie Info</h3>
+              <h3 class="text-gray-800 text-lg font-semibold mb-3">电影信息</h3>
               <div class="space-y-2 text-gray-600">
                 <div v-if="movie.title_type">
-                  <span class="text-gray-500">Type:</span> {{ movie.title_type }}
+                  <span class="text-gray-500">类别：</span>{{ TITLE_TYPES[movie.title_type] || movie.title_type }}
                 </div>
-                <div v-if="movie.imdb_id">
-                  <span class="text-gray-500">IMDb:</span>
+                <div v-if="movie.imdb_id && dataset?.imdb">
+                  <span class="text-gray-500">IMDb：</span>
                   <a
                     :href="`https://www.imdb.com/title/${movie.imdb_id}/`"
                     target="_blank"
@@ -172,10 +172,10 @@
                   </a>
                 </div>
                 <div v-if="movie.avg_rating">
-                  <span class="text-gray-500">User Rating:</span> {{ movie.avg_rating.toFixed(1) }} / 10.0
+                  <span class="text-gray-500">站内评分：</span>{{ movie.avg_rating.toFixed(1) }} / 10
                 </div>
                 <div v-if="movie.rating_count">
-                  <span class="text-gray-500">Ratings:</span> {{ movie.rating_count.toLocaleString() }}
+                  <span class="text-gray-500">评分人数：</span>{{ movie.rating_count.toLocaleString() }}
                 </div>
               </div>
             </div>
@@ -186,12 +186,12 @@
 
     <!-- 错误状态 -->
     <div v-else class="pt-24 px-8 text-center">
-      <h2 class="text-gray-800 text-2xl mb-4">Movie not found</h2>
+      <h2 class="text-gray-800 text-2xl mb-4">没有找到这部电影</h2>
       <button
         @click="goBack"
         class="px-6 py-2 bg-datawhale-blue text-white rounded hover:bg-blue-700 transition-colors"
       >
-        Go Back
+        返回
       </button>
     </div>
   </div>
@@ -200,7 +200,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { movieApi, getPosterUrl } from '../services/api'
+import { movieApi, getPosterUrl, getDatasetProfile } from '../services/api'
 import { useAuthStore } from '../stores/auth'
 import StarRating from '../components/StarRating.vue'
 
@@ -208,7 +208,10 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 
+const TITLE_TYPES = { movie: '电影', tvSeries: '剧集', tvMovie: '电视电影', short: '短片' }
+
 const movie = ref(null)
+const dataset = ref(null)
 const cast = ref([])
 const crew = ref(null)
 const loading = ref(true)
@@ -225,7 +228,7 @@ const onBackgroundError = (e) => {
 const formatRuntime = (minutes) => {
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
-  return hours > 0 ? `${hours}h ${mins}m` : `${mins}m`
+  return hours > 0 ? `${hours} 小时 ${mins} 分钟` : `${mins} 分钟`
 }
 
 const goBack = () => {
@@ -279,6 +282,13 @@ const fetchMovieDetails = async () => {
   }
 }
 
-onMounted(fetchMovieDetails)
+onMounted(async () => {
+  try {
+    dataset.value = await getDatasetProfile()
+  } catch (error) {
+    console.error('Failed to fetch dataset profile:', error)
+  }
+  await fetchMovieDetails()
+})
 </script>
 

@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     
-    <title>2.1.1. ItemCF：基于物品相似度的协同过滤 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+    <title>1.1.1. ItemCF 算法：基于物品相似度的协同过滤 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/sphinx_materialdesign_theme.css" type="text/css" />
@@ -18,6 +18,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
     <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
     <script src="../../_static/jquery.js"></script>
     <script src="../../_static/underscore.js"></script>
@@ -28,17 +29,17 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="2.1.2. Swing：面向工业场景的相似度优化" href="2.swing.html" />
-    <link rel="prev" title="2.1. 协同过滤" href="index.html" /> 
+    <link rel="next" title="1.1.2. Swing 算法：面向工业场景的相似度优化" href="2.swing.html" />
+    <link rel="prev" title="1.1. 协同过滤算法" href="index.html" /> 
   </head>
 <body>
     <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
     <div class="mdl-layout__header-row">
         
         <nav class="mdl-navigation breadcrumb">
-            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">2. </span>快速候选召回</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link" href="index.html"><span class="section-number">2.1. </span>协同过滤</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link is-active"><span class="section-number">2.1.1. </span>ItemCF：基于物品相似度的协同过滤</a>
+            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">1. </span>快速候选召回</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">1.1. </span>协同过滤算法</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">1.1.1. </span>ItemCF 算法：基于物品相似度的协同过滤</a>
         </nav>
         <div class="mdl-layout-spacer"></div>
         <nav class="mdl-navigation">
@@ -59,14 +60,6 @@
       </div>
 </form>
         
-<a id="button-show-source"
-    class="mdl-button mdl-js-button mdl-button--icon"
-    href="../../_sources/chapter_1_retrieval/1.cf/1.itemcf.rst.txt" rel="nofollow">
-  <i class="material-icons">code</i>
-</a>
-<div class="mdl-tooltip" data-mdl-for="button-show-source">
-Show Source
-</div>
         </nav>
     </div>
     <div class="mdl-layout__header-row header-links">
@@ -102,119 +95,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 快速候选召回</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.1. 协同过滤</a><ul class="current">
-<li class="toctree-l3 current"><a class="current reference internal" href="#">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">1. 快速候选召回</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">1.1. 协同过滤算法</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -248,119 +232,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 快速候选召回</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.1. 协同过滤</a><ul class="current">
-<li class="toctree-l3 current"><a class="current reference internal" href="#">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">1. 快速候选召回</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">1.1. 协同过滤算法</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">3. 精准偏好预测</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">3.4. 多目标建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -378,111 +353,132 @@ Show Source
         <div class="page-content" role="main">
         
   <section id="itemcf">
-<span id="id1"></span><h1><span class="section-number">2.1.1. </span>ItemCF：基于物品相似度的协同过滤<a class="headerlink" href="#itemcf" title="Permalink to this heading">¶</a></h1>
-<p>基于物品的协同过滤（ItemCF） <span id="id2">(<a class="reference internal" href="../../chapter_references/references.html#id6" title="Linden, G., Smith, B., &amp; York, J. (2003). Amazon.com recommendations: item-to-item collaborative filtering. IEEE Internet computing, 7(1), 76–80.">Linden <em>et al.</em>, 2003</a>)</span>
-的核心思想是：用户的兴趣具有连贯性，喜欢某个物品的用户往往也会对相似的物品感兴趣。ItemCF关注的问题是“和你喜欢的物品相似的还有什么”，通过计算物品之间的相似度来生成推荐结果。</p>
-<figure class="align-default" id="id11">
-<span id="itemcf-illustration"></span><a class="reference internal image-reference" href="../../_images/itemcf_illustration.svg"><img alt="../../_images/itemcf_illustration.svg" src="../../_images/itemcf_illustration.svg" width="300px" /></a>
+<span id="id1"></span><h1><span class="section-number">1.1.1. </span>ItemCF 算法：基于物品相似度的协同过滤<a class="headerlink" href="#itemcf" title="Permalink to this heading">¶</a></h1>
+<p>ItemCF 算法（Item-based Collaborative Filtering，ItemCF）<span id="id2"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id6" title="Linden G, Smith B, York J. Amazon.com recommendations: item-to-item collaborative filtering[J]. IEEE Internet Computing, 2003, 7(1): 76-80.">1</a>]</sup></span>的核心思想是：用户的兴趣具有连贯性，喜欢某个物品的用户往往也会对相似的物品感兴趣。ItemCF
+算法关注的问题是“和用户喜欢的物品相似的还有什么物品”，通过计算物品之间的相似度来生成推荐结果。</p>
+<p><a class="reference internal" href="#itemcf-illustration"><span class="std std-numref">图1.1.1</span></a> 以服装购买场景为例，展示 ItemCF
+算法如何从“共同喜欢”推断物品相似性。图中左侧用户可记为用户
+1，右侧三个用户可记为用户 2～用户 4；用户 2～用户 4 都同时喜欢 T
+恤和夹克，因此系统把夹克作为用户 1 喜欢 T 恤之后的候选推荐结果。</p>
+<figure class="align-default" id="id10">
+<span id="itemcf-illustration"></span><a class="reference internal image-reference" href="../../_images/1-1-1-itemcf_illustration.svg"><img alt="../../_images/1-1-1-itemcf_illustration.svg" src="../../_images/1-1-1-itemcf_illustration.svg" width="270px" /></a>
 <figcaption>
-<p><span class="caption-number">图2.1.1 </span><span class="caption-text">ItemCF 原理示意图</span><a class="headerlink" href="#id11" title="Permalink to this image">¶</a></p>
+<p><span class="caption-number">图1.1.1 </span><span class="caption-text">ItemCF 原理示意图</span><a class="headerlink" href="#id10" title="Permalink to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>从 <a class="reference internal" href="#itemcf-illustration"><span class="std std-numref">图2.1.1</span></a>
-可以看到，当我们要给左侧用户推荐物品时，ItemCF会分析T恤和夹克之间的相似性。由于右侧三个用户都同时喜欢这两种服装，系统判断它们具有较高的相似性。既然左方用户喜欢T恤，那么夹克就成为了一个不错的推荐选择。</p>
 <section id="id3">
-<h2><span class="section-number">2.1.1.1. </span>ItemCF核心算法<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h2>
+<h2><span class="section-number">1.1.1.1. </span>ItemCF 算法的核心思想<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h2>
 <section id="id4">
-<h3><span class="section-number">2.1.1.1.1. </span>物品相似度计算<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h3>
-<p>在大多数实际场景中，只有用户是否对物品有过交互行为的数据（如点击、购买、收藏等），而没有具体的评分信息。ItemCF
-使用余弦相似度量化物品间的相似程度：</p>
+<h3><span class="section-number">1.1.1.1.1. </span>物品相似度计算<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h3>
+<p>在大多数实际场景中，系统只能获取到用户是否对物品有过交互行为的数据（如点击、购买、收藏等），而没有具体的评分信息。ItemCF
+算法使用余弦相似度量化物品间的相似程度矩阵，计算公式如下所示。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-0">
-<span class="eqno">(2.1.1)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-0" title="Permalink to this equation">¶</a></span>\[w_{ij} = \frac{\boldsymbol{C}[i][j]}{\sqrt{|\mathcal{N}(i)| \cdot |\mathcal{N}(j)|}}\]</div>
-<p>其中 <span class="math notranslate nohighlight">\(|\mathcal{N}(i)|\)</span> 表示与物品 <span class="math notranslate nohighlight">\(i\)</span>
-有交互的用户总数，<span class="math notranslate nohighlight">\(\boldsymbol{C}[i][j]\)</span>
-是两个物品的共现次数（同时对两个物品有过行为的用户数）。分母对共现次数进行标准化，防止热门商品占据绝对优势。</p>
+<span class="eqno">(1.1.1)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-0" title="Permalink to this equation">¶</a></span>\[w_{ij} = \frac{\boldsymbol{C}[i][j]}{\sqrt{|\mathcal{N}(i)| \cdot |\mathcal{N}(j)|}}\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(w_{ij}\)</span> 表示物品 <span class="math notranslate nohighlight">\(i\)</span> 与物品 <span class="math notranslate nohighlight">\(j\)</span>
+的相似度，<span class="math notranslate nohighlight">\(\boldsymbol{C}[i][j]\)</span> 表示物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品
+<span class="math notranslate nohighlight">\(j\)</span>
+的共现次数，即同时对两个物品有过行为的用户数；<span class="math notranslate nohighlight">\(\mathcal{N}(i)\)</span>
+和 <span class="math notranslate nohighlight">\(\mathcal{N}(j)\)</span> 分别表示与物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品 <span class="math notranslate nohighlight">\(j\)</span>
+有交互的用户集合。分母部分的计算用于对共现次数进行标准化，防止热门商品占据绝对优势。</p>
 </section>
 <section id="id5">
-<h3><span class="section-number">2.1.1.1.2. </span>候选物品推荐<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h3>
-<p>有了物品相似度矩阵，ItemCF 的线上推荐流程如下：</p>
-<p>首先，系统会选取用户最近交互的物品作为种子物品（通常是几百个），然后为每个种子物品找到最相似的若干个候选物品（如Top-10），这样可以快速生成大量候选集合。接下来计算用户<span class="math notranslate nohighlight">\(u\)</span>对候选物品<span class="math notranslate nohighlight">\(i\)</span>的兴趣分数：</p>
+<h3><span class="section-number">1.1.1.1.2. </span>候选物品推荐<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h3>
+<p>有了物品相似度矩阵，ItemCF 算法就可以进入线上推荐流程。</p>
+<p>首先，系统会选取用户最近交互的物品作为种子物品（通常是几百个），然后为每个种子物品找到最相似的若干个候选物品（如
+Top-10），这样可以快速生成大量候选集合。接下来，系统计算用户 <span class="math notranslate nohighlight">\(u\)</span>
+对候选物品 <span class="math notranslate nohighlight">\(i\)</span> 的兴趣分数。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-1">
-<span class="eqno">(2.1.2)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-1" title="Permalink to this equation">¶</a></span>\[p(u, i) = \sum_{j \in \mathcal{N}(u)} w_{ij} \cdot r_{uj}\]</div>
-<p>其中<span class="math notranslate nohighlight">\(\mathcal{N}(u)\)</span>是用户<span class="math notranslate nohighlight">\(u\)</span>交互过的物品集合，<span class="math notranslate nohighlight">\(w_{ij}\)</span>是物品<span class="math notranslate nohighlight">\(i\)</span>和<span class="math notranslate nohighlight">\(j\)</span>的相似度，<span class="math notranslate nohighlight">\(r_{uj}\)</span>表示用户对物品<span class="math notranslate nohighlight">\(j\)</span>的兴趣强度（可以是简单的1，也可以根据交互时间、类型等设置不同权重）。</p>
-<p>最终，系统对所有候选物品按兴趣分数排序，选择Top-N物品作为ItemCF通道的推荐结果。</p>
+<span class="eqno">(1.1.2)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-1" title="Permalink to this equation">¶</a></span>\[p(u, i) = \sum_{j \in \mathcal{N}(u)} w_{ij} \cdot r_{uj}\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(p(u,i)\)</span> 表示用户 <span class="math notranslate nohighlight">\(u\)</span> 对候选物品 <span class="math notranslate nohighlight">\(i\)</span>
+的兴趣分数，<span class="math notranslate nohighlight">\(\mathcal{N}(u)\)</span> 是用户 <span class="math notranslate nohighlight">\(u\)</span>
+交互过的物品集合，<span class="math notranslate nohighlight">\(w_{ij}\)</span> 是物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品 <span class="math notranslate nohighlight">\(j\)</span>
+的相似度，<span class="math notranslate nohighlight">\(r_{uj}\)</span> 表示用户 <span class="math notranslate nohighlight">\(u\)</span> 对物品 <span class="math notranslate nohighlight">\(j\)</span>
+的兴趣强度（可以是简单的 1，也可以根据交互时间、类型等设置不同权重）。</p>
+<p>最终，系统对所有候选物品按兴趣分数进行排序，选择 Top-N（如
+Top-10）物品作为 ItemCF 通道的推荐结果。</p>
 </section>
 <section id="id6">
-<h3><span class="section-number">2.1.1.1.3. </span>计算效率优化<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h3>
+<h3><span class="section-number">1.1.1.1.3. </span>计算效率优化<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h3>
 <p>直接计算所有物品对相似度的复杂度为
 <span class="math notranslate nohighlight">\(O(|\mathcal{I}|^2 \cdot |\mathcal{U}|)\)</span>，但大多数物品对之间没有共同的用户交互，相似度必然为
-0。基于用户-物品倒排表可以大幅提速：为每个用户维护一个物品交互列表，遍历时将列表中的物品两两配对，累加共现矩阵
-<span class="math notranslate nohighlight">\(\boldsymbol{C}[i][j]\)</span>，再除以
-<span class="math notranslate nohighlight">\(\sqrt{|\mathcal{N}(i)||\mathcal{N}(j)|}\)</span>
-得到余弦相似度，只需计算真正有共同用户的物品对。</p>
-<p>优化后的复杂度约为 <span class="math notranslate nohighlight">\(O(R \cdot \bar{m})\)</span>（<span class="math notranslate nohighlight">\(R\)</span>
-为总交互数，<span class="math notranslate nohighlight">\(\bar{m}\)</span>
+0。
+基于用户-物品倒排表可以大幅提速。具体做法是遍历每个用户的物品交互列表，将其中的物品两两配对，对共现矩阵
+<span class="math notranslate nohighlight">\(\boldsymbol{C}[i][j]\)</span> 中对应位置加 1，最后除以
+<span class="math notranslate nohighlight">\(\sqrt{|\mathcal{N}(i)||\mathcal{N}(j)|}\)</span> 得到余弦相似度。
+这样，系统就只需计算真正有共同用户的物品对。优化后的复杂度约为
+<span class="math notranslate nohighlight">\(O(R \cdot \bar{m})\)</span>（<span class="math notranslate nohighlight">\(R\)</span> 为总交互数，<span class="math notranslate nohighlight">\(\bar{m}\)</span>
 为用户平均交互物品数），在稀疏数据场景下由于
 <span class="math notranslate nohighlight">\(\bar{m} \ll |\mathcal{I}|\)</span>，效率远高于暴力计算。</p>
 </section>
 <section id="id7">
-<h3><span class="section-number">2.1.1.1.4. </span>处理评分数据的相似度计算<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h3>
-<p>前面的余弦相似度适用于隐式反馈场景（如点击、浏览），当有显式评分数据（如5星评分）时，皮尔逊相关系数能更好地捕获物品间的相似性模式
-<span id="id8">(<a class="reference internal" href="../../chapter_references/references.html#id4" title="Sarwar, B., Karypis, G., Konstan, J., &amp; Riedl, J. (2001). Item-based collaborative filtering recommendation algorithms. Proceedings of the 10th international conference on World Wide Web (pp. 285–295).">Sarwar <em>et al.</em>, 2001</a>)</span>：</p>
+<h3><span class="section-number">1.1.1.1.4. </span>处理评分数据的相似度计算<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h3>
+<p>前面的余弦相似度适用于隐式反馈场景（如点击、浏览）。当系统拥有显式评分数据（如
+5 星评分）时，皮尔逊相关系数能更好地捕获物品间的相似性模式<span id="id8"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id4" title="Sarwar B, Karypis G, Konstan J, et al. Item-based collaborative filtering recommendation algorithms[C]//Proceedings of the 10th International Conference on World Wide Web, 2001: 285-295.">2</a>]</sup></span>，其计算公式如下所示。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-2">
-<span class="eqno">(2.1.3)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-2" title="Permalink to this equation">¶</a></span>\[w_{ij} = \frac{\sum_{u \in \mathcal{U}_{ij}}(r_{ui} - \bar{r}_i)(r_{uj} - \bar{r}_j)}{\sqrt{\sum_{u \in \mathcal{U}_{ij}}(r_{ui} - \bar{r}_i)^2}\sqrt{\sum_{u \in \mathcal{U}_{ij}}(r_{uj} - \bar{r}_j)^2}}\]</div>
-<p>其中<span class="math notranslate nohighlight">\(\mathcal{U}_{ij}\)</span>表示同时评价过物品<span class="math notranslate nohighlight">\(i\)</span>和<span class="math notranslate nohighlight">\(j\)</span>的用户集合，<span class="math notranslate nohighlight">\(r_{ui}\)</span>是用户<span class="math notranslate nohighlight">\(u\)</span>对物品<span class="math notranslate nohighlight">\(i\)</span>的评分，<span class="math notranslate nohighlight">\(\bar{r}_i\)</span>是物品<span class="math notranslate nohighlight">\(i\)</span>的平均评分。</p>
-<p>皮尔逊相关系数通过中心化处理，消除了不同物品评分分布的差异，关注评分的相对趋势而非绝对值。基于它可以预测用户对未接触物品的评分：</p>
+<span class="eqno">(1.1.3)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-2" title="Permalink to this equation">¶</a></span>\[w_{ij} = \frac{\sum_{u \in \mathcal{U}_{ij}}(r_{ui} - \bar{r}_i)(r_{uj} - \bar{r}_j)}{\sqrt{\sum_{u \in \mathcal{U}_{ij}}(r_{ui} - \bar{r}_i)^2}\sqrt{\sum_{u \in \mathcal{U}_{ij}}(r_{uj} - \bar{r}_j)^2}}\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(w_{ij}\)</span> 表示物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品 <span class="math notranslate nohighlight">\(j\)</span>
+的相似度，<span class="math notranslate nohighlight">\(\mathcal{U}_{ij}\)</span> 表示同时评价过物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品
+<span class="math notranslate nohighlight">\(j\)</span> 的用户集合，<span class="math notranslate nohighlight">\(r_{ui}\)</span> 和 <span class="math notranslate nohighlight">\(r_{uj}\)</span> 分别是用户
+<span class="math notranslate nohighlight">\(u\)</span> 对物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品 <span class="math notranslate nohighlight">\(j\)</span> 的评分，<span class="math notranslate nohighlight">\(\bar{r}_i\)</span>
+和 <span class="math notranslate nohighlight">\(\bar{r}_j\)</span> 分别是物品 <span class="math notranslate nohighlight">\(i\)</span> 和物品 <span class="math notranslate nohighlight">\(j\)</span> 的平均评分。</p>
+<p>皮尔逊相关系数通过中心化处理，消除了不同物品评分分布的差异，关注评分的相对趋势而非绝对值。基于它可以预测用户对未接触物品的评分，计算公式如下所示。</p>
 <div class="math notranslate nohighlight" id="equation-eq-itemcf-predict">
-<span class="eqno">(2.1.4)<a class="headerlink" href="#equation-eq-itemcf-predict" title="Permalink to this equation">¶</a></span>\[\hat{r}_{u,j} = \bar{r}_{j} + \frac{\sum_{k \in \mathcal{S}_j} w_{jk}\,\left( r_{u,k} - \bar{r}_{k} \right)}{\sum_{k \in \mathcal{S}_j} w_{jk}}\]</div>
-<p>这个公式以物品 <span class="math notranslate nohighlight">\(j\)</span>
-的平均评分为基准，根据用户对相似物品的评分偏好进行调整。在大规模推荐系统中，出于计算复杂度和数据稀疏性的考虑，多数系统仍倾向于使用余弦相似度，辅以加权或归一化来处理评分差异。</p>
+<span class="eqno">(1.1.4)<a class="headerlink" href="#equation-eq-itemcf-predict" title="Permalink to this equation">¶</a></span>\[\hat{r}_{u,j} = \bar{r}_{j} + \frac{\sum_{k \in \mathcal{S}_j} w_{jk}\,\left( r_{u,k} - \bar{r}_{k} \right)}{\sum_{k \in \mathcal{S}_j} w_{jk}}\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\hat{r}_{u,j}\)</span> 表示用户 <span class="math notranslate nohighlight">\(u\)</span> 对物品 <span class="math notranslate nohighlight">\(j\)</span>
+的预测评分，<span class="math notranslate nohighlight">\(\mathcal{S}_j\)</span> 表示与物品 <span class="math notranslate nohighlight">\(j\)</span> 最相似且用户
+<span class="math notranslate nohighlight">\(u\)</span> 已评分的物品集合，<span class="math notranslate nohighlight">\(w_{jk}\)</span> 表示物品 <span class="math notranslate nohighlight">\(j\)</span>
+和相似物品 <span class="math notranslate nohighlight">\(k\)</span> 的相似度，<span class="math notranslate nohighlight">\(r_{u,k}\)</span> 表示用户 <span class="math notranslate nohighlight">\(u\)</span>
+对物品 <span class="math notranslate nohighlight">\(k\)</span> 的评分，<span class="math notranslate nohighlight">\(\bar{r}_k\)</span> 表示物品 <span class="math notranslate nohighlight">\(k\)</span>
+的平均评分。这个公式以物品 <span class="math notranslate nohighlight">\(j\)</span>
+的平均评分为基准，根据用户对相似物品的评分偏好进行调整。在大规模推荐系统中，出于对计算复杂度和数据稀疏性的考虑，多数系统仍倾向于使用余弦相似度，辅以加权或归一化来处理评分差异。</p>
 </section>
 </section>
 <section id="id9">
-<h2><span class="section-number">2.1.1.2. </span>ItemCF评分预测示例<a class="headerlink" href="#id9" title="Permalink to this heading">¶</a></h2>
-<p><a class="reference internal" href="#table-itemcf-data"><span class="std std-numref">表2.1.1</span></a> 展示了一组用户评分数据，包含 5 位用户对 5
+<h2><span class="section-number">1.1.1.2. </span>ItemCF 算法的评分预测示例<a class="headerlink" href="#id9" title="Permalink to this heading">¶</a></h2>
+<p><a class="reference internal" href="#table-itemcf-data"><span class="std std-numref">表1.1.1</span></a> 展示了一组用户评分数据，包含 5 位用户对 5
 个物品的评分，其中用户 1 对物品 5 的评分未知，是我们需要预测的目标。</p>
-<span id="table-itemcf-data"></span><table class="docutils align-default" id="id12">
-<caption><span class="caption-number">表2.1.1 </span><span class="caption-text">用户评分数据</span><a class="headerlink" href="#id12" title="Permalink to this table">¶</a></caption>
+<span id="table-itemcf-data"></span><table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表1.1.1 </span><span class="caption-text">用户评分数据</span><a class="headerlink" href="#id11" title="Permalink to this table">¶</a></caption>
 <thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>用户1</p></th>
-<th class="head"><p>用户2</p></th>
-<th class="head"><p>用户3</p></th>
-<th class="head"><p>用户4</p></th>
-<th class="head"><p>用户5</p></th>
+<tr class="row-odd"><th class="head"><p>物品/用户</p></th>
+<th class="head"><p>用户 1</p></th>
+<th class="head"><p>用户 2</p></th>
+<th class="head"><p>用户 3</p></th>
+<th class="head"><p>用户 4</p></th>
+<th class="head"><p>用户 5</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>物品1</p></td>
+<tr class="row-even"><td><p><strong>物品 1</strong></p></td>
 <td><p>5</p></td>
 <td><p>3</p></td>
 <td><p>4</p></td>
 <td><p>3</p></td>
 <td><p>1</p></td>
 </tr>
-<tr class="row-odd"><td><p>物品2</p></td>
+<tr class="row-odd"><td><p><strong>物品 2</strong></p></td>
 <td><p>3</p></td>
 <td><p>1</p></td>
 <td><p>3</p></td>
 <td><p>3</p></td>
 <td><p>5</p></td>
 </tr>
-<tr class="row-even"><td><p>物品3</p></td>
+<tr class="row-even"><td><p><strong>物品 3</strong></p></td>
 <td><p>4</p></td>
 <td><p>2</p></td>
 <td><p>4</p></td>
 <td><p>1</p></td>
 <td><p>5</p></td>
 </tr>
-<tr class="row-odd"><td><p>物品4</p></td>
+<tr class="row-odd"><td><p><strong>物品 4</strong></p></td>
 <td><p>4</p></td>
 <td><p>3</p></td>
 <td><p>3</p></td>
 <td><p>5</p></td>
 <td><p>2</p></td>
 </tr>
-<tr class="row-even"><td><p>物品5</p></td>
-<td><p>?</p></td>
+<tr class="row-even"><td><p><strong>物品 5</strong></p></td>
+<td><p><strong>?</strong></p></td>
 <td><p>3</p></td>
 <td><p>5</p></td>
 <td><p>4</p></td>
@@ -490,112 +486,39 @@ Show Source
 </tr>
 </tbody>
 </table>
+<p>注：评分范围为 1～5 分，分值越高表示用户对物品的偏好程度越高；<code class="docutils literal notranslate"><span class="pre">?</span></code>
+表示该用户未对物品评分。</p>
 <p>接下来以物品 5 和物品 1
 为例，利用前述皮尔逊相关系数公式计算它们之间的相似度。首先计算两个物品的平均评分（仅使用用户
-2～5 的已知评分）：</p>
+2～用户 5 的已知评分）。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-3">
-<span class="eqno">(2.1.5)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-3" title="Permalink to this equation">¶</a></span>\[\bar{r}_5 = (3+5+4+1)/4 = 3.25, \quad \bar{r}_1 = (3+4+3+1)/4 = 2.75\]</div>
-<p>将每位用户的评分减去对应物品的均值，得到中心化评分向量：</p>
+<span class="eqno">(1.1.5)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-3" title="Permalink to this equation">¶</a></span>\[\bar{r}_5 = (3+5+4+1)/4 = 3.25, \quad \bar{r}_1 = (3+4+3+1)/4 = 2.75\]</div>
+<p>将每位用户对物品 5 的评分减去均值 <span class="math notranslate nohighlight">\(\bar{r}_5\)</span>、对物品 1
+的评分减去均值 <span class="math notranslate nohighlight">\(\bar{r}_1\)</span>，得到中心化评分向量。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-4">
-<span class="eqno">(2.1.6)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-4" title="Permalink to this equation">¶</a></span>\[\text{物品5}: (-0.25,\; 1.75,\; 0.75,\; -2.25), \quad \text{物品1}: (0.25,\; 1.25,\; 0.25,\; -1.75)\]</div>
-<p>皮尔逊相关系数等价于中心化向量的余弦相似度，代入计算：</p>
+<span class="eqno">(1.1.6)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-4" title="Permalink to this equation">¶</a></span>\[\text{物品 5}: (-0.25,\; 1.75,\; 0.75,\; -2.25), \quad \text{物品 1}: (0.25,\; 1.25,\; 0.25,\; -1.75)\]</div>
+<p>皮尔逊相关系数等价于中心化向量的余弦相似度。将这两个中心化评分向量代入皮尔逊相关系数公式，可以得到物品
+5 与物品 1 的相似度。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-5">
-<span class="eqno">(2.1.7)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-5" title="Permalink to this equation">¶</a></span>\[w_{5,1} = \cos\big((-0.25,\; 1.75,\; 0.75,\; -2.25),\;(0.25,\; 1.25,\; 0.25,\; -1.75)\big) = 0.969\]</div>
-<p>根据皮尔逊相关系数，可以找到与物品5最相似的两个物品是物品1和物品4。基于相似物品，根据上面的计算公式
-<a class="reference internal" href="#equation-eq-itemcf-predict">(2.1.4)</a>，可以计算出 用户1 对物品5的最终得分是:</p>
+<span class="eqno">(1.1.7)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-5" title="Permalink to this equation">¶</a></span>\[w_{5,1} = \cos\big((-0.25,\; 1.75,\; 0.75,\; -2.25),\;(0.25,\; 1.25,\; 0.25,\; -1.75)\big) = 0.969\]</div>
+<p>按相同方式遍历物品 5 与其他四个物品，可以得到完整的相似度序列
+<span class="math notranslate nohighlight">\(w_{5,1}=0.969,\; w_{5,2}=-0.478,\; w_{5,3}=-0.428,\; w_{5,4}=0.582\)</span>。取其中数值最高的两项，即物品
+1 和物品 4 作为物品 5 的近邻。将物品 1 和物品 4 在用户 1
+上的评分（分别为 5 和 4）代入式
+<a class="reference internal" href="#equation-eq-itemcf-predict">(1.1.4)</a>，即可估计用户 1 对物品 5 的评分。其中物品
+1、物品 4 的平均评分按全部 5
+位用户计算（<span class="math notranslate nohighlight">\(\bar{r}_1=3.2\)</span>，<span class="math notranslate nohighlight">\(\bar{r}_4=3.4\)</span>），与上面计算相似度时只用用户
+2～用户 5 得到的 <span class="math notranslate nohighlight">\(\bar{r}_1=2.75\)</span> 不同。</p>
 <div class="math notranslate nohighlight" id="equation-chapter-1-retrieval-1-cf-1-itemcf-6">
-<span class="eqno">(2.1.8)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-6" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
-\hat{r}_{user1,item5}&amp;=\bar{r}_{item5}+\frac{\sum_{k=1}^{2}\left(w_{item5,itemk}\left(r_{user1,itemk}-\bar{r}_{itemk}\right)\right)}{\sum_{k=1}^{2} w_{item5,itemk}}\\
-&amp;=\frac{13}{4}+\frac{0.97*(5-3.2)+0.58*(4-3.4)}{0.97+0.58}\\
+<span class="eqno">(1.1.8)<a class="headerlink" href="#equation-chapter-1-retrieval-1-cf-1-itemcf-6" title="Permalink to this equation">¶</a></span>\[\begin{split}\begin{aligned}
+\hat{r}_{1,5}&amp;=\bar{r}_5+\frac{w_{5,1}(r_{1,1}-\bar{r}_1)+w_{5,4}(r_{1,4}-\bar{r}_4)}{w_{5,1}+w_{5,4}}\\
+&amp;=\frac{13}{4}+\frac{0.97\times(5-3.2)+0.58\times(4-3.4)}{0.97+0.58}\\
 &amp;=4.6
 \end{aligned}\end{split}\]</div>
-</section>
-<section id="id10">
-<h2><span class="section-number">2.1.1.3. </span>代码实践<a class="headerlink" href="#id10" title="Permalink to this heading">¶</a></h2>
-<p>下面用 Python 复现上述 ItemCF 评分预测流程。首先构造
-<a class="reference internal" href="#table-itemcf-data"><span class="std std-numref">表2.1.1</span></a> 中的评分数据：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="n">item_data</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;item1&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;user1&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;user2&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user3&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;user4&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user5&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
-    <span class="s1">&#39;item2&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;user1&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user2&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;user3&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user4&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user5&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
-    <span class="s1">&#39;item3&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;user1&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;user2&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;user3&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;user4&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;user5&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
-    <span class="s1">&#39;item4&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;user1&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;user2&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user3&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user4&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;user5&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
-    <span class="s1">&#39;item5&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;user2&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;user3&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;user4&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s1">&#39;user5&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>计算物品间相似度矩阵的代码如下所示：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="n">similarity_matrix</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-    <span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">item_data</span><span class="p">)),</span>
-    <span class="n">index</span><span class="o">=</span><span class="n">item_data</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span>
-    <span class="n">columns</span><span class="o">=</span><span class="n">item_data</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span>
-<span class="p">)</span>
-
-<span class="c1"># 遍历每条物品-用户评分数据</span>
-<span class="k">for</span> <span class="n">i1</span><span class="p">,</span> <span class="n">users1</span> <span class="ow">in</span> <span class="n">item_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="k">for</span> <span class="n">i2</span><span class="p">,</span> <span class="n">users2</span> <span class="ow">in</span> <span class="n">item_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">i1</span> <span class="o">==</span> <span class="n">i2</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="n">vec1</span><span class="p">,</span> <span class="n">vec2</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">rating1</span> <span class="ow">in</span> <span class="n">users1</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">rating2</span> <span class="o">=</span> <span class="n">users2</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">rating2</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="n">vec1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rating1</span><span class="p">)</span>
-            <span class="n">vec2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rating2</span><span class="p">)</span>
-        <span class="n">similarity_matrix</span><span class="p">[</span><span class="n">i1</span><span class="p">][</span><span class="n">i2</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">vec1</span><span class="p">,</span> <span class="n">vec2</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">similarity_matrix</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>从user1交互过的物品中，找到与item5最相似的2个物品：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">target_user</span> <span class="o">=</span> <span class="s1">&#39;user1&#39;</span>
-<span class="n">target_item</span> <span class="o">=</span> <span class="s1">&#39;item5&#39;</span>
-<span class="n">num</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="n">sim_items</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">sim_items_list</span> <span class="o">=</span> <span class="n">similarity_matrix</span><span class="p">[</span><span class="n">target_item</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">sim_items_list</span><span class="p">:</span>
-    <span class="c1"># 如果target_user对物品item评分过</span>
-    <span class="k">if</span> <span class="n">target_user</span> <span class="ow">in</span> <span class="n">item_data</span><span class="p">[</span><span class="n">item</span><span class="p">]:</span>
-        <span class="n">sim_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sim_items</span><span class="p">)</span> <span class="o">==</span> <span class="n">num</span><span class="p">:</span>
-        <span class="k">break</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;与物品</span><span class="si">{</span><span class="n">target_item</span><span class="si">}</span><span class="s1">最相似的</span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s1">个物品为：</span><span class="si">{</span><span class="n">sim_items</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>预测用户1对物品5的评分：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">target_user_mean_rating</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">item_data</span><span class="p">[</span><span class="n">target_item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
-<span class="n">weighted_scores</span> <span class="o">=</span> <span class="mf">0.</span>
-<span class="n">corr_values_sum</span> <span class="o">=</span> <span class="mf">0.</span>
-
-
-<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">sim_items</span><span class="p">:</span>
-    <span class="n">corr_value</span> <span class="o">=</span> <span class="n">similarity_matrix</span><span class="p">[</span><span class="n">target_item</span><span class="p">][</span><span class="n">item</span><span class="p">]</span>
-    <span class="n">user_mean_rating</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">item_data</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
-
-    <span class="n">weighted_scores</span> <span class="o">+=</span> <span class="n">corr_value</span> <span class="o">*</span> <span class="p">(</span><span class="n">item_data</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="n">target_user</span><span class="p">]</span> <span class="o">-</span> <span class="n">user_mean_rating</span><span class="p">)</span>
-    <span class="n">corr_values_sum</span> <span class="o">+=</span> <span class="n">corr_value</span>
-
-<span class="n">target_item_pred</span> <span class="o">=</span> <span class="n">target_user_mean_rating</span> <span class="o">+</span> <span class="n">weighted_scores</span> <span class="o">/</span> <span class="n">corr_values_sum</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;用户</span><span class="si">{</span><span class="n">target_user</span><span class="si">}</span><span class="s1">对物品</span><span class="si">{</span><span class="n">target_item</span><span class="si">}</span><span class="s1">的预测评分为：</span><span class="si">{</span><span class="n">target_item_pred</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>以上代码逐步演示了单个用户-物品对的预测过程。</p>
-<p>接下来调用封装好的实验框架，在完整数据集上运行 ItemCF 并查看评估指标：</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">funrec</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_experiment</span>
-
-<span class="n">run_experiment</span><span class="p">(</span><span class="s1">&#39;item_cf&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="output highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+---------------+--------------+----------------+---------------+</span>
-<span class="o">|</span>   <span class="n">hit_rate</span><span class="o">@</span><span class="mi">10</span> <span class="o">|</span>   <span class="n">hit_rate</span><span class="o">@</span><span class="mi">5</span> <span class="o">|</span>   <span class="n">precision</span><span class="o">@</span><span class="mi">10</span> <span class="o">|</span>   <span class="n">precision</span><span class="o">@</span><span class="mi">5</span> <span class="o">|</span>
-<span class="o">+===============+==============+================+===============+</span>
-<span class="o">|</span>        <span class="mf">0.6594</span> <span class="o">|</span>       <span class="mf">0.5459</span> <span class="o">|</span>         <span class="mf">0.1444</span> <span class="o">|</span>        <span class="mf">0.1826</span> <span class="o">|</span>
-<span class="o">+---------------+--------------+----------------+---------------+</span>
-</pre></div>
-</div>
+<p>上述计算中，<span class="math notranslate nohighlight">\(\hat{r}_{1,5}\)</span> 表示用户 1 对物品 5 的预测评分，物品
+1 和物品 4 是与物品 5 最相似且用户 1
+已评分的两个近邻物品。这个例子完整展示了 ItemCF
+从相似度计算、近邻筛选到加权预测的基本流程。</p>
 </section>
 </section>
 
@@ -608,16 +531,15 @@ Show Source
       <span class="caption-text">Table Of Contents</span>
     </p>
     <ul>
-<li><a class="reference internal" href="#">2.1.1. ItemCF：基于物品相似度的协同过滤</a><ul>
-<li><a class="reference internal" href="#id3">2.1.1.1. ItemCF核心算法</a><ul>
-<li><a class="reference internal" href="#id4">2.1.1.1.1. 物品相似度计算</a></li>
-<li><a class="reference internal" href="#id5">2.1.1.1.2. 候选物品推荐</a></li>
-<li><a class="reference internal" href="#id6">2.1.1.1.3. 计算效率优化</a></li>
-<li><a class="reference internal" href="#id7">2.1.1.1.4. 处理评分数据的相似度计算</a></li>
+<li><a class="reference internal" href="#">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a><ul>
+<li><a class="reference internal" href="#id3">1.1.1.1. ItemCF 算法的核心思想</a><ul>
+<li><a class="reference internal" href="#id4">1.1.1.1.1. 物品相似度计算</a></li>
+<li><a class="reference internal" href="#id5">1.1.1.1.2. 候选物品推荐</a></li>
+<li><a class="reference internal" href="#id6">1.1.1.1.3. 计算效率优化</a></li>
+<li><a class="reference internal" href="#id7">1.1.1.1.4. 处理评分数据的相似度计算</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id9">2.1.1.2. ItemCF评分预测示例</a></li>
-<li><a class="reference internal" href="#id10">2.1.1.3. 代码实践</a></li>
+<li><a class="reference internal" href="#id9">1.1.1.2. ItemCF 算法的评分预测示例</a></li>
 </ul>
 </li>
 </ul>
@@ -632,14 +554,14 @@ Show Source
          <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
          <div class="pagenation-text">
             <span class="pagenation-direction">Previous</span>
-            <div>2.1. 协同过滤</div>
+            <div>1.1. 协同过滤算法</div>
          </div>
      </a>
      <a id="button-next" href="2.swing.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
          <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
         <div class="pagenation-text">
             <span class="pagenation-direction">Next</span>
-            <div>2.1.2. Swing：面向工业场景的相似度优化</div>
+            <div>1.1.2. Swing 算法：面向工业场景的相似度优化</div>
         </div>
      </a>
   </div>

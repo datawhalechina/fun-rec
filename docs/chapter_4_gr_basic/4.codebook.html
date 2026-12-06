@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>4.2. 生成式推荐中的物品 Token 化 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+
+    <link rel="stylesheet" href="../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/sphinx_materialdesign_theme.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fontawesome/all.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fonts.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/d2l.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3. 本章总结" href="5.summary.html" />
+    <link rel="prev" title="4.1. 推荐范式的演进" href="1.gr_intro.html" /> 
+  </head>
+<body>
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
+    <div class="mdl-layout__header-row">
+        
+        <nav class="mdl-navigation breadcrumb">
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">4. </span>生成式推荐基础</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">4.2. </span>生成式推荐中的物品 Token 化</a>
+        </nav>
+        <div class="mdl-layout-spacer"></div>
+        <nav class="mdl-navigation">
+        
+<form class="form-inline pull-sm-right" action="../search.html" method="get">
+      <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable mdl-textfield--floating-label mdl-textfield--align-right">
+        <label id="quick-search-icon" class="mdl-button mdl-js-button mdl-button--icon"  for="waterfall-exp">
+          <i class="material-icons">search</i>
+        </label>
+        <div class="mdl-textfield__expandable-holder">
+          <input class="mdl-textfield__input" type="text" name="q"  id="waterfall-exp" placeholder="Search" />
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </div>
+      </div>
+      <div class="mdl-tooltip" data-mdl-for="quick-search-icon">
+      Quick search
+      </div>
+</form>
+        
+        </nav>
+    </div>
+    <div class="mdl-layout__header-row header-links">
+      <div class="mdl-layout-spacer"></div>
+      <nav class="mdl-navigation">
+          
+              <a  class="mdl-navigation__link" href="https://funrec-notebooks.s3.eu-west-3.amazonaws.com/fun-rec.zip">
+                  <i class="fas fa-download"></i>
+                  Jupyter 记事本
+              </a>
+          
+              <a  class="mdl-navigation__link" href="https://github.com/datawhalechina/fun-rec">
+                  <i class="fab fa-github"></i>
+                  GitHub
+              </a>
+      </nav>
+    </div>
+</header><header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. 生成式推荐基础</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+        <main class="mdl-layout__content" tabIndex="0">
+
+	<script type="text/javascript" src="../_static/sphinx_materialdesign_theme.js "></script>
+    <header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. 生成式推荐基础</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+
+    <div class="document">
+        <div class="page-content" role="main">
+        
+  <section id="token">
+<span id="tokenizer-techniques"></span><h1><span class="section-number">4.2. </span>生成式推荐中的物品 Token 化<a class="headerlink" href="#token" title="Permalink to this heading">¶</a></h1>
+<p>生成式推荐把物品从“被打分的候选项”变成“被模型生成的目标”，因此首先要解决<strong>物品
+Token
+化问题</strong>：<strong>如何将推荐系统中的物品转化为生成式模型能够理解和生成的
+Token 序列？</strong></p>
+<section id="id1">
+<h2><span class="section-number">4.2.1. </span>物品 Token 化范式的演进<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h2>
+<p>在深入技术细节之前，我们需要从全局视角理解生成式推荐中物品表示的三种主流范式及其演进逻辑。这不仅是技术选型的问题，更反映了推荐系统建模哲学的深刻转变。</p>
+<section id="id2">
+<h3><span class="section-number">4.2.1.1. </span>三种范式的技术特征<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h3>
+<section id="id">
+<h4><span class="section-number">4.2.1.1.1. </span>稀疏 ID 范式<a class="headerlink" href="#id" title="Permalink to this heading">¶</a></h4>
+<p>这是传统推荐系统的标准做法：为每个物品分配唯一的原子 ID（如
+<code class="docutils literal notranslate"><span class="pre">item_10086</span></code>、<code class="docutils literal notranslate"><span class="pre">video_9527</span></code>）。在判别式模型中，这些 ID
+通过嵌入层映射到连续向量空间，然后利用深度网络学习用户-物品交互模式。</p>
+<p>代表性工作包括 HSTU<span id="id3"><sup>[<a class="reference internal" href="../chapter_references/references.html#id108" title="Zhai J, Liao L, Liu X, et al. Actions speak louder than words: trillion-parameter sequential transducers for generative recommendations[C]//Proceedings of the 41st International Conference on Machine Learning, 2024: 58484-58509.">56</a>]</sup></span>，它将用户行为序列组织为如下的结构化形式，通过可学习的嵌入矩阵为每个 ID
+赋予语义：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-0">
+<span class="eqno">(4.2.1)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-0" title="Permalink to this equation">¶</a></span>\[[\text{item}_1, \text{action}_1, \text{timestamp}_1, \ldots, \text{item}_n, \text{action}_n, \text{timestamp}_n]\]</div>
+<p>GenRec<span id="id4"><sup>[<a class="reference internal" href="../chapter_references/references.html#id109" title="Cao P, Liò P. GenRec: generative sequential recommendation with large language models[PP/OL]. V2. arXiv(2024-08-29)[2026-10-09]. https://doi.org/10.48550/arXiv.2407.21191.">57</a>]</sup></span>则直接在生成式架构中使用稀疏
+ID，通过特殊的注意力机制捕获 ID 之间的协同关系。</p>
+<p>这种方式具有以下<strong>核心优势</strong>。</p>
+<ul class="simple">
+<li><p><strong>无碰撞保证</strong>：每个物品拥有唯一标识符，不存在歧义。</p></li>
+<li><p><strong>特征交互自由</strong>：可以灵活地设计各种特征组合网络（如 DCN、DIN）。</p></li>
+<li><p><strong>工程成熟度高</strong>：与现有推荐系统基础设施无缝衔接。</p></li>
+</ul>
+<p>然而，当我们试图将其迁移到生成式架构时，面临着<strong>三大根本性困境</strong>：</p>
+<p><strong>词表爆炸问题</strong>。回顾 LLM
+的建模原理，生成式模型的核心任务是在词表上进行下一个 Token
+的概率分布预测：<span class="math notranslate nohighlight">\(p_\theta(i_{1:T} | u, c) = \prod_{t=1}^{T} p_\theta(i_t | i_{&lt;t}, u, c)\)</span>。GPT-3
+的词表约为 5 万，LLaMA 的词表约为 3.2 万，这使得输出层的 Softmax
+计算在工程上是可行的（复杂度 <span class="math notranslate nohighlight">\(O(V \cdot d)\)</span>，其中 <span class="math notranslate nohighlight">\(V\)</span>
+是词表大小，<span class="math notranslate nohighlight">\(d\)</span> 是隐层维度）。但如果将每个物品 ID
+视为一个词，抖音的数十亿视频、淘宝的数亿商品，都意味着词表大小 <span class="math notranslate nohighlight">\(V\)</span>
+将达到十亿级别。在如此规模的词表上计算 Softmax
+概率分布，即使是最先进的分布式系统也难以承受。</p>
+<p><strong>存储与泛化的双重困境</strong>。要为十亿个 ID 各自维护一个嵌入向量（假设 256
+维），需要约 1TB
+的参数存储。这不仅占用了宝贵的模型容量预算（使得用于深层语义理解的
+Transformer 层不得不缩减），更致命的是：<strong>原子 ID
+之间完全正交，模型对新物品毫无泛化能力</strong>。当一个新视频上线时，它的 ID
+对模型来说是一个从未见过的陌生符号，模型必须从零开始积累用户交互数据，才能逐渐“认识”这个
+ID。</p>
+<p><strong>协同信号的隐式依赖</strong>。传统 ID
+方法依赖海量的用户行为数据来学习物品间的相似性——只有当模型见过足够多的“看过
+A 的用户也看了 B”的模式后，才能让 Embedding(A) 和 Embedding(B)
+在向量空间中靠近。这种纯粹基于统计关联的学习方式，在数据稀疏场景下效果急剧恶化。</p>
+</section>
+<section id="id5">
+<h4><span class="section-number">4.2.1.1.2. </span>文本 ID 范式<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h4>
+<p>既然 LLM
+擅长处理自然语言，为什么不直接用文本来表示物品？这种思路催生了文本 ID
+范式：将物品的属性、描述序列化为自然语言，利用 LLM 的预训练词表（通常为
+3 万～5 万）进行编码和生成。</p>
+<p>M6-Rec<span id="id6"><sup>[<a class="reference internal" href="../chapter_references/references.html#id111" title="Cui Z, Ma J, Zhou C, et al. M6-Rec: generative pretrained language models are open-ended recommender systems[PP/OL]. V2. arXiv(2022-05-19)[2026-10-09]. https://doi.org/10.48550/arXiv.2205.08084.">58</a>]</sup></span>是这一范式的早期代表，它通过模板填充将商品属性转化为自然语言：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"推荐商品：华为 Mate 60 Pro，存储容量：256GB，颜色：雅川青，价格：¥6999"</span>
+</pre></div>
+</div>
+<p>然后将用户的历史交互序列组织为对话形式，利用 M6
+模型的生成能力预测下一个商品的文本描述。</p>
+<p>LLMTreeRec<span id="id7"><sup>[<a class="reference internal" href="../chapter_references/references.html#id110" title="Zhang W, Wu C, Li X, et al. LLMTreeRec: unleashing the power of large language models for cold-start recommendations[C]//Proceedings of the 31st International Conference on Computational Linguistics, 2025: 886-896.">59</a>]</sup></span>进一步优化了文本表示策略，它将商品属性组织为树状结构：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>电子产品 → 手机通讯 → 智能手机 → 华为 → Mate 60 Pro → [颜色, 容量, 价格]
+</pre></div>
+</div>
+<p>这种层次化的文本表示既保留了属性信息，又避免了过长的文本序列。</p>
+<p>TallRec<span id="id8"><sup>[<a class="reference internal" href="../chapter_references/references.html#id112" title="Bao K, Zhang J, Zhang Y, et al. TALLRec: an effective and efficient tuning framework to align large language model with recommendation[C]//Proceedings of the 17th ACM Conference on Recommender Systems, 2023: 1007-1014.">60</a>]</sup></span>和 P5<span id="id9"><sup>[<a class="reference internal" href="../chapter_references/references.html#id113" title="Geng S, Liu S, Fu Z, et al. Recommendation as language processing (RLP): a unified pretrain, personalized prompt &amp; predict paradigm (P5)[C]//Proceedings of the 16th ACM Conference on Recommender Systems, 2022: 299-315.">61</a>]</sup></span>则采用“attribute name: attribute value”的键值对形式，直接复用 T5
+等预训练模型的文本理解能力，实现推荐任务与自然语言处理的统一建模。</p>
+<p>文本 ID 具有以下<strong>核心优势</strong>。</p>
+<ul class="simple">
+<li><p><strong>语义丰富</strong>：自然语言天然承载物品的属性和类别信息。</p></li>
+<li><p><strong>零样本泛化</strong>：LLM 的预训练知识可以理解从未见过的物品描述。</p></li>
+<li><p><strong>可解释性强</strong>：生成的推荐结果是人类可读的文本。</p></li>
+</ul>
+<p>然而，这种范式在实际应用中暴露出<strong>两大致命缺陷</strong>：</p>
+<p><strong>表示效率低下</strong>。一个简单的商品可能需要数十到上百个 Token
+才能完整描述（如 M6-Rec 示例中的手机描述就需要约 30 个
+Token）。这意味着：一是计算成本成倍增长——Transformer
+的自注意力机制复杂度为 <span class="math notranslate nohighlight">\(O(n^2)\)</span>，序列长度翻倍导致计算量增加 4
+倍；二是信息密度稀疏——大量的连接词、介词等对推荐任务贡献有限。</p>
+<p><strong>锚定（Grounding）困难</strong>。生成式模型输出的是文本 Token
+序列，如何将其精确映射回候选物品集？这是一个非平凡的挑战，具体体现在以下几点。</p>
+<ul class="simple">
+<li><p><strong>歧义性</strong>：生成的文本可能对应多个商品（如“华为手机”可能匹配数百款机型）。</p></li>
+<li><p><strong>不完整性</strong>：生成过程可能提前终止，导致描述不完整。</p></li>
+<li><p><strong>候选集外问题</strong>：生成的文本可能描述了一个不存在的商品。</p></li>
+</ul>
+<p>BIGRec<span id="id10"><sup>[<a class="reference internal" href="../chapter_references/references.html#id59" title="Bao K, Zhang J, Wang W, et al. A bi-step grounding paradigm for large language models in recommendation systems[J]. ACM Transactions on Recommender Systems, 2025, 3(4): 1-27.">62</a>]</sup></span>尝试通过两阶段方案缓解：先用 LLM
+生成文本，再计算生成文本与候选集中所有物品描述的 L2
+距离进行重排。但这本质上是用额外的检索模块来弥补生成式框架的不足，违背了端到端建模的初衷。</p>
+</section>
+<section id="id11">
+<h4><span class="section-number">4.2.1.1.3. </span>语义 ID 范式<a class="headerlink" href="#id11" title="Permalink to this heading">¶</a></h4>
+<p>语义 ID（Semantic
+ID，SID）方案在上述两种范式的基础上前进了一大步：它将物品表示为<strong>固定长度的离散
+Token 序列</strong>，每个 Token
+来自一个可控大小的语义码本（通常为数千到数万）。这种设计巧妙地平衡了表征能力、计算效率和精确锚定三者之间的矛盾。</p>
+<p>以 TIGER<span id="id12"><sup>[<a class="reference internal" href="../chapter_references/references.html#id58" title="Rajput S, Mehta N, Singh A, et al. Recommender systems with generative retrieval[C]//Advances in Neural Information Processing Systems 36, 2023: 10299-10315.">63</a>]</sup></span>为例，一部“NBA
+球星扣篮集锦”视频会被编码为：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>SID = [10, 5, 42]  （对应：体育竞技 → 篮球 → 扣篮集锦）
+</pre></div>
+</div>
+<p>其中每个数字代表该层级码本中的一个语义概念。OneRec<span id="id13"><sup>[<a class="reference internal" href="../chapter_references/references.html#id85" title="Deng J, Wang S, Cai K, et al. OneRec: unifying retrieve and rank with generative recommender and iterative preference alignment[PP/OL]. V1. arXiv(2025-02-26)[2026-10-09]. https://doi.org/10.48550/arXiv.2502.18965.">64</a>]</sup></span>进一步优化了 SID
+的构建流程，通过联合学习多模态特征（视频画面、文本标题、用户协同行为）来生成更精准的语义表示，词表大小约为
+8000。OneSearch<span id="id14"><sup>[<a class="reference internal" href="../chapter_references/references.html#id86" title="Chen B, Guo X, Wang S, et al. OneSearch: a preliminary exploration of the unified end-to-end generative framework for e-commerce search[PP/OL]. V5. arXiv(2025-10-22)[2026-10-09]. https://doi.org/10.48550/arXiv.2509.03236.">65</a>]</sup></span>将 SID
+应用于电商搜索场景，使用约 4000～6000
+大小的词表，成功支撑了数亿商品的语义检索。</p>
+<p>SID
+范式的<strong>核心优势</strong>体现在三个层面——可控的固定词表、天然的层次化结构、从记忆到推理的跨越，其内在机制将在下文“语义
+ID 的关键优势”小节中逐一展开。</p>
+</section>
+</section>
+<section id="id-id">
+<h3><span class="section-number">4.2.1.2. </span>从原子 ID 到语义 ID<a class="headerlink" href="#id-id" title="Permalink to this heading">¶</a></h3>
+<section id="id15">
+<h4><span class="section-number">4.2.1.2.1. </span>原子 ID 表示的困境<a class="headerlink" href="#id15" title="Permalink to this heading">¶</a></h4>
+<p>在探讨解决方案之前，我们需要深刻理解问题的本质。传统推荐系统为每个物品分配唯一的<strong>原子
+ID（Atomic
+ID）</strong>，这种表示方式在判别式架构（如深度学习排序模型）中运作良好：模型通过嵌入层将
+ID
+映射到连续向量空间，再利用海量用户行为数据学习这些向量的表示——经过充分训练后，两部成龙主演的动作片
+ID:1 和 ID:2 的嵌入向量会在语义空间中彼此接近。</p>
+<p>然而，一旦将推荐任务重构为生成式问题，这种表示方式就面临<strong>与生成式架构的根本性不兼容</strong>——词表爆炸、存储与泛化的双重困境、协同信号的隐式依赖，本节开头的范式对比已逐一分析。核心矛盾在于：<strong>生成式模型需要在离散
+Token 空间中进行概率建模，而传统 ID
+的超大规模词表使得这种建模在数学和工程上都不可行</strong>。</p>
+</section>
+<section id="id16">
+<h4><span class="section-number">4.2.1.2.2. </span>语义 ID 的设计哲学<a class="headerlink" href="#id16" title="Permalink to this heading">¶</a></h4>
+<p>要从根本上解决上述困境，我们需要一种新的物品表示范式：<strong>语义
+ID（Semantic
+ID）</strong>。其核心思想是将物品从“身份标识”转变为“语义描述”——不再用一个随机分配的数字来标记物品，而是用一串承载语义信息的
+Token 序列来表征物品的内容和属性。</p>
+<p>这种转变可以类比为人类认知系统的运作方式。当我们向朋友推荐一部电影时，不会说“我推荐
+ID:89757”，而是会说“我推荐一部科幻悬疑片，讲述人工智能觉醒的故事，视觉效果震撼，节奏紧凑”。这段描述本身就是一个语义序列，它通过<strong>层次化的概念组合</strong>（“科幻”
+→ “悬疑” → “AI” →
+“视觉效果”）来唯一确定一部电影，同时天然地编码了物品之间的相似性关系——所有科幻片共享“科幻”这一前缀，所有
+AI 题材的电影共享更长的前缀。</p>
+<p>在工程实现中，语义 ID 通过综合利用以下两类信号来生成。</p>
+<ul class="simple">
+<li><p><strong>内容信号</strong>：物品的多模态特征（视频画面、文本标题、商品图片等）通过预训练的编码器（如
+CLIP、BERT）提取语义向量。</p></li>
+<li><p><strong>协同信号</strong>：用户-物品交互矩阵中蕴含的群体行为模式（如“观看该视频的用户通常也看某类内容”）。</p></li>
+</ul>
+<p>这两类信号被联合编码为一个连续的语义向量，然后通过<strong>离散化编码技术</strong>（如向量量化）将其转化为
+Token 序列。例如，一个“NBA 球星扣篮集锦”视频可能被编码为
+<code class="docutils literal notranslate"><span class="pre">[体育竞技,</span> <span class="pre">篮球,</span> <span class="pre">扣篮,</span> <span class="pre">集锦]</span></code>，在实际系统中则表示为数字序列
+<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">42,</span> <span class="pre">89]</span></code>。</p>
+</section>
+<section id="id17">
+<h4><span class="section-number">4.2.1.2.3. </span>语义 ID 的关键优势<a class="headerlink" href="#id17" title="Permalink to this heading">¶</a></h4>
+<p>这种范式转变带来了三个层面的根本性改进（前文的范式对比已有概述，这里进一步阐述其内在机制）：</p>
+<p><strong>可控的固定词表</strong>。无论物品库有多大，构成它们的“基础语义单元”是有限的。就像英语中所有书籍都由约
+17 万个词汇组合而成，推荐系统中的所有物品也可以由数千到数万个语义 Token
+组合表达。这种组合爆炸式的表征能力来自于<strong>序列的组合性质</strong>：假设词表大小为
+<span class="math notranslate nohighlight">\(K=8000\)</span>，序列长度为 <span class="math notranslate nohighlight">\(L=4\)</span>，则理论上可以表示
+<span class="math notranslate nohighlight">\(K^L = 8000^4 \approx 4 \times 10^{15}\)</span>
+个不同的物品，远超任何实际物品库的规模。</p>
+<p><strong>天然的层次化结构</strong>。语义 ID
+不是扁平的符号，而是层次化的序列。这种层次化体现在以下两个维度。</p>
+<ul class="simple">
+<li><p><strong>纵向层次</strong>：序列的前后位置编码了从粗粒度到细粒度的语义递进。第一个
+Token 可能表示“体育”，第二个 Token
+在“体育”的基础上细化为“篮球”，第三个 Token 进一步细化为“扣篮”；</p></li>
+<li><p><strong>横向聚类</strong>：在同一层级上，相似的物品会被分配到相近的
+Token。所有球类运动可能集中在 Token 5～15
+的范围内，而所有音乐类内容集中在 Token 200～250。</p></li>
+</ul>
+<p>这种结构为模型提供了强大的归纳偏置。当模型学习到用户喜欢“篮球”（Token
+5）时，它可以自然地将这一偏好迁移到所有以 <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">...]</span></code>
+开头的物品上，实现<strong>基于前缀的泛化</strong>。</p>
+<p><strong>从记忆到推理的跨越</strong>。这是语义 ID 最深刻的价值。传统 ID
+方法本质上是一种<strong>查表式记忆</strong>：模型必须为每个具体的（用户，物品）配对积累足够的观测数据，才能学会这个配对的关联强度。而语义
+ID 将这种具体的关联提升为<strong>概念层面的推理</strong>，典型模式如下。</p>
+<ul class="simple">
+<li><p><strong>一阶推理</strong>：如果用户喜欢物品 A（SID:
+<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">42]</span></code>），模型可以推断用户可能喜欢具有相同前缀的物品
+B（SID: <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">38]</span></code>）；</p></li>
+<li><p><strong>二阶推理</strong>：如果大量用户在观看 <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">*]</span></code> 类物品后，倾向于点击
+<code class="docutils literal notranslate"><span class="pre">[15,</span> <span class="pre">8,</span> <span class="pre">*]</span></code> 类物品，模型可以学习到“篮球→足球”这一跨类别的迁移模式；</p></li>
+<li><p><strong>组合推理</strong>：模型可以将从不同维度学到的偏好进行组合，如“用户喜欢教学类（Token
+80）+ 篮球（Token 5）”推断出用户可能喜欢
+<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">80,</span> <span class="pre">*]</span></code>（篮球教学视频）。</p></li>
+</ul>
+<p>这种从记忆到推理的跨越，使得语义 ID
+方法在数据稀疏场景（如冷启动、长尾物品推荐）下仍能保持强大的性能。这也是语义
+ID 成为生成式推荐主流范式的根本原因。</p>
+</section>
+</section>
+</section>
+<section id="id18">
+<h2><span class="section-number">4.2.2. </span>端到端离散化技术<a class="headerlink" href="#id18" title="Permalink to this heading">¶</a></h2>
+<p>在确定了语义 ID
+的战略价值后，我们需要一套具体的技术来实现它：如何将物品的丰富内容（文本、图像、行为序列）转化为结构化的离散
+ID
+序列？这正是离散化编码技术发挥核心作用的舞台。学术界提出的端到端训练方案以
+VQ-VAE 为奠基，通过梯度学习可训练的码本；而 RQ-VAE
+则在此基础上实现了层次化的语义表示。</p>
+<p>它们共同的目标是：将高维、连续的语义空间，高效且结构化地映射到低维、离散的
+Token 序列。这不仅解决了原子 ID
+的“孤岛”问题，还为生成式模型提供了可操作的序列化输入。</p>
+<section id="vq-vae">
+<h3><span class="section-number">4.2.2.1. </span>VQ-VAE：离散化的奠基<a class="headerlink" href="#vq-vae" title="Permalink to this heading">¶</a></h3>
+<section id="id19">
+<h4><span class="section-number">4.2.2.1.1. </span>核心思想：从连续到离散<a class="headerlink" href="#id19" title="Permalink to this heading">¶</a></h4>
+<p>VQ-VAE（Vector Quantised-Variational AutoEncoder）<span id="id20"><sup>[<a class="reference internal" href="../chapter_references/references.html#id88" title="Van den Oord A, Vinyals O, Kavukcuoglu K. Neural discrete representation learning[C]//Advances in Neural Information Processing Systems 30, 2017: 6306-6315.">22</a>]</sup></span>是语义 ID
+离散化编码的奠基性技术。它解决了一个关键问题：如何将连续的高维语义表示转换为离散的符号序列，同时保持足够的表征能力以供后续生成模型使用。</p>
+<p>从推荐系统的视角来看，VQ-VAE
+的价值在于：它通过引入可学习的码本（Codebook），建立了连续语义空间到离散符号空间的有效映射。这种映射不仅大幅降低了表示空间的维度（从数十亿的原子
+ID 到万级的码本），更重要的是赋予了 ID
+之间的语义关联性——相似物品会被映射到相近的码本向量，从而为生成式模型的泛化能力奠定基础。</p>
+</section>
+<section id="id21">
+<h4><span class="section-number">4.2.2.1.2. </span>架构拆解：三阶段流程<a class="headerlink" href="#id21" title="Permalink to this heading">¶</a></h4>
+<p>VQ-VAE 采用编码器-量化器-解码器的三阶段架构，如
+<a class="reference internal" href="#vq-vae-model-structure"><span class="std std-numref">图4.2.1</span></a> 所示：</p>
+<figure class="align-default" id="id45">
+<span id="vq-vae-model-structure"></span><a class="reference internal image-reference" href="../_images/4-4-1-vq_vae.svg"><img alt="../_images/4-4-1-vq_vae.svg" src="../_images/4-4-1-vq_vae.svg" width="500px" /></a>
+<figcaption>
+<p><span class="caption-number">图4.2.1 </span><span class="caption-text">VQ-VAE 模型结构</span><a class="headerlink" href="#id45" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="id22">
+<h5><span class="section-number">4.2.2.1.2.1. </span>编码器映射<a class="headerlink" href="#id22" title="Permalink to this heading">¶</a></h5>
+<p>编码器 <span class="math notranslate nohighlight">\(f_\theta\)</span> 将输入数据
+<span class="math notranslate nohighlight">\(\boldsymbol{x} \in \mathbb{R}^{D}\)</span> 映射为连续的潜在向量：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-1">
+<span class="eqno">(4.2.2)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-1" title="Permalink to this equation">¶</a></span>\[\boldsymbol{z}_{\text{e}} = f_\theta(\boldsymbol{x}) \in \mathbb{R}^{d}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(d \ll D\)</span>，实现了维度压缩。对于推荐场景，输入
+<span class="math notranslate nohighlight">\(\boldsymbol{x}\)</span>
+可以是物品的多模态特征（如视频的视觉特征、文本描述等）。</p>
+</section>
+<section id="id23">
+<h5><span class="section-number">4.2.2.1.2.2. </span>向量量化<a class="headerlink" href="#id23" title="Permalink to this heading">¶</a></h5>
+<p>这是 VQ-VAE 的核心创新。系统维护一个可学习的码本：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-2">
+<span class="eqno">(4.2.3)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-2" title="Permalink to this equation">¶</a></span>\[\boldsymbol{E} = [\boldsymbol{e}_1, \boldsymbol{e}_2, \ldots, \boldsymbol{e}_K] \in \mathbb{R}^{d \times K}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(K\)</span> 是码本大小（通常在数千到数万之间），每个
+<span class="math notranslate nohighlight">\(\boldsymbol{e}_i \in \mathbb{R}^{d}\)</span>
+称为一个码字（codeword）。量化过程通过最近邻搜索实现：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-3">
+<span class="eqno">(4.2.4)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-3" title="Permalink to this equation">¶</a></span>\[k^* = \arg\min_{j \in \{1,\ldots,K\}} \|\boldsymbol{z}_{\text{e}} - \boldsymbol{e}_j\|_2\]</div>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-4">
+<span class="eqno">(4.2.5)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-4" title="Permalink to this equation">¶</a></span>\[\boldsymbol{z}_{\text{q}} = \boldsymbol{e}_{k^*}\]</div>
+<p>这一步将连续向量 <span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{e}}\)</span> 离散化为码本索引
+<span class="math notranslate nohighlight">\(k^* \in \{1,\ldots,K\}\)</span>。注意到量化操作本质上是一个硬决策，这也是后续需要特殊梯度处理的根源。</p>
+<div class="tip admonition">
+<p class="admonition-title">数值推演：最近邻搜索</p>
+<p>假设编码器输出 <span class="math notranslate nohighlight">\(z_e = [0.6, 0.8]\)</span>，码本中有两个向量 <span class="math notranslate nohighlight">\(e_1 = [1.0, 1.0]\)</span> 和 <span class="math notranslate nohighlight">\(e_2 = [0.0, 0.0]\)</span>。</p>
+<ul class="simple">
+<li><p>距离 <span class="math notranslate nohighlight">\(e_1\)</span>：<span class="math notranslate nohighlight">\(\sqrt{(0.6-1.0)^2 + (0.8-1.0)^2} = \sqrt{0.16+0.04} \approx 0.45\)</span></p></li>
+<li><p>距离 <span class="math notranslate nohighlight">\(e_2\)</span>：<span class="math notranslate nohighlight">\(\sqrt{(0.6-0.0)^2 + (0.8-0.0)^2} = \sqrt{0.36+0.64} = 1.0\)</span></p></li>
+</ul>
+<p>由于 <span class="math notranslate nohighlight">\(0.45 &lt; 1.0\)</span>，模型选择 <span class="math notranslate nohighlight">\(e_1\)</span> 作为量化结果，即 <span class="math notranslate nohighlight">\(z_q = [1.0, 1.0]\)</span>。这个过程就是把连续向量量化为码本中离它最近的码字。</p>
+</div>
+</section>
+<section id="id24">
+<h5><span class="section-number">4.2.2.1.2.3. </span>解码器重建<a class="headerlink" href="#id24" title="Permalink to this heading">¶</a></h5>
+<p>解码器 <span class="math notranslate nohighlight">\(g_\phi\)</span> 从量化后的向量重建原始输入：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-5">
+<span class="eqno">(4.2.6)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-5" title="Permalink to this equation">¶</a></span>\[\hat{\boldsymbol{x}} = g_\phi(\boldsymbol{z}_{\text{q}}) \in \mathbb{R}^{D}\]</div>
+<p>整个流程可以形式化为：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-6">
+<span class="eqno">(4.2.7)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-6" title="Permalink to this equation">¶</a></span>\[\boldsymbol{x} \xrightarrow{f_\theta} \boldsymbol{z}_{\text{e}} \xrightarrow{\text{量化}} \boldsymbol{z}_{\text{q}} \xrightarrow{g_\phi} \hat{\boldsymbol{x}}\]</div>
+</section>
+</section>
+<section id="id25">
+<h4><span class="section-number">4.2.2.1.3. </span>优化目标与损失函数设计<a class="headerlink" href="#id25" title="Permalink to this heading">¶</a></h4>
+<p>VQ-VAE 的训练目标函数由三个协同工作的部分组成：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-7">
+<span class="eqno">(4.2.8)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-7" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{VQ}} = \underbrace{\|\boldsymbol{x} - \hat{\boldsymbol{x}}\|_2^2}_{\mathcal{L}_{\text{recon}}} + \underbrace{\|\text{sg}[\boldsymbol{z}_{\text{e}}] - \boldsymbol{z}_{\text{q}}\|_2^2}_{\mathcal{L}_{\text{codebook}}} + \underbrace{\beta\|\boldsymbol{z}_{\text{e}} - \text{sg}[\boldsymbol{z}_{\text{q}}]\|_2^2}_{\mathcal{L}_{\text{commit}}}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\text{sg}[\cdot]\)</span> 表示停止梯度（stop
+gradient）操作，<span class="math notranslate nohighlight">\(\beta\)</span> 是承诺损失的权重系数（原论文建议取
+0.25）。</p>
+<p><strong>重建损失</strong>
+<span class="math notranslate nohighlight">\(\mathcal{L}_{\text{recon}}\)</span>：这是自编码器的核心目标，度量重建质量。对于推荐系统中的多模态输入，可以根据数据类型选择不同的重建损失：图像数据常用
+<span class="math notranslate nohighlight">\(L_2\)</span> 损失，文本特征可使用余弦距离。</p>
+<p><strong>码本学习损失</strong> <span class="math notranslate nohighlight">\(\mathcal{L}_{\text{codebook}}\)</span> 定义如下：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-8">
+<span class="eqno">(4.2.9)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-8" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{codebook}} = \|\text{sg}[\boldsymbol{z}_{\text{e}}] - \boldsymbol{z}_{\text{q}}\|_2^2\]</div>
+<p>该项推动码本向量 <span class="math notranslate nohighlight">\(\boldsymbol{e}_k\)</span> 向编码器输出
+<span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{e}}\)</span> 靠近。关键设计在于
+<span class="math notranslate nohighlight">\(\text{sg}[\boldsymbol{z}_{\text{e}}]\)</span>：通过停止梯度操作，确保该损失的梯度只更新码本向量
+<span class="math notranslate nohighlight">\(\boldsymbol{E}\)</span>，而不影响编码器参数
+<span class="math notranslate nohighlight">\(\theta\)</span>。这种设计使得码本能够动态地适应数据分布。</p>
+<p><strong>承诺损失</strong> <span class="math notranslate nohighlight">\(\mathcal{L}_{\text{commit}}\)</span> 定义如下：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-9">
+<span class="eqno">(4.2.10)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-9" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{commit}} = \beta\|\boldsymbol{z}_{\text{e}} - \text{sg}[\boldsymbol{z}_{\text{q}}]\|_2^2\]</div>
+<p>该项约束编码器输出 <span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{e}}\)</span>
+不能距离量化后的码字 <span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{q}}\)</span> 过远。这里
+<span class="math notranslate nohighlight">\(\text{sg}[\boldsymbol{z}_{\text{q}}]\)</span> 确保梯度只作用于编码器参数
+<span class="math notranslate nohighlight">\(\theta\)</span>。承诺损失的引入源于一个重要观察：如果没有该项，编码器可能会学习到任意大的输出空间，导致训练不稳定。</p>
+</section>
+<section id="id26">
+<h4><span class="section-number">4.2.2.1.4. </span>梯度传播：直通估计器<a class="headerlink" href="#id26" title="Permalink to this heading">¶</a></h4>
+<p>量化操作
+<span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{q}} = \arg\min_k \|\boldsymbol{z}_{\text{e}} - \boldsymbol{e}_k\|_2\)</span>
+在数学上几乎处处不可导（梯度为零或未定义），这使得标准的反向传播无法直接应用。VQ-VAE
+采用<strong>直通估计器</strong>（Straight-Through Estimator，STE）<span id="id27"><sup>[<a class="reference internal" href="../chapter_references/references.html#id60" title="Bengio Y, Léonard N, Courville A. Estimating or propagating gradients through stochastic neurons for conditional computation[PP/OL]. V1. arXiv(2013-08-15)[2026-10-09]. https://doi.org/10.48550/arXiv.1308.3432.">66</a>]</sup></span>来解决这一根本性挑战。</p>
+<p>STE 的核心思想是前向传播与反向传播的策略分离，具体如下。</p>
+<ul>
+<li><p><strong>前向传播</strong>：严格执行离散化操作</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-10">
+<span class="eqno">(4.2.11)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-10" title="Permalink to this equation">¶</a></span>\[\boldsymbol{z}_{\text{q}} = \boldsymbol{e}_{k^*}, \quad k^* = \arg\min_j \|\boldsymbol{z}_{\text{e}} - \boldsymbol{e}_j\|_2\]</div>
+</li>
+<li><p><strong>反向传播</strong>：将量化操作视为恒等映射</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-11">
+<span class="eqno">(4.2.12)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-11" title="Permalink to this equation">¶</a></span>\[\frac{\partial \mathcal{L}}{\partial \boldsymbol{z}_{\text{e}}} \approx \frac{\partial \mathcal{L}}{\partial \boldsymbol{z}_{\text{q}}}\]</div>
+</li>
+</ul>
+<p>这一近似的直观解释是：虽然量化是离散跳变，但我们假设在反向传播时它对梯度的影响是“透明”的，直接将解码器的梯度传递给编码器。虽然这在数学上是一种近似，但大量实验表明，STE
+在离散化模型的训练中具有惊人的有效性。</p>
+<p>完整的梯度流如下。</p>
+<ul>
+<li><p><strong>编码器更新</strong>：接收来自重建损失（经过 STE）和承诺损失的梯度</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-12">
+<span class="eqno">(4.2.13)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-12" title="Permalink to this equation">¶</a></span>\[\nabla_\theta \mathcal{L} = \nabla_\theta \mathcal{L}_{\text{recon}} + \beta \nabla_\theta \mathcal{L}_{\text{commit}}\]</div>
+</li>
+<li><p><strong>解码器更新</strong>：仅依赖重建损失的梯度</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-13">
+<span class="eqno">(4.2.14)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-13" title="Permalink to this equation">¶</a></span>\[\nabla_\phi \mathcal{L} = \nabla_\phi \mathcal{L}_{\text{recon}}\]</div>
+</li>
+<li><p><strong>码本更新</strong>：接收来自码本学习损失的梯度</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-14">
+<span class="eqno">(4.2.15)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-14" title="Permalink to this equation">¶</a></span>\[\nabla_{\boldsymbol{E}} \mathcal{L} = \nabla_{\boldsymbol{E}} \mathcal{L}_{\text{codebook}}\]</div>
+</li>
+</ul>
+<p>值得注意的是，尽管 VQ-VAE
+的命名中包含“VAE”，但其训练过程与变分自编码器有本质区别。标准 VAE
+通过变分推断优化证据下界（Evidence Lower Bound，ELBO），引入 KL
+散度约束潜在分布；而 VQ-VAE
+直接优化重建损失，通过离散码本实现表示学习，更接近于普通自编码器（AE）的范式。</p>
+</section>
+</section>
+<section id="rq-vae">
+<h3><span class="section-number">4.2.2.2. </span>RQ-VAE：层次化进阶<a class="headerlink" href="#rq-vae" title="Permalink to this heading">¶</a></h3>
+<section id="id28">
+<h4><span class="section-number">4.2.2.2.1. </span>表征能力突破<a class="headerlink" href="#id28" title="Permalink to this heading">¶</a></h4>
+<p>VQ-VAE 将每个物品映射为单一的离散 Token（码本索引
+<span class="math notranslate nohighlight">\(k^* \in \{1,\ldots,K\}\)</span>），这种一对一的映射方式面临着“表征精度-码本规模”的根本性权衡困境：</p>
+<ul class="simple">
+<li><p><strong>增大码本容量</strong>
+<span class="math notranslate nohighlight">\(K\)</span>：可提升表征精度，但带来存储开销和训练不稳定性（码本向量难以被充分学习）</p></li>
+<li><p><strong>限制码本大小</strong>：训练更稳定，但单个 Token
+难以捕获复杂物品的多维语义（如一部电影同时具有“科幻”、“悬疑”、“反乌托邦”等多层属性）</p></li>
+</ul>
+<p>RQ-VAE（Residual Quantised-VAE）<span id="id29"><sup>[<a class="reference internal" href="../chapter_references/references.html#id61" title="Zeghidour N, Luebs A, Omran A, et al. SoundStream: an end-to-end neural audio codec[J]. IEEE/ACM Transactions on Audio, Speech, and Language Processing, 2022, 30: 495-507.">67</a>]</sup></span>通过<strong>残差量化</strong>（Residual
+Quantization）机制从根本上打破了这一限制：它将单次量化扩展为 <span class="math notranslate nohighlight">\(L\)</span>
+层级联的量化过程，每层捕获上一层遗漏的残差信息，最终生成长度为 <span class="math notranslate nohighlight">\(L\)</span>
+的 Token 序列。这种设计在保持码本规模可控（每层仍使用 <span class="math notranslate nohighlight">\(K\)</span>
+大小的码本）的同时，将理论表征容量提升至 <span class="math notranslate nohighlight">\(K^L\)</span>。其原理如
+<a class="reference internal" href="#rq-vae-principle"><span class="std std-numref">图4.2.2</span></a> 所示。</p>
+<figure class="align-default" id="id46">
+<span id="rq-vae-principle"></span><a class="reference internal image-reference" href="../_images/4-4-2-rq_vae.svg"><img alt="../_images/4-4-2-rq_vae.svg" src="../_images/4-4-2-rq_vae.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图4.2.2 </span><span class="caption-text">RQ-VAE 原理图</span><a class="headerlink" href="#id46" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id30">
+<h4><span class="section-number">4.2.2.2.2. </span>残差量化的迭代机制<a class="headerlink" href="#id30" title="Permalink to this heading">¶</a></h4>
+<p>RQ-VAE
+的核心创新在于将单次量化的“损失不可恢复”转变为迭代逼近的“渐进式精细化”。给定编码器输出
+<span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{e}} \in \mathbb{R}^d\)</span>，第 <span class="math notranslate nohighlight">\(\ell\)</span>
+层（<span class="math notranslate nohighlight">\(\ell = 1, \ldots, L\)</span>）的量化过程定义为：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-15">
+<span class="eqno">(4.2.16)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-15" title="Permalink to this equation">¶</a></span>\[k_\ell = \arg\min_{j \in \{1,\ldots,K\}} \|\boldsymbol{r}_{\ell-1} - \boldsymbol{e}^{(\ell)}_j\|_2\]</div>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-16">
+<span class="eqno">(4.2.17)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-16" title="Permalink to this equation">¶</a></span>\[\boldsymbol{r}_{\ell} = \boldsymbol{r}_{\ell-1} - \boldsymbol{e}^{(\ell)}_{k_\ell}\]</div>
+<p>其中：</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{r}_0 = \boldsymbol{z}_{\text{e}}\)</span>
+为初始残差（即编码器输出）；</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{e}^{(\ell)}_j \in \mathbb{R}^{d}\)</span> 表示第
+<span class="math notranslate nohighlight">\(\ell\)</span> 层码本中的第 <span class="math notranslate nohighlight">\(j\)</span> 个码字；</p></li>
+<li><p><span class="math notranslate nohighlight">\(k_\ell\)</span> 为第 <span class="math notranslate nohighlight">\(\ell\)</span> 层选中的码本索引；</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{r}_{\ell}\)</span> 为当前层未被捕获的残差，将传递给下一层。</p></li>
+</ul>
+<p>最终的量化表示由所有层的码字累加获得：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-17">
+<span class="eqno">(4.2.18)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-17" title="Permalink to this equation">¶</a></span>\[\boldsymbol{z}_{\text{q}} = \sum_{\ell=1}^{L} \boldsymbol{e}^{(\ell)}_{k_\ell}\]</div>
+<p>而物品的语义 ID 则以 Token
+序列形式呈现：<span class="math notranslate nohighlight">\(\text{ID} = [k_1, k_2, \ldots, k_L]\)</span>。</p>
+<p>我们可以通过一个简化的数值例子来理解这种“接力式”的量化过程：</p>
+<div class="tip admonition">
+<p class="admonition-title">数值推演：残差逼近</p>
+<p>假设目标向量 <span class="math notranslate nohighlight">\(z = [5.5]\)</span>（简化为 1 维），我们用两层码本进行逼近：</p>
+<ul class="simple">
+<li><p><strong>第 1 层</strong>：码本为 <span class="math notranslate nohighlight">\(\{[0], [5], [10]\}\)</span>，最近邻是 <span class="math notranslate nohighlight">\([5]\)</span>，残差 <span class="math notranslate nohighlight">\(r_1 = 5.5 - 5 = 0.5\)</span>。</p></li>
+<li><p><strong>第 2 层</strong>：码本为 <span class="math notranslate nohighlight">\(\{[0.0], [0.4], [0.8]\}\)</span>，<span class="math notranslate nohighlight">\(r_1=0.5\)</span> 的最近邻是 <span class="math notranslate nohighlight">\([0.4]\)</span>，残差 <span class="math notranslate nohighlight">\(r_2 = 0.5 - 0.4 = 0.1\)</span>。</p></li>
+</ul>
+<p>最终重建结果 <span class="math notranslate nohighlight">\(\hat{z} = 5 + 0.4 = 5.4\)</span>。可以看到，通过两层叠加，误差从 <span class="math notranslate nohighlight">\(0.5\)</span> 降低到了 <span class="math notranslate nohighlight">\(0.1\)</span>。</p>
+</div>
+<p><strong>层次化语义的涌现</strong>：这种逐层逼近的设计天然形成了语义的层次化结构——前期层次捕获粗粒度、全局性的语义（如“体育类视频”），后续层次则编码细粒度的局部特征（如“篮球教学”、“进阶技巧”）。这与人类认知中“从抽象到具体”的思维模式高度契合。</p>
+<p>不妨以一个<strong>“NBA
+球星扣篮集锦”</strong>的视频编码过程为例，来直观理解这种残差叠加的机制。假设该视频的语义向量为
+<span class="math notranslate nohighlight">\(\boldsymbol{z}\)</span>：</p>
+<ul class="simple">
+<li><p><strong>第 1 层（粗粒度）</strong>：在第一层码本中，最接近 <span class="math notranslate nohighlight">\(\boldsymbol{z}\)</span>
+的向量是代表<strong>“体育竞技”</strong>的
+<span class="math notranslate nohighlight">\(\boldsymbol{e}^{(1)}_{10}\)</span>。此时模型捕获了视频的大类属性，ID
+序列为 <code class="docutils literal notranslate"><span class="pre">[10]</span></code>。剩余的残差 <span class="math notranslate nohighlight">\(\boldsymbol{r}_1\)</span> 记录的是第 1
+层没有刻画的信息，即它具体属于哪一项体育运动。</p></li>
+<li><p><strong>第 2 层（中粒度）</strong>：在第二层码本中，模型在
+<span class="math notranslate nohighlight">\(\boldsymbol{r}_1\)</span> 中发现最接近的是代表<strong>“篮球项目”</strong>的
+<span class="math notranslate nohighlight">\(\boldsymbol{e}^{(2)}_{5}\)</span>。ID 序列更新为
+<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5]</span></code>。此时残差 <span class="math notranslate nohighlight">\(\boldsymbol{r}_2\)</span>
+只剩下更细的差别，例如是比赛还是教学、是投篮还是扣篮。</p></li>
+<li><p><strong>第 3 层（细粒度）</strong>：在第三层，模型用代表<strong>“扣篮动作”</strong>的
+<span class="math notranslate nohighlight">\(\boldsymbol{e}^{(3)}_{42}\)</span> 捕获了最后的细节。</p></li>
+</ul>
+<p>最终，模型输出的语义 ID <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5,</span> <span class="pre">42]</span></code>
+从体育到篮球再到扣篮逐层聚焦，精准地描述了视频内容。这种机制保证了即使模型只看前缀
+<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">5]</span></code>，也能知道这是一个篮球视频，从而实现有效的模糊匹配。</p>
+</section>
+<section id="id31">
+<h4><span class="section-number">4.2.2.2.3. </span>优化目标的适配修改<a class="headerlink" href="#id31" title="Permalink to this heading">¶</a></h4>
+<p>RQ-VAE 的损失函数在 VQ-VAE 的基础上扩展为多层累积形式：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-18">
+<span class="eqno">(4.2.19)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-18" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{RQ}} = \|\boldsymbol{x} - \hat{\boldsymbol{x}}\|_2^2 + \sum_{\ell=1}^{L} \left[ \|\text{sg}[\boldsymbol{r}_{\ell-1}] - \boldsymbol{e}^{(\ell)}_{k_\ell}\|_2^2 + \beta\|\boldsymbol{r}_{\ell-1} - \text{sg}[\boldsymbol{e}^{(\ell)}_{k_\ell}]\|_2^2 \right]\]</div>
+<p>关键设计要点如下。</p>
+<ul class="simple">
+<li><p><strong>重建损失</strong>：与 VQ-VAE 相同，基于最终的累积量化表示
+<span class="math notranslate nohighlight">\(\boldsymbol{z}_{\text{q}} = \sum_{\ell=1}^{L} \boldsymbol{e}^{(\ell)}_{k_\ell}\)</span>
+进行解码</p></li>
+<li><p><strong>分层码本学习</strong>：每层独立优化其码本
+<span class="math notranslate nohighlight">\(\boldsymbol{E}^{(\ell)}\)</span>，推动码字向当前层残差
+<span class="math notranslate nohighlight">\(\boldsymbol{r}_{\ell-1}\)</span> 靠近</p></li>
+<li><p><strong>承诺损失的级联</strong>：每层的承诺损失确保残差
+<span class="math notranslate nohighlight">\(\boldsymbol{r}_{\ell-1}\)</span> 不会在量化后产生过大偏移</p></li>
+</ul>
+<p>梯度传播仍依赖直通估计器（STE），但需要在每层量化操作处独立应用：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-19">
+<span class="eqno">(4.2.20)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-19" title="Permalink to this equation">¶</a></span>\[\frac{\partial \mathcal{L}}{\partial \boldsymbol{r}_{\ell-1}} \approx \frac{\partial \mathcal{L}}{\partial \boldsymbol{e}^{(\ell)}_{k_\ell}} \quad (\text{对于每层 } \ell)\]</div>
+</section>
+</section>
+</section>
+<section id="id32">
+<h2><span class="section-number">4.2.3. </span>工业级方案<a class="headerlink" href="#id32" title="Permalink to this heading">¶</a></h2>
+<p>虽然 RQ-VAE
+在表征能力上表现出色，但其端到端的训练方式在工业界大规模部署时面临维护难题：每次模型更新都需要重新为所有物品生成语义
+ID，这对线上服务是巨大的挑战。因此，基于解耦思想的两阶段方案应运而生——先用通用的表示模型（如
+BERT/CLIP）生成物品向量，再通过聚类或量化生成稳定的语义 ID。</p>
+<section id="rq-kmeans">
+<h3><span class="section-number">4.2.3.1. </span>RQ-Kmeans：聚类解耦<a class="headerlink" href="#rq-kmeans" title="Permalink to this heading">¶</a></h3>
+<section id="id33">
+<h4><span class="section-number">4.2.3.1.1. </span>核心思想：聚类替代学习<a class="headerlink" href="#id33" title="Permalink to this heading">¶</a></h4>
+<p>VQ-VAE 和 RQ-VAE
+通过梯度下降学习可训练的码本参数，这要求联合优化编码器、解码器和码本三个组件。RQ-Kmeans<span id="id34"><sup>[<a class="reference internal" href="../chapter_references/references.html#id141" title="Luo X, Cao J, Sun T, et al. QARM: quantitative alignment multi-modal recommendation at Kuaishou[C]//Proceedings of the 34th ACM International Conference on Information and Knowledge Management, 2025: 5915-5922.">68</a>]</sup></span>提供了一种不同的视角：<strong>既然码本的本质是对表示空间的聚类划分，为什么不直接用经典的
+K-means 算法来构建？</strong></p>
+<p>这种设计将离散化过程解耦为两个独立阶段：先通过任意的表示学习模型（如多模态编码器）获得物品的连续向量，再在这些向量上直接执行
+K-means 聚类来构建码本。</p>
+<p>这种解耦带来了显著的灵活性——表示模型和码本构建可以独立迭代优化，新物品的量化只需向量检索而无需重新训练。RQ-Kmeans
+的原理如 <a class="reference internal" href="#rq-kmeans-principle"><span class="std std-numref">图4.2.3</span></a> 所示。</p>
+<figure class="align-default" id="id47">
+<span id="rq-kmeans-principle"></span><a class="reference internal image-reference" href="../_images/4-4-3-rq_kmeans.svg"><img alt="../_images/4-4-3-rq_kmeans.svg" src="../_images/4-4-3-rq_kmeans.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图4.2.3 </span><span class="caption-text">RQ-Kmeans 原理图</span><a class="headerlink" href="#id47" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id35">
+<h4><span class="section-number">4.2.3.1.2. </span>残差量化的聚类实现<a class="headerlink" href="#id35" title="Permalink to this heading">¶</a></h4>
+<p>RQ-Kmeans 保留了 RQ-VAE 的残差量化框架，但将梯度学习替换为 K-means
+聚类。给定预先计算好的物品表示集合
+<span class="math notranslate nohighlight">\(\{\tilde{\boldsymbol{M}}_i\}_{i=1}^{N}\)</span>（其中
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{M}}_i \in \mathbb{R}^{d}\)</span> 是物品 <span class="math notranslate nohighlight">\(i\)</span>
+的表示向量），量化过程按层迭代进行：</p>
+<p>第一层的残差初始化为原始表示
+<span class="math notranslate nohighlight">\(\mathcal{R}^{(1)} = \{\tilde{\boldsymbol{M}}_i \mid i = 1, \ldots, N\}\)</span>。对于第
+<span class="math notranslate nohighlight">\(\ell\)</span> 层，首先在残差集合 <span class="math notranslate nohighlight">\(\mathcal{R}^{(\ell)}\)</span> 上执行
+K-means 聚类，得到 <span class="math notranslate nohighlight">\(K\)</span> 个聚类中心构成的码本：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-20">
+<span class="eqno">(4.2.21)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-20" title="Permalink to this equation">¶</a></span>\[\mathcal{C}^{(\ell)} = \text{K-means}(\mathcal{R}^{(\ell)}, K) = \{\boldsymbol{c}^{(\ell)}_1, \ldots, \boldsymbol{c}^{(\ell)}_K\}\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\boldsymbol{c}^{(\ell)}_k \in \mathbb{R}^{d}\)</span> 表示第
+<span class="math notranslate nohighlight">\(\ell\)</span> 层码本中的第 <span class="math notranslate nohighlight">\(k\)</span> 个码字。随后，为每个物品 <span class="math notranslate nohighlight">\(i\)</span>
+分配最近的聚类中心索引：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-21">
+<span class="eqno">(4.2.22)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-21" title="Permalink to this equation">¶</a></span>\[s^{(\ell)}_i = \arg\min_{k \in \{1,\ldots,K\}} \|\mathcal{R}^{(\ell)}_i - \boldsymbol{c}^{(\ell)}_k\|_2\]</div>
+<p>该索引 <span class="math notranslate nohighlight">\(s^{(\ell)}_i\)</span> 即为物品 <span class="math notranslate nohighlight">\(i\)</span> 在第 <span class="math notranslate nohighlight">\(\ell\)</span>
+层的语义 Token。接着计算残差并传递给下一层：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-22">
+<span class="eqno">(4.2.23)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-22" title="Permalink to this equation">¶</a></span>\[\mathcal{R}^{(\ell+1)}_i = \mathcal{R}^{(\ell)}_i - \boldsymbol{c}^{(\ell)}_{s^{(\ell)}_i}\]</div>
+<p>这一过程持续迭代 <span class="math notranslate nohighlight">\(L\)</span> 层。最终，每个物品 <span class="math notranslate nohighlight">\(i\)</span> 被编码为 Token
+序列
+<span class="math notranslate nohighlight">\(\text{ID}_i = [s^{(1)}_i, s^{(2)}_i, \ldots, s^{(L)}_i]\)</span>，其量化表示可通过累加恢复：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-23">
+<span class="eqno">(4.2.24)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-23" title="Permalink to this equation">¶</a></span>\[\tilde{\boldsymbol{M}}_i^{\text{quantized}} = \sum_{\ell=1}^{L} \boldsymbol{c}^{(\ell)}_{s^{(\ell)}_i}\]</div>
+<p>RQ-Kmeans 与 RQ-VAE
+的核心区别在于<strong>表示学习与码本构建的解耦</strong>：前者通过独立的表示模型获取物品向量后，直接在向量空间执行聚类；后者则需要联合训练编码器、解码器和码本。这种差异使得
+RQ-Kmeans 在处理新物品时可以通过向量检索（如 Faiss）快速分配语义
+ID，无需重训练模型；而 K-means
+的均匀聚类特性也天然地缓解了“码本坍缩”问题。</p>
+</section>
+</section>
+<section id="rq-opq">
+<h3><span class="section-number">4.2.3.2. </span>RQ-OPQ：混合编码<a class="headerlink" href="#rq-opq" title="Permalink to this heading">¶</a></h3>
+<p>RQ-VAE 和 RQ-Kmeans 通过残差量化构建了层次化的语义
+ID，但在实际应用中暴露出一个关键问题：<strong>最后一层量化后的残差向量被直接丢弃</strong>。这个被舍弃的残差
+<span class="math notranslate nohighlight">\(\boldsymbol{r}_L\)</span>
+实际上包含了物品的独特属性——那些无法被层次化聚类捕获的细粒度特征。对于电商搜索场景，这些独特属性（如特定的品牌型号、价格区间、商家特征等）往往是区分相似物品的关键。</p>
+<p>RQ-OPQ<span id="id36"><sup>[<a class="reference internal" href="../chapter_references/references.html#id86" title="Chen B, Guo X, Wang S, et al. OneSearch: a preliminary exploration of the unified end-to-end generative framework for e-commerce search[PP/OL]. V5. arXiv(2025-10-22)[2026-10-09]. https://doi.org/10.48550/arXiv.2509.03236.">65</a>]</sup></span>提出了一种混合编码方案：<strong>用 RQ
+方法处理层次化语义，用 OPQ（Optimized Product
+Quantization）处理横向的独特特征</strong>。这种设计使得每个物品的语义 ID
+不仅包含从粗到细的层次化 Token 序列，还包含编码其独特性的补充 Token。</p>
+<section id="id37">
+<h4><span class="section-number">4.2.3.2.1. </span>优化的乘积量化<a class="headerlink" href="#id37" title="Permalink to this heading">¶</a></h4>
+<p>OPQ（Optimized Product Quantization）<span id="id38"><sup>[<a class="reference internal" href="../chapter_references/references.html#id87" title="Ge T, He K, Ke Q, et al. Optimized product quantization[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2014, 36(4): 744-755.">69</a>]</sup></span>是一种改进的向量量化方法。与直接在原始空间进行 K-means 聚类不同，OPQ
+首先学习一个旋转矩阵
+<span class="math notranslate nohighlight">\(\boldsymbol{R} \in \mathbb{R}^{d \times d}\)</span>，将向量投影到更适合量化的子空间，然后在每个子空间用各自的子码本独立量化。</p>
+<p>给定残差向量 <span class="math notranslate nohighlight">\(\boldsymbol{r}_L \in \mathbb{R}^{d}\)</span>，OPQ
+的量化过程依次为：</p>
+<ul>
+<li><p><strong>旋转投影</strong>：<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}} = \boldsymbol{R} \cdot \boldsymbol{r}_L\)</span></p></li>
+<li><p><strong>子空间分割</strong>：将 <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}\)</span> 分为 <span class="math notranslate nohighlight">\(M\)</span>
+个子向量
+<span class="math notranslate nohighlight">\(\{\tilde{\boldsymbol{r}}_1, \ldots, \tilde{\boldsymbol{r}}_M\}\)</span>，每个子向量维度为
+<span class="math notranslate nohighlight">\(d/M\)</span></p></li>
+<li><p><strong>独立量化</strong>：对每个子向量 <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{r}}_m\)</span>
+在其对应的子码本 <span class="math notranslate nohighlight">\(\mathcal{C}_m\)</span> 中查找最近邻：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-24">
+<span class="eqno">(4.2.25)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-24" title="Permalink to this equation">¶</a></span>\[q_m = \arg\min_{\boldsymbol{c} \in \mathcal{C}_m} \|\tilde{\boldsymbol{r}}_m - \boldsymbol{c}\|_2\]</div>
+</li>
+<li><p><strong>组合索引</strong>：将 <span class="math notranslate nohighlight">\(M\)</span> 个子空间的量化索引
+<span class="math notranslate nohighlight">\([q_1, \ldots, q_M]\)</span> 拼接为最终的 OPQ Token</p></li>
+</ul>
+<p>若每个子码本大小为 <span class="math notranslate nohighlight">\(K_{\text{sub}}\)</span>，则 OPQ 的隐式码本大小为
+<span class="math notranslate nohighlight">\(K_{\text{sub}}^M\)</span>。例如，OneSearch 使用
+<span class="math notranslate nohighlight">\(M=2, K_{\text{sub}}=256\)</span>，得到 <span class="math notranslate nohighlight">\(256^2 = 65536\)</span>
+的表征空间。</p>
+</section>
+<section id="id39">
+<h4><span class="section-number">4.2.3.2.2. </span>混合编码的完整流程<a class="headerlink" href="#id39" title="Permalink to this heading">¶</a></h4>
+<p>给定物品的多模态表示
+<span class="math notranslate nohighlight">\(\boldsymbol{e}_i^o \in \mathbb{R}^{d}\)</span>（经过关键词增强），RQ-OPQ
+的完整编码流程如下。</p>
+<section id="id40">
+<h5><span class="section-number">4.2.3.2.2.1. </span>RQ-Kmeans 层次化编码<a class="headerlink" href="#id40" title="Permalink to this heading">¶</a></h5>
+<p>按照前述 RQ-Kmeans 的残差量化过程，迭代 <span class="math notranslate nohighlight">\(L\)</span> 层得到层次化 Token
+序列 <span class="math notranslate nohighlight">\([s^{(1)}_i, s^{(2)}_i, \ldots, s^{(L)}_i]\)</span> 和最终残差
+<span class="math notranslate nohighlight">\(\boldsymbol{r}_L = \boldsymbol{e}_i^o - \sum_{\ell=1}^{L} \boldsymbol{c}^{(\ell)}_{s^{(\ell)}_i}\)</span>。</p>
+</section>
+<section id="opq">
+<h5><span class="section-number">4.2.3.2.2.2. </span>OPQ 独特特征编码<a class="headerlink" href="#opq" title="Permalink to this heading">¶</a></h5>
+<p>将残差 <span class="math notranslate nohighlight">\(\boldsymbol{r}_L\)</span> 输入 OPQ，得到补充的独特属性 Token
+<span class="math notranslate nohighlight">\([q_1, q_2, \ldots, q_M]\)</span>。</p>
+<p>最后把两部分拼接起来，得到最终物品 ID：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-4-gr-basic-4-codebook-25">
+<span class="eqno">(4.2.26)<a class="headerlink" href="#equation-chapter-4-gr-basic-4-codebook-25" title="Permalink to this equation">¶</a></span>\[\text{ID}_i = [\underbrace{s^{(1)}_i, s^{(2)}_i, \ldots, s^{(L)}_i}_{\text{层次语义}}, \underbrace{q_1, q_2, \ldots, q_M}_{\text{独特属性}}]\]</div>
+<p>在 OneSearch 的实际部署中，使用配置
+<span class="math notranslate nohighlight">\((4096, 1024, 512 \mid 256, 256)\)</span>，即 3 层 RQ-Kmeans + 2 层
+OPQ，每个物品用长度为 5 的 Token 序列表示。</p>
+</section>
+</section>
+<section id="id41">
+<h4><span class="section-number">4.2.3.2.3. </span>案例解析：长尾商品的身份构建<a class="headerlink" href="#id41" title="Permalink to this heading">¶</a></h4>
+<p>为了更好地理解这种混合编码在电商场景中的作用，下面看 RQ-OPQ
+如何为一部<strong>小米 14（粉色，256G）</strong>生成语义 ID。</p>
+<p>RQ-OPQ 的两部分分工非常明确。</p>
+<p><strong>RQ 部分（负责共性语义）</strong>：</p>
+<ul class="simple">
+<li><p>前三层 ID 可能会生成 <code class="docutils literal notranslate"><span class="pre">[102,</span> <span class="pre">8,</span> <span class="pre">1]</span></code>，分别对应<strong>“电子产品”</strong> →
+<strong>“手机通讯”</strong> → <strong>“小米”</strong>。</p></li>
+<li><p>这部分 ID 确立了商品的层级身份，决定了它在推荐召回时会和小米 14
+Pro、小米 13 等被归为“同类商品”。</p></li>
+</ul>
+<p><strong>OPQ 部分（负责个性特征）</strong>：</p>
+<ul class="simple">
+<li><p>仅仅知道它是“小米手机”是不够的，用户的搜索往往带有具体的属性约束。此时，RQ
+剩下的残差向量中包含了<strong>“粉色”</strong>、<strong>“256G”</strong>等正交属性。</p></li>
+<li><p>OPQ 通过子空间量化，将其编码为补充 ID <code class="docutils literal notranslate"><span class="pre">[56,</span> <span class="pre">99]</span></code>。这两个 Token
+不依赖层级关系，专门用于精确匹配用户的特定偏好。</p></li>
+</ul>
+<p>这样，这部小米 14 得到的完整语义 ID 是
+<code class="docutils literal notranslate"><span class="pre">[102,</span> <span class="pre">8,</span> <span class="pre">1,</span> <span class="pre">56,</span> <span class="pre">99]</span></code>：前三位给出它在类目和品牌上的层级身份，后两位保留了它作为特定
+SKU 的独特属性。RQ-OPQ
+由此较好地解决了搜索场景下长尾商品的区分与召回问题。</p>
+</section>
+</section>
+</section>
+<section id="id42">
+<h2><span class="section-number">4.2.4. </span>核心挑战与应对思路<a class="headerlink" href="#id42" title="Permalink to this heading">¶</a></h2>
+<p>虽然语义 ID
+方法在理论和实践中展现了强大的潜力，但在大规模工业应用中仍面临着核心挑战。理解这些挑战的本质及其应对思路，对于构建鲁棒的生成式推荐系统至关重要。</p>
+<section id="sid">
+<h3><span class="section-number">4.2.4.1. </span>SID 冲突问题<a class="headerlink" href="#sid" title="Permalink to this heading">¶</a></h3>
+<p>由于量化过程的信息损失，多个不同物品可能被映射到相同的 SID
+序列。冲突产生的根本原因在于量化方法的聚类过程中存在<strong>码本利用不均</strong>问题：大量物品聚集在少数几个聚类中心周围，而部分聚类中心很少被使用，导致码本的实际利用率远低于理论容量。</p>
+<p>常见的缓解策略主要分为两类：<strong>训练时优化</strong>通过改进量化算法本身，在码本构建阶段就避免冲突，如使用均匀分配算法、限制聚类中心容量等；<strong>推理时补救</strong>接受冲突的存在，但在
+SID
+序列中加入额外信息来消除歧义，如使用混合编码方案，前几层捕获共性语义，后几层编码独特特征。</p>
+</section>
+<section id="id43">
+<h3><span class="section-number">4.2.4.2. </span>目标不一致问题<a class="headerlink" href="#id43" title="Permalink to this heading">¶</a></h3>
+<p>语义 ID 的生成通常包含三个独立训练的阶段：表示提取、SID
+量化、生成模型训练。这三个阶段各自独立优化，缺乏端到端对齐。表示模型的优化目标与推荐任务无关，量化过程不考虑下游生成模型的偏好，生成模型只能被动适应已固定的
+SID。</p>
+<p>应对思路包括<strong>联合优化方案</strong>，打通多个阶段实现梯度的端到端传播，以及<strong>自监督对齐方案</strong>，设计自监督任务来对齐各阶段，如通过循环一致性约束确保
+SID 保留物品的核心语义，或采用迭代优化实现各组件的相互适应。</p>
+</section>
+<section id="id44">
+<h3><span class="section-number">4.2.4.3. </span>多模态融合问题<a class="headerlink" href="#id44" title="Permalink to this heading">¶</a></h3>
+<p>推荐场景中的物品往往包含多种模态的信息：内容语义、协同信号、场景属性等。这些多模态信息在语义空间中的分布可能并不一致，简单的特征拼接或加权平均往往无法充分利用各模态的互补性。</p>
+<p>常见的融合方法分为<strong>表示层融合</strong>和<strong>量化层融合</strong>。前者在生成物品向量的阶段就进行多模态整合，如通过门控机制动态融合不同模态，或通过对比学习对齐不同模态；后者为不同模态维护独立的量化通道，在码本层面进行信息整合，如设计模态特定的码本，或使用混合专家架构根据物品特征动态决定各模态的权重。</p>
+</section>
+</section>
+</section>
+
+
+        </div>
+        <div class="side-doc-outline">
+            <div class="side-doc-outline--content"> 
+<div class="localtoc">
+    <p class="caption">
+      <span class="caption-text">Table Of Contents</span>
+    </p>
+    <ul>
+<li><a class="reference internal" href="#">4.2. 生成式推荐中的物品 Token 化</a><ul>
+<li><a class="reference internal" href="#id1">4.2.1. 物品 Token 化范式的演进</a><ul>
+<li><a class="reference internal" href="#id2">4.2.1.1. 三种范式的技术特征</a><ul>
+<li><a class="reference internal" href="#id">4.2.1.1.1. 稀疏 ID 范式</a></li>
+<li><a class="reference internal" href="#id5">4.2.1.1.2. 文本 ID 范式</a></li>
+<li><a class="reference internal" href="#id11">4.2.1.1.3. 语义 ID 范式</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id-id">4.2.1.2. 从原子 ID 到语义 ID</a><ul>
+<li><a class="reference internal" href="#id15">4.2.1.2.1. 原子 ID 表示的困境</a></li>
+<li><a class="reference internal" href="#id16">4.2.1.2.2. 语义 ID 的设计哲学</a></li>
+<li><a class="reference internal" href="#id17">4.2.1.2.3. 语义 ID 的关键优势</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id18">4.2.2. 端到端离散化技术</a><ul>
+<li><a class="reference internal" href="#vq-vae">4.2.2.1. VQ-VAE：离散化的奠基</a><ul>
+<li><a class="reference internal" href="#id19">4.2.2.1.1. 核心思想：从连续到离散</a></li>
+<li><a class="reference internal" href="#id21">4.2.2.1.2. 架构拆解：三阶段流程</a><ul>
+<li><a class="reference internal" href="#id22">4.2.2.1.2.1. 编码器映射</a></li>
+<li><a class="reference internal" href="#id23">4.2.2.1.2.2. 向量量化</a></li>
+<li><a class="reference internal" href="#id24">4.2.2.1.2.3. 解码器重建</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id25">4.2.2.1.3. 优化目标与损失函数设计</a></li>
+<li><a class="reference internal" href="#id26">4.2.2.1.4. 梯度传播：直通估计器</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#rq-vae">4.2.2.2. RQ-VAE：层次化进阶</a><ul>
+<li><a class="reference internal" href="#id28">4.2.2.2.1. 表征能力突破</a></li>
+<li><a class="reference internal" href="#id30">4.2.2.2.2. 残差量化的迭代机制</a></li>
+<li><a class="reference internal" href="#id31">4.2.2.2.3. 优化目标的适配修改</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id32">4.2.3. 工业级方案</a><ul>
+<li><a class="reference internal" href="#rq-kmeans">4.2.3.1. RQ-Kmeans：聚类解耦</a><ul>
+<li><a class="reference internal" href="#id33">4.2.3.1.1. 核心思想：聚类替代学习</a></li>
+<li><a class="reference internal" href="#id35">4.2.3.1.2. 残差量化的聚类实现</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#rq-opq">4.2.3.2. RQ-OPQ：混合编码</a><ul>
+<li><a class="reference internal" href="#id37">4.2.3.2.1. 优化的乘积量化</a></li>
+<li><a class="reference internal" href="#id39">4.2.3.2.2. 混合编码的完整流程</a><ul>
+<li><a class="reference internal" href="#id40">4.2.3.2.2.1. RQ-Kmeans 层次化编码</a></li>
+<li><a class="reference internal" href="#opq">4.2.3.2.2.2. OPQ 独特特征编码</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id41">4.2.3.2.3. 案例解析：长尾商品的身份构建</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id42">4.2.4. 核心挑战与应对思路</a><ul>
+<li><a class="reference internal" href="#sid">4.2.4.1. SID 冲突问题</a></li>
+<li><a class="reference internal" href="#id43">4.2.4.2. 目标不一致问题</a></li>
+<li><a class="reference internal" href="#id44">4.2.4.3. 多模态融合问题</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+            </div>
+        </div>
+
+      <div class="clearer"></div>
+    </div><div class="pagenation">
+     <a id="button-prev" href="1.gr_intro.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="P">
+         <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
+         <div class="pagenation-text">
+            <span class="pagenation-direction">Previous</span>
+            <div>4.1. 推荐范式的演进</div>
+         </div>
+     </a>
+     <a id="button-next" href="5.summary.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
+         <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
+        <div class="pagenation-text">
+            <span class="pagenation-direction">Next</span>
+            <div>4.3. 本章总结</div>
+        </div>
+     </a>
+  </div>
+        
+        </main>
+    </div>
+  </body>
+</html>

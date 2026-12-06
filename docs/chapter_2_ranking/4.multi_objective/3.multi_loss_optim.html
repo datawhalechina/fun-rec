@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     
-    <title>3.4.3. 多目标损失融合 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+    <title>2.4.3. 多目标损失融合 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
 
     <link rel="stylesheet" href="../../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
     <link rel="stylesheet" href="../../_static/sphinx_materialdesign_theme.css" type="text/css" />
@@ -18,6 +18,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/basic.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
     <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
     <script src="../../_static/jquery.js"></script>
     <script src="../../_static/underscore.js"></script>
@@ -28,17 +29,17 @@
     <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.5. 多场景建模" href="../5.multi_scenario/index.html" />
-    <link rel="prev" title="3.4.2. 任务依赖建模" href="2.dependency_modeling.html" /> 
+    <link rel="next" title="2.5. 多场景建模" href="../5.multi_scenario/index.html" />
+    <link rel="prev" title="2.4.2. 任务依赖建模" href="2.dependency_modeling.html" /> 
   </head>
 <body>
     <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
     <div class="mdl-layout__header-row">
         
         <nav class="mdl-navigation breadcrumb">
-            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">3. </span>精准偏好预测</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link" href="index.html"><span class="section-number">3.4. </span>多目标建模</a><i class="material-icons">navigate_next</i>
-            <a class="mdl-navigation__link is-active"><span class="section-number">3.4.3. </span>多目标损失融合</a>
+            <a class="mdl-navigation__link" href="../index.html"><span class="section-number">2. </span>精准偏好预测</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">2.4. </span>多目标建模</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">2.4.3. </span>多目标损失融合</a>
         </nav>
         <div class="mdl-layout-spacer"></div>
         <nav class="mdl-navigation">
@@ -59,14 +60,6 @@
       </div>
 </form>
         
-<a id="button-show-source"
-    class="mdl-button mdl-js-button mdl-button--icon"
-    href="../../_sources/chapter_2_ranking/4.multi_objective/3.multi_loss_optim.rst.txt" rel="nofollow">
-  <i class="material-icons">code</i>
-</a>
-<div class="mdl-tooltip" data-mdl-for="button-show-source">
-Show Source
-</div>
         </nav>
     </div>
     <div class="mdl-layout__header-row header-links">
@@ -102,119 +95,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. 精准偏好预测</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 精准偏好预测</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.4. 多目标建模</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. 多目标建模</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -248,119 +232,110 @@ Show Source
             <nav class="mdl-navigation">
                 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_preface/index.html">前言</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_installation/index.html">准备工作</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
 </ul>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_0_introduction/index.html">1. 推荐系统是什么？</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">2. 快速候选召回</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">2.1. 协同过滤</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">2.1.1. ItemCF：基于物品相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">2.1.2. Swing：面向工业场景的相似度优化</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">2.1.3. UserCF：基于用户相似度的协同过滤</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">2.1.4. 矩阵分解：从相似度计算到向量表示学习</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">2.2. I2I召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">2.2.1. Word2Vec：序列建模的理论基础</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">2.2.2. Item2Vec：最直接的迁移</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">2.2.3. EGES：用属性信息增强序列</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">2.2.4. Airbnb：将业务目标融入序列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">2.3. 双塔模型</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">2.3.1. FM（因子分解机）：双塔模型的雏形</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">2.3.2. DSSM：深度结构化语义模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">2.3.3. YouTubeDNN：从匹配到预测用户下一行为</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">2.4. 序列召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">2.4.1. MIND：用多个向量捕捉用户的多元兴趣</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">2.4.2. SDM：融合长短期兴趣，捕捉动态变化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">2.5. 流式索引召回</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">2.5.1. 聚类统计的全量兴趣召回</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">2.5.2. 实时更新的流式索引</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">2.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. 精准偏好预测</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">3.1. 记忆与泛化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">3.2. 特征交叉</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">3.2.1. 二阶特征交叉</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">3.2.2. 高阶特征交叉</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 精准偏好预测</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">3.3. 序列建模</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.4. 多目标建模</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="1.arch.html">3.4.1. 基础结构演进</a></li>
-<li class="toctree-l3"><a class="reference internal" href="2.dependency_modeling.html">3.4.2. 任务依赖建模</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">3.4.3. 多目标损失融合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. 多目标建模</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.3. 多目标损失融合</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../5.multi_scenario/index.html">3.5. 多场景建模</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/1.multi_tower.html">3.5.1. 多塔结构</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/2.dynamic_weight.html">3.5.2. 动态权重建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">3.6. 本章总结</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../6.summary.html">2.6. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">4. 重排多样性建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">4.1. 基于贪心的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">4.2. 基于个性化的重排</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">4.3. 本章小结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_gr_basic/index.html">5. 生成式推荐基础</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/1.gr_intro.html">5.1. 推荐范式的演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/2.gr_arch_base.html">5.2. 生成式架构的基石</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/3.llm_base.html">5.3. LLM建模的基本流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/4.codebook.html">5.4. 推荐中的Tokenizer技术</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_gr_basic/5.summary.html">5.5. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_scaling/index.html">6. Scaling Law架构探索</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/1.hstu.html">6.1. Scaling Law的首次探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/2.gen_rank.html">6.2. HSTU的工程突破</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/3.mtgr.html">6.3. MTGR: 混合范式建模</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/4.rankmixer.html">6.4. Rankmixer: 硬件效率优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/5.one_trans.html">6.5. OneTrans: 统一序列与特征交差</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_scaling/6.summary.html">6.6. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 端到端生成式建模</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec的架构演进</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 查询补全与商品检索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.ad.html">7.3. 竞价机制与多场景广告</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_8_thinking/index.html">8. 会思考的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/1.semantic_alignment.html">8.1. 协同语义与语言语义的统一</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/2.reasoning_framework.html">8.2. OneRec-Think的思考框架</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/3.autonomous_reasoning.html">8.3. 自主推理的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_8_thinking/4.summary.html">8.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_diffusion/index.html">9. 基于扩散的推荐模型</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/1.basics.html">9.1. 推荐中的扩散模型基础</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/2.augmentation.html">9.2. 基于扩散的数据增强</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/3.application.html">9.3. 特征增强与多样性优化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_diffusion/4.summary.html">9.4. 本章总结</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../chapter_10_projects/index.html">10. 生产级推荐系统构建</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/1.intro.html">10.1. 项目背景与目标</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/2.architecture.html">10.2. 系统架构设计</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/3.offline_pipeline.html">10.3. 离线流水线</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/4.online_pipeline.html">10.4. 在线流程</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/5.frontend.html">10.5. 前端与交互</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/6.deployment.html">10.6. 部署与运维</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../chapter_10_projects/7.summary.html">10.7. 本章总结</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
 </ul>
 </li>
 </ul>
@@ -378,97 +353,102 @@ Show Source
         <div class="page-content" role="main">
         
   <section id="multi-loss-optim">
-<span id="id1"></span><h1><span class="section-number">3.4.3. </span>多目标损失融合<a class="headerlink" href="#multi-loss-optim" title="Permalink to this heading">¶</a></h1>
-<p>多目标往往伴随着多个损失的联合优化，这类优化方法更多的考虑的是在模型结构已经确定的条件下，结合任务的特点对模型进行训练和参数优化。简单的多目标Loss优化，是通过手工结合业务经验设定不同损失的权重，将多个损失加权为一个进行优化，如下所示：</p>
+<span id="id1"></span><h1><span class="section-number">2.4.3. </span>多目标损失融合<a class="headerlink" href="#multi-loss-optim" title="Permalink to this heading">¶</a></h1>
+<p>多目标建模往往伴随着多个损失的联合优化，这类优化方法关注的是：在模型结构已经确定的条件下，如何结合任务特点对模型进行训练。最简单的做法是凭业务经验手工设定不同损失的权重，把多个损失加权合并为一个总损失：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-0">
-<span class="eqno">(3.4.15)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-0" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{total} = \sum_i w_i \mathcal{L}_i\]</div>
-<p>其中，<span class="math notranslate nohighlight">\(\mathcal{L}_i\)</span>和<span class="math notranslate nohighlight">\(w_i\)</span>分别表示第i个任务的损失及对应的权重。</p>
-<p>在多目标建模中，当模型结构确定后，损失函数融合策略成为决定模型性能的关键因素。传统的手工加权方法存在以下三个本质性缺陷。</p>
-<ul class="simple">
-<li><p>量级失衡问题：不同任务的损失值量级差异显著（如CTR损失通常在0.1-0.5，CVR损失可达2.0+），导致大损失主导优化方向</p></li>
-<li><p>收敛异步问题：稀疏任务收敛慢，密集任务收敛快，造成过拟合与欠拟合并存</p></li>
-<li><p>梯度冲突问题：任务梯度方向不一致时产生抵消效应（如CTR与CTR任务梯度夹角&gt;90°）</p></li>
-</ul>
-<p>下面系统解析三大主流优化方法，包含理论框架、实现机制与工程实践。</p>
-<section id="uncertainty-weight">
-<h2><span class="section-number">3.4.3.1. </span>Uncertainty Weight：基于不确定性的自适应加权<a class="headerlink" href="#uncertainty-weight" title="Permalink to this heading">¶</a></h2>
-<p>基于不确定性加权损失（Uncertainty Weighted Loss, UWL）
-<span id="id2">(<a class="reference internal" href="../../chapter_references/references.html#id95" title="Kendall, A., Gal, Y., &amp; Cipolla, R. (2018). Multi-task learning using uncertainty to weigh losses for scene geometry and semantics. Proceedings of the IEEE conference on computer vision and pattern recognition (pp. 7482–7491).">Kendall <em>et al.</em>, 2018</a>)</span>
-。UWL的核心思想是根据任务的不确定性动态调整权重，具体来说，任务的损失越大，分配的权重越小。论文指出，在任务训练过程中存在两种不确定性：一种是认知不确定性（epistemic
+<span class="eqno">(2.4.15)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-0" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{total}} = \sum_i w_i \mathcal{L}_i\]</div>
+<p>其中，<span class="math notranslate nohighlight">\(\mathcal{L}_i\)</span> 和 <span class="math notranslate nohighlight">\(w_i\)</span> 分别表示第 <span class="math notranslate nohighlight">\(i\)</span>
+个任务的损失及对应权重。</p>
+<p>模型结构确定后，损失融合策略就成了决定模型性能的关键因素，而手工加权存在三个本质性缺陷：一是量级失衡，不同任务的损失值差异显著（如
+CTR 损失通常在 0.1～0.5，CVR 损失可达 2.0
+以上），损失大的任务会主导整个优化方向；二是收敛异步，稀疏任务收敛慢、密集任务收敛快，导致同一模型中过拟合与欠拟合并存；三是梯度冲突，任务梯度方向不一致时（例如
+CTR 与 CVR 梯度夹角大于 90°）会相互抵消。</p>
+<p>下面介绍三种主流的自适应优化方法。</p>
+<section id="uwl">
+<h2><span class="section-number">2.4.3.1. </span>UWL 模型：基于不确定性加权<a class="headerlink" href="#uwl" title="Permalink to this heading">¶</a></h2>
+<p>手工加权的权重要靠反复试验来定，也不会随训练过程变化，很难靠它解决量级失衡。不确定性加权损失（Uncertainty
+Weighted Loss，UWL）<span id="id2"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id96" title="Kendall A, Gal Y, Cipolla R. Multi-task learning using uncertainty to weigh losses for scene geometry and semantics[C]//2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2018: 7482-7491.">43</a>]</sup></span>把权重交给模型自己学：为每个任务引入一个可学习的不确定性参数，根据任务的不确定性动态调整权重——任务的不确定性越高，分配的权重就越小。这样既省去了手工调权，代价也只是每个任务多一个标量参数。模型训练过程中存在两种不确定性：一种是认知不确定性（epistemic
 uncertainty），源于数据的缺乏；另一种是偶然不确定性（aleatoric
-uncertainty），源于数据本身或任务本身的特性。
-在UWL中，任务的损失函数可以表示为：</p>
+uncertainty），源于数据本身或任务本身的特性。在 UWL
+模型中，多任务损失被写成：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-1">
-<span class="eqno">(3.4.16)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-1" title="Permalink to this equation">¶</a></span>\[\mathcal{L} = \frac{1}{2\sigma_1^2} \mathcal{L}_1(\boldsymbol{W}) + \frac{1}{\sigma_2^2} \mathcal{L}_2(\boldsymbol{W}) + \log \sigma_1 + \log \sigma_2\]</div>
-<p>其中，<span class="math notranslate nohighlight">\(\sigma\)</span>表示的是任务的不确定性(uncertainty),是可学习的参数。从公式可以看出，当loss较大且<span class="math notranslate nohighlight">\(\sigma\)</span>较小时，<span class="math notranslate nohighlight">\(\frac{1}{2\sigma^2} \mathcal{L}(\boldsymbol{W})\)</span>会很大，损失函数在优化的时候就会将其往小了优化。可以直观的理解为，模型不会让任务往不确定性较大的方向大幅更新参数。</p>
+<span class="eqno">(2.4.16)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-1" title="Permalink to this equation">¶</a></span>\[\mathcal{L} = \frac{1}{2\sigma_1^2} \mathcal{L}_1(\boldsymbol{W}) + \frac{1}{\sigma_2^2} \mathcal{L}_2(\boldsymbol{W}) + \log \sigma_1 + \log \sigma_2\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\sigma_1, \sigma_2\)</span>
+分别表示两个任务的不确定性，都是可学习的参数。从公式可以看出，当某任务损失较大且
+<span class="math notranslate nohighlight">\(\sigma\)</span>
+较小时，<span class="math notranslate nohighlight">\(\frac{1}{2\sigma^2} \mathcal{L}(\boldsymbol{W})\)</span>
+这一项会非常大，优化器会通过推大 <span class="math notranslate nohighlight">\(\sigma\)</span>
+来把该项压下去。可以直观地理解为：模型不会让不确定性较高的任务大幅主导参数更新方向。</p>
 </section>
 <section id="gradnorm">
-<h2><span class="section-number">3.4.3.2. </span>GradNorm：梯度标准化方法<a class="headerlink" href="#gradnorm" title="Permalink to this heading">¶</a></h2>
-<p>在多任务优化的过程中，不同的任务loss的量级是不一样的，这样带来的问题就是loss大的任务梯度更新的幅度也会更大，进而导致模型在学习的过程中被loss大的任务主导带偏整个模型。此外，不同的任务由于数据分布的原因，loss的收敛速度也是不同的。为了同时考虑loss的量级和训练的速度。GradNorm
-<span id="id3">(<a class="reference internal" href="../../chapter_references/references.html#id96" title="Chen, Z., Badrinarayanan, V., Lee, C.-Y., &amp; Rabinovich, A. (2018). Gradnorm: gradient normalization for adaptive loss balancing in deep multitask networks. International conference on machine learning (pp. 794–803).">Chen <em>et al.</em>, 2018</a>)</span>
-在模型优化过程中除了正常的任务loss外，还引入了一个gradient
-loss，该loss通过梯度下降的方式来更新不同任务的loss权重。并且这两个loss是单独优化的，而不是简单的相加得到一个loss去综合优化。</p>
-<p>在介绍gradient
-loss之前，我们先来看一下如何定义梯度的量级和loss的学习速度。</p>
+<h2><span class="section-number">2.4.3.2. </span>GradNorm 方法：梯度标准化<a class="headerlink" href="#gradnorm" title="Permalink to this heading">¶</a></h2>
+<p>在多任务优化中，不同任务的损失量级往往差异很大：损失大的任务梯度更新幅度也大，容易主导整个模型的学习方向；而不同任务由于数据分布不同，损失的收敛速度也参差不齐。为了同时兼顾损失量级和训练速度，GradNorm（Gradient
+Normalization）<span id="id3"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id97" title="Chen Z, Badrinarayanan V, Lee C-Y, et al. GradNorm: gradient normalization for adaptive loss balancing in deep multitask networks[C]//Proceedings of the 35th International Conference on Machine Learning, 2018: 794-803.">44</a>]</sup></span>在常规任务损失之外，额外引入了一个梯度损失（gradient
+loss），通过梯度下降单独更新各任务的损失权重——也就是说，任务损失和梯度损失是分开优化的，而非简单求和。</p>
+<p>在写出梯度损失之前，先定义两个核心量：梯度量级和训练速度。任务 <span class="math notranslate nohighlight">\(i\)</span>
+加权后的损失对共享参数 <span class="math notranslate nohighlight">\(\boldsymbol{W}\)</span> 的梯度量级
+<span class="math notranslate nohighlight">\(G_{W}^{(i)}(t)\)</span> 及其在所有任务上的均值
+<span class="math notranslate nohighlight">\(\overline{G}_{W}(t)\)</span> 定义如下：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-2">
-<span class="eqno">(3.4.17)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-2" title="Permalink to this equation">¶</a></span>\[G_{W}^{(i)}(t) \, = \, \|\nabla_{W} w_{i}(t) \mathcal{L}_{i}(t)\|_{2}\]</div>
+<span class="eqno">(2.4.17)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-2" title="Permalink to this equation">¶</a></span>\[G_{W}^{(i)}(t) \, = \, \|\nabla_{W} w_{i}(t) \mathcal{L}_{i}(t)\|_{2}\]</div>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-3">
-<span class="eqno">(3.4.18)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-3" title="Permalink to this equation">¶</a></span>\[\overline{G}_{W}(t) \, = \, \mathbb{E}_{\text{task}}[G_{W}^{(i)}(t)]\]</div>
-<p>其中<span class="math notranslate nohighlight">\(W\)</span>是所有任务loss对多个任务最后一层共享参数，<span class="math notranslate nohighlight">\(G_{W}^{(i)}(t)\)</span>表示任务<span class="math notranslate nohighlight">\(i\)</span>加权后的Loss，对共享参数<span class="math notranslate nohighlight">\(W\)</span>的梯度，该值较大时表示loss
-<span class="math notranslate nohighlight">\(i\)</span>当前的梯度量级较大，<span class="math notranslate nohighlight">\(\overline{G}_{W}(t)\)</span>表示所有任务对共享参数梯度的均值。</p>
+<span class="eqno">(2.4.18)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-3" title="Permalink to this equation">¶</a></span>\[\overline{G}_{W}(t) \, = \, \mathbb{E}_{\text{task}}[G_{W}^{(i)}(t)]\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\boldsymbol{W}\)</span>
+是各任务在最后一层的共享参数；<span class="math notranslate nohighlight">\(G_{W}^{(i)}(t)\)</span> 越大表示当前任务
+<span class="math notranslate nohighlight">\(i\)</span> 的梯度量级越大，<span class="math notranslate nohighlight">\(\overline{G}_{W}(t)\)</span>
+则反映所有任务梯度量级的平均水平。</p>
+<p>训练速度通过相对损失比率来刻画。记任务 <span class="math notranslate nohighlight">\(i\)</span> 在第 <span class="math notranslate nohighlight">\(t\)</span>
+时刻的损失值为 <span class="math notranslate nohighlight">\(\mathcal{L}_i(t)\)</span>，将其与第 <span class="math notranslate nohighlight">\(0\)</span>
+时刻的损失相除得到相对损失，再对所有任务做一次归一化，得到任务 <span class="math notranslate nohighlight">\(i\)</span>
+的相对训练速度 <span class="math notranslate nohighlight">\(r_i(t)\)</span>：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-4">
-<span class="eqno">(3.4.19)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-4" title="Permalink to this equation">¶</a></span>\[\tilde{\mathcal{L}}_i(\tilde{t}) = \mathcal{L}_i(t) / \mathcal{L}_i(0)\]</div>
+<span class="eqno">(2.4.19)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-4" title="Permalink to this equation">¶</a></span>\[\tilde{\mathcal{L}}_i(t) = \mathcal{L}_i(t) / \mathcal{L}_i(0)\]</div>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-5">
-<span class="eqno">(3.4.20)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-5" title="Permalink to this equation">¶</a></span>\[r_i(t) = \frac{\tilde{\mathcal{L}}_i(t)}{\mathbb{E}_{\text{task}}[\tilde{\mathcal{L}}_i(t)]}\]</div>
-<p><span class="math notranslate nohighlight">\(\mathcal{L}_i(t)\)</span>表示的是训练的第t时刻，任务<span class="math notranslate nohighlight">\(i\)</span>的Loss值，所以<span class="math notranslate nohighlight">\(\tilde{\mathcal{L}}_i(\tilde{t})\)</span>表示的是任务<span class="math notranslate nohighlight">\(i\)</span>在第t时刻的相对第0时刻的损失比率，该值如果越小的话则代表该任务loss收敛的比较快，训练速度较大。<span class="math notranslate nohighlight">\(r_i(t)\)</span>则是在<span class="math notranslate nohighlight">\(\mathcal{L}_i(t)\)</span>的基础上做了一次归一化，让所有任务之间的速率相对可以比较，同样也是值越小表示任务的训练速度越快。</p>
-<p>最终的梯度损失函数定义为如下表达式：</p>
+<span class="eqno">(2.4.20)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-5" title="Permalink to this equation">¶</a></span>\[r_i(t) = \frac{\tilde{\mathcal{L}}_i(t)}{\mathbb{E}_{\text{task}}[\tilde{\mathcal{L}}_i(t)]}\]</div>
+<p><span class="math notranslate nohighlight">\(\tilde{\mathcal{L}}_i(t)\)</span> 越小，说明任务 <span class="math notranslate nohighlight">\(i\)</span>
+相对起点的损失下降越多、收敛越快；<span class="math notranslate nohighlight">\(r_i(t)\)</span>
+在此基础上做了归一化，让不同任务的训练速度可以横向比较，同样是值越小代表训练越快。</p>
+<p>有了梯度量级和训练速度这两个量，最终的梯度损失定义为：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-6">
-<span class="eqno">(3.4.21)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-6" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{grad}}(t; w_i(t)) = \sum_i \left| G_W^{(i)}(t) - \overline{G}_W(t) \times [r_i(t)]^\alpha \right|_1\]</div>
-<p>梯度损失函数综合了上述定义的梯度量级和学习速度，直观理解就是当某个loss的梯度非常大时，该loss的值也会较大进而会将该loss的权重降的更小，避免了梯度大的loss主导了模型的学习。同理当某个任务学习的速度较快时，即<span class="math notranslate nohighlight">\(r_i(t)\)</span>较小，梯度loss也会变得更大，进而使得该loss的权重会变得更小，阻止某个任务过快的收敛。</p>
+<span class="eqno">(2.4.21)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-6" title="Permalink to this equation">¶</a></span>\[\mathcal{L}_{\text{grad}}(t; w_i(t)) = \sum_i \left| G_W^{(i)}(t) - \overline{G}_W(t) \times [r_i(t)]^\alpha \right|_1\]</div>
+<p>直观上，当某任务的梯度量级 <span class="math notranslate nohighlight">\(G_W^{(i)}\)</span>
+远大于平均水平时，梯度损失会迫使其权重降低，避免该任务主导学习；当某任务训练速度过快（<span class="math notranslate nohighlight">\(r_i(t)\)</span>
+较小）时，目标值 <span class="math notranslate nohighlight">\(\overline{G}_W(t) \times [r_i(t)]^\alpha\)</span>
+也较小，同样会将其权重压低，阻止它过早收敛。</p>
 </section>
-<section id="pareto-optimization">
-<h2><span class="section-number">3.4.3.3. </span>Pareto Optimization：帕累托优化框架<a class="headerlink" href="#pareto-optimization" title="Permalink to this heading">¶</a></h2>
-<p>在多任务学习中，当不同任务的梯度方向存在根本性冲突时（即优化任务A必然损害任务B），我们面临帕累托边界优化问题。传统加权平均方法在此场景下失效，需要专门的优化框架寻找帕累托最优解集
-<span id="id4">(<a class="reference internal" href="../../chapter_references/references.html#id97" title="Lin, X., Zhen, H.-L., Li, Z., Zhang, Q.-F., &amp; Kwong, S. (2019). Pareto multi-task learning. Advances in neural information processing systems, 32.">Lin <em>et al.</em>, 2019</a>)</span> ：</p>
+<section id="pe-ltr">
+<h2><span class="section-number">2.4.3.3. </span>PE-LTR 模型：帕累托优化框架<a class="headerlink" href="#pe-ltr" title="Permalink to this heading">¶</a></h2>
+<p>在多任务学习中，当不同任务的梯度方向存在根本性冲突时（即优化任务 A
+必然损害任务
+B），就遇到了帕累托边界优化问题。传统加权平均方法在此场景下失效，需要专门的优化框架来寻找帕累托最优解集，PE-LTR
+模型（Pareto Efficient Learning to Rank）<span id="id4"><sup>[<a class="reference internal" href="../../chapter_references/references.html#id98" title="Lin X, Chen H, Pei C, et al. A Pareto-efficient algorithm for multiple objective optimization in e-commerce recommendation[C]//Proceedings of the 13th ACM Conference on Recommender Systems, 2019: 20-28.">45</a>]</sup></span>就是这样一种方法。它的整体优化目标是同时最小化多个任务损失：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-7">
-<span class="eqno">(3.4.22)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-7" title="Permalink to this equation">¶</a></span>\[\min_{\theta} \boldsymbol{\mathcal{L}}(\theta) = \min_{\theta} (\mathcal{L}_1(\theta), \mathcal{L}_2(\theta), ..., \mathcal{L}_T(\theta))\]</div>
-<p>其中帕累托最优解定义为：不存在其他解能在不损害至少一个任务的情况下改进任一任务。</p>
-<p><strong>帕累托最优损失融合核心思想：</strong></p>
-<p>将多目标损失合并为加权和，并利用 KKT
+<span class="eqno">(2.4.22)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-7" title="Permalink to this equation">¶</a></span>\[\min_{\theta} \boldsymbol{\mathcal{L}}(\theta) = \min_{\theta} (\mathcal{L}_1(\theta), \mathcal{L}_2(\theta), \ldots, \mathcal{L}_T(\theta))\]</div>
+<p>上式的最优解称为帕累托最优解，其定义是：不存在其他解能在不损害至少一个任务的情况下再改进任一任务。</p>
+<p>PE-LTR 模型的核心做法是把多目标损失合并为加权和，并利用 KKT
 条件动态调整权重，使优化方向指向帕累托前沿：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-8">
-<span class="eqno">(3.4.23)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-8" title="Permalink to this equation">¶</a></span>\[\mathcal{L}(\theta) = \sum_{i=1}^{K} w_i \mathcal{L}_i (\theta)\]</div>
+<span class="eqno">(2.4.23)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-8" title="Permalink to this equation">¶</a></span>\[\mathcal{L}(\theta) = \sum_{i=1}^{K} w_i \mathcal{L}_i (\theta)\]</div>
 <p>其中 <span class="math notranslate nohighlight">\(w_i\)</span> 为可学习的权重，满足 <span class="math notranslate nohighlight">\(\sum w_i = 1\)</span> 且
-<span class="math notranslate nohighlight">\(w_i \geq c_i\)</span>（<span class="math notranslate nohighlight">\(c_i\)</span> 为权重下限）。</p>
-<p><strong>优化步骤（分两步迭代）：</strong></p>
-<ol class="arabic">
-<li><p>固定权重，更新模型参数 <span class="math notranslate nohighlight">\(\theta\)</span>：通过梯度下降最小化加权损失
-<span class="math notranslate nohighlight">\(\mathcal{L}(\theta)\)</span>，即常规的模型训练步骤。</p></li>
-<li><p>固定模型，更新权重 <span class="math notranslate nohighlight">\(w_i\)</span></p>
-<ul>
-<li><p>目标：求解权重 <span class="math notranslate nohighlight">\(w_i\)</span>，使加权梯度的二范数最小化（满足 KKT
-条件）：</p>
+<span class="math notranslate nohighlight">\(w_i \geq c_i\)</span>（<span class="math notranslate nohighlight">\(c_i\)</span>
+为权重下限）。整个优化过程通过两步迭代完成：先固定权重更新模型参数，再固定模型更新权重。</p>
+<p>第一步固定权重 <span class="math notranslate nohighlight">\(w_i\)</span>，通过梯度下降最小化加权损失
+<span class="math notranslate nohighlight">\(\mathcal{L}(\theta)\)</span>，等价于常规的模型训练。第二步固定模型参数
+<span class="math notranslate nohighlight">\(\theta\)</span>，更新权重
+<span class="math notranslate nohighlight">\(w_i\)</span>，目标是让加权梯度的二范数最小化（这正对应帕累托最优解需满足的
+KKT 条件）：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-9">
-<span class="eqno">(3.4.24)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-9" title="Permalink to this equation">¶</a></span>\[\min _{w}\left\|\sum_{i=1}^{K} w_{i} \nabla_{\theta} \mathcal{L}_{i}(\theta)\right\|_{2}^{2}\]</div>
-</li>
-<li><p>约束条件： <span class="math notranslate nohighlight">\(\sum w_i = 1\)</span>，<span class="math notranslate nohighlight">\(w_i \geq c_i\)</span>。</p></li>
-<li><p>松弛与投影：</p>
-<ul>
-<li><p>引入变量
-<span class="math notranslate nohighlight">\(\tilde{w}_i = w_i - c_i\)</span>，将不等式约束转化为非负约束。</p></li>
-<li><p>先忽略
-<span class="math notranslate nohighlight">\(\tilde{w}_i \geq 0\)</span>，求解带等式约束的二次规划问题。</p></li>
-<li><p>对解 <span class="math notranslate nohighlight">\(\tilde{w}^*\)</span>
-进行投影，确保其非负性（投影问题可通过闭式解快速求解）：</p>
+<span class="eqno">(2.4.24)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-9" title="Permalink to this equation">¶</a></span>\[\min _{\boldsymbol{w}}\left\|\sum_{i=1}^{K} w_{i} \nabla_{\theta} \mathcal{L}_{i}(\theta)\right\|_{2}^{2}\]</div>
+<p>约束条件为
+<span class="math notranslate nohighlight">\(\sum w_i = 1\)</span>、<span class="math notranslate nohighlight">\(w_i \geq c_i\)</span>。求解时引入变量
+<span class="math notranslate nohighlight">\(\tilde{w}_i = w_i - c_i\)</span>，把不等式约束转化为非负约束；先忽略
+<span class="math notranslate nohighlight">\(\tilde{w}_i \geq 0\)</span> 求解带等式约束的二次规划问题，再对解
+<span class="math notranslate nohighlight">\(\tilde{\boldsymbol{w}}^*\)</span>
+进行投影，以确保其非负性。投影问题可以通过闭式解快速求解：</p>
 <div class="math notranslate nohighlight" id="equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-10">
-<span class="eqno">(3.4.25)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-10" title="Permalink to this equation">¶</a></span>\[\min _{\tilde{w}}\|\tilde{w}-\tilde{w}^*\|_2^2 \quad \text{s.t.} \quad \sum \tilde{w}_i=1-\sum c_i, \tilde{w}_i \geq 0\]</div>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ol>
-<p>PE-LTR的核心贡献在于将多目标优化的帕累托条件转化为权重学习的二次规划问题，通过交替更新模型参数与损失权重，引导模型收敛至帕累托前沿。</p>
+<span class="eqno">(2.4.25)<a class="headerlink" href="#equation-chapter-2-ranking-4-multi-objective-3-multi-loss-optim-10" title="Permalink to this equation">¶</a></span>\[\min _{\tilde{\boldsymbol{w}}}\|\tilde{\boldsymbol{w}}-\tilde{\boldsymbol{w}}^*\|_2^2 \quad \text{s.t.} \quad \sum \tilde{w}_i=1-\sum c_i, \tilde{w}_i \geq 0\]</div>
+<p>PE-LTR
+模型将多目标优化的帕累托条件转化为权重学习的二次规划问题，通过交替更新模型参数与损失权重，引导模型收敛至帕累托前沿。</p>
 </section>
 </section>
 
@@ -481,10 +461,10 @@ loss之前，我们先来看一下如何定义梯度的量级和loss的学习速
       <span class="caption-text">Table Of Contents</span>
     </p>
     <ul>
-<li><a class="reference internal" href="#">3.4.3. 多目标损失融合</a><ul>
-<li><a class="reference internal" href="#uncertainty-weight">3.4.3.1. Uncertainty Weight：基于不确定性的自适应加权</a></li>
-<li><a class="reference internal" href="#gradnorm">3.4.3.2. GradNorm：梯度标准化方法</a></li>
-<li><a class="reference internal" href="#pareto-optimization">3.4.3.3. Pareto Optimization：帕累托优化框架</a></li>
+<li><a class="reference internal" href="#">2.4.3. 多目标损失融合</a><ul>
+<li><a class="reference internal" href="#uwl">2.4.3.1. UWL 模型：基于不确定性加权</a></li>
+<li><a class="reference internal" href="#gradnorm">2.4.3.2. GradNorm 方法：梯度标准化</a></li>
+<li><a class="reference internal" href="#pe-ltr">2.4.3.3. PE-LTR 模型：帕累托优化框架</a></li>
 </ul>
 </li>
 </ul>
@@ -499,14 +479,14 @@ loss之前，我们先来看一下如何定义梯度的量级和loss的学习速
          <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
          <div class="pagenation-text">
             <span class="pagenation-direction">Previous</span>
-            <div>3.4.2. 任务依赖建模</div>
+            <div>2.4.2. 任务依赖建模</div>
          </div>
      </a>
      <a id="button-next" href="../5.multi_scenario/index.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
          <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
         <div class="pagenation-text">
             <span class="pagenation-direction">Next</span>
-            <div>3.5. 多场景建模</div>
+            <div>2.5. 多场景建模</div>
         </div>
      </a>
   </div>

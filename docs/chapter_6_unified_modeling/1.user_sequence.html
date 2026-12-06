@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>6.1. 用户级序列建模 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+
+    <link rel="stylesheet" href="../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/sphinx_materialdesign_theme.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fontawesome/all.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fonts.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/d2l.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.2. OneTrans：序列与特征统一" href="2.onetrans.html" />
+    <link rel="prev" title="6. 序列与特征统一建模" href="index.html" /> 
+  </head>
+<body>
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
+    <div class="mdl-layout__header-row">
+        
+        <nav class="mdl-navigation breadcrumb">
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">6. </span>序列与特征统一建模</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">6.1. </span>用户级序列建模</a>
+        </nav>
+        <div class="mdl-layout-spacer"></div>
+        <nav class="mdl-navigation">
+        
+<form class="form-inline pull-sm-right" action="../search.html" method="get">
+      <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable mdl-textfield--floating-label mdl-textfield--align-right">
+        <label id="quick-search-icon" class="mdl-button mdl-js-button mdl-button--icon"  for="waterfall-exp">
+          <i class="material-icons">search</i>
+        </label>
+        <div class="mdl-textfield__expandable-holder">
+          <input class="mdl-textfield__input" type="text" name="q"  id="waterfall-exp" placeholder="Search" />
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </div>
+      </div>
+      <div class="mdl-tooltip" data-mdl-for="quick-search-icon">
+      Quick search
+      </div>
+</form>
+        
+        </nav>
+    </div>
+    <div class="mdl-layout__header-row header-links">
+      <div class="mdl-layout-spacer"></div>
+      <nav class="mdl-navigation">
+          
+              <a  class="mdl-navigation__link" href="https://funrec-notebooks.s3.eu-west-3.amazonaws.com/fun-rec.zip">
+                  <i class="fas fa-download"></i>
+                  Jupyter 记事本
+              </a>
+          
+              <a  class="mdl-navigation__link" href="https://github.com/datawhalechina/fun-rec">
+                  <i class="fab fa-github"></i>
+                  GitHub
+              </a>
+      </nav>
+    </div>
+</header><header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">6. 序列与特征统一建模</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+        <main class="mdl-layout__content" tabIndex="0">
+
+	<script type="text/javascript" src="../_static/sphinx_materialdesign_theme.js "></script>
+    <header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">6. 序列与特征统一建模</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_7_gr_e2e/index.html">7. 从端到端生成到推理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/3.reasoning.html">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_7_gr_e2e/4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+
+    <div class="document">
+        <div class="page-content" role="main">
+        
+  <section id="unified-user-sequence">
+<span id="id1"></span><h1><span class="section-number">6.1. </span>用户级序列建模<a class="headerlink" href="#unified-user-sequence" title="Permalink to this heading">¶</a></h1>
+<p>统一建模的起点要追溯到更早的用户级序列建模探索。传统精排以候选项为单位打分，一个用户、一个候选项、一次前向传播。这种做法简单直接，代价却也明显：当一个请求包含数百个候选项时，同一份用户侧历史会被重复计算数百次；同一用户的多次行为也被拆成彼此孤立的样本，每个样本只提供一个监督信号。</p>
+<p>HSTU、GenRank 和 MTGR 分三步改进了这种做法。</p>
+<section id="hstu">
+<h2><span class="section-number">6.1.1. </span>HSTU：从逐候选项打分到用户级序列建模<a class="headerlink" href="#hstu" title="Permalink to this heading">¶</a></h2>
+<p>传统深度学习推荐模型（DLRM）的规模化受三处限制。</p>
+<p>首先是特征瓶颈，手工聚合特征已经把历史信息压缩过一遍，即便增大模型容量，输入端能提供的信息也不会随之变丰富。</p>
+<p>其次是架构碎片化，FM、DCN、DIN、MMoE
+这些异构模块各自为战，单独增大某一个模块的容量，很难换来整体效果的系统性提升。</p>
+<p>最后是训练范式的约束，物品级（item-level）建模下每个样本只对应一次
+<span class="math notranslate nohighlight">\((\text{user}, \text{item}, \text{action})\)</span>
+交互，计算成本随候选项数量线性增长。</p>
+<p>HSTU<span id="id2"><sup>[<a class="reference internal" href="../chapter_references/references.html#id108" title="Zhai J, Liao L, Liu X, et al. Actions speak louder than words: trillion-parameter sequential transducers for generative recommendations[C]//Proceedings of the 41st International Conference on Machine Learning, 2024: 58484-58509.">56</a>]</sup></span>的做法是把推荐过程组织成一条用户级行为序列，而不再把每个候选项打分看作彼此孤立的样本，这一范式被称为生成式推荐（Generative
+Recommender，GR）。推荐系统依次展示内容
+<span class="math notranslate nohighlight">\(\Phi_i\)</span>，用户随之产生行为 <span class="math notranslate nohighlight">\(a_i\)</span>，完整序列可以写为：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-6-unified-modeling-1-user-sequence-0">
+<span class="eqno">(6.1.1)<a class="headerlink" href="#equation-chapter-6-unified-modeling-1-user-sequence-0" title="Permalink to this equation">¶</a></span>\[[\Phi_0,a_0,\Phi_1,a_1,\ldots,\Phi_{n_c-1},a_{n_c-1}]\]</div>
+<p>这条序列的联合分布按概率链式法则可以分解为
+<span class="math notranslate nohighlight">\(p(\Phi_0)\cdot p(a_0|\Phi_0)\cdot p(\Phi_1|\Phi_0,a_0)\cdots\)</span>。排序任务对应其中的
+<span class="math notranslate nohighlight">\(p(a_i\mid \Phi_0,a_0,\ldots,\Phi_i)\)</span>，即模型在看过用户历史和当前候选项之后，预测用户会产生怎样的行为，这是一种面向目标（target-aware）的建模方式。召回任务则对应
+<span class="math notranslate nohighlight">\(p(\Phi_i \mid \Phi_0,a_0,\ldots,a_{i-1})\)</span>，更接近传统序列推荐的设定。<a class="reference internal" href="#unified-dlrm-vs-gr-training"><span class="std std-numref">图6.1.1</span></a>
+对比了两种范式的特征与训练组织：DLRM
+把数值型特征、类别型特征逐候选项生成样本，GR
+则把多条行为时间线合并并序列化，训练直接在序列化的统一特征上进行。图中
+<span class="math notranslate nohighlight">\(E\)</span>、<span class="math notranslate nohighlight">\(F\)</span>、<span class="math notranslate nohighlight">\(G\)</span>、<span class="math notranslate nohighlight">\(H\)</span>
+是类别型特征，<span class="math notranslate nohighlight">\(\Psi_k(t_j)\)</span> 是 <span class="math notranslate nohighlight">\(t_j\)</span> 时刻生成的第
+<span class="math notranslate nohighlight">\(k\)</span> 个训练样本。GR 一侧以用户交互过的内容序列为主时间线（图中
+<span class="math notranslate nohighlight">\(n\)</span> 即
+<span class="math notranslate nohighlight">\(n_c\)</span>），人口属性、关注的创作者这类缓慢变化的特征（<span class="math notranslate nohighlight">\(G\)</span>、<span class="math notranslate nohighlight">\(H\)</span>）各成一条辅助时间线，压缩后并入主时间线。数值型特征则不再手工统计，交给模型在因果掩码（causal
+mask，每个位置只能看到它之前的位置）下通过面向目标的交叉注意力去学。</p>
+<figure class="align-default" id="id7">
+<span id="unified-dlrm-vs-gr-training"></span><a class="reference internal image-reference" href="../_images/6-1-1-dlrms_vs_grs_training.svg"><img alt="../_images/6-1-1-dlrms_vs_grs_training.svg" src="../_images/6-1-1-dlrms_vs_grs_training.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图6.1.1 </span><span class="caption-text">DLRM 与 GR 的特征和训练方式对比</span><a class="headerlink" href="#id7" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>一条用户序列包含 <span class="math notranslate nohighlight">\(n_c\)</span>
+个内容-行为对，这带来两个直接好处。训练时，一次前向传播可以在因果掩码下并行产出
+<span class="math notranslate nohighlight">\(n_c\)</span> 个监督信号；推理时，同一份用户历史也能借助批量推理和 KV
+缓存（KV cache）在候选项之间复用。单看训练，计算复杂度从
+<span class="math notranslate nohighlight">\(O(M\cdot C_{\text{forward}})\)</span>（<span class="math notranslate nohighlight">\(M\)</span>
+为交互样本数，<span class="math notranslate nohighlight">\(C_{\text{forward}}\)</span> 为一次前向传播的计算量）降到
+<span class="math notranslate nohighlight">\(O((M/n_c)\cdot C_{\text{forward}})\)</span>，效率提升了 <span class="math notranslate nohighlight">\(n_c\)</span>
+倍。以用户平均 500
+次历史交互计，这意味着用同样的算力，就能训练复杂度高出一到两个数量级的模型。</p>
+<p><a class="reference internal" href="#unified-dlrm-vs-gr-arch"><span class="std std-numref">图6.1.2</span></a> 进一步对比了两条路线的分层结构：DLRM
+从原始特征出发，依次经特征提取（数值型特征过底层神经网络、类别型特征查嵌入）、特征交互和表示变换（顶层神经网络）三段；GR/HSTU
+则把序列化统一特征预处理后，堆叠若干同构的 HSTU
+层，同一种层兼任这三段的职能（图 (b) 按这三段配色）。HSTU 层由标准
+Transformer 层改造而来。推荐序列和文本序列性质不同，标准 Transformer
+直接套用并不合适，HSTU
+在注意力归一化、位置与时间编码、前馈网络（Feed-Forward
+Network，FFN）三处做了改造。</p>
+<figure class="align-default" id="id8">
+<span id="unified-dlrm-vs-gr-arch"></span><a class="reference internal image-reference" href="../_images/6-1-2-dlrms_vs_grs.svg"><img alt="../_images/6-1-2-dlrms_vs_grs.svg" src="../_images/6-1-2-dlrms_vs_grs.svg" width="410px" /></a>
+<figcaption>
+<p><span class="caption-number">图6.1.2 </span><span class="caption-text">DLRM 与 GR/HSTU 的模型架构对比</span><a class="headerlink" href="#id8" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><strong>第一处改造：注意力归一化</strong>。Softmax 归一化后注意力权重之和恒为
+1，只能表达历史 Token
+之间的相对重要性，却丢掉了“兴趣强度”这类绝对信号。设想两个用户对某个类目的点击分布相似，但绝对点击次数相差一个量级，Softmax
+会把这种差异一并抹平。HSTU 因此去掉 Softmax 归一化，改用逐元素的 SiLU
+激活函数计算注意力权重：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-6-unified-modeling-1-user-sequence-1">
+<span class="eqno">(6.1.2)<a class="headerlink" href="#equation-chapter-6-unified-modeling-1-user-sequence-1" title="Permalink to this equation">¶</a></span>\[\boldsymbol{A}(\boldsymbol{X})\boldsymbol{V}(\boldsymbol{X}) = \varphi_2\left(\boldsymbol{Q}(\boldsymbol{X})\boldsymbol{K}(\boldsymbol{X})^\top + \text{rab}_{p,t}\right) \boldsymbol{V}(\boldsymbol{X})\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\varphi_2\)</span> 表示 SiLU 激活函数。由于不再做归一化，各历史
+Token 的权重之和可以大于
+1，模型由此能学到“兴趣强度”，而不只是“相对重要性”。</p>
+<p><strong>第二处改造：位置与时间编码</strong>。上式中的 <span class="math notranslate nohighlight">\(\text{rab}_{p,t}\)</span>
+是相对注意力偏置矩阵，其第 <span class="math notranslate nohighlight">\((i,j)\)</span> 个元素为
+<span class="math notranslate nohighlight">\(f(p_i-p_j, t_i-t_j, \text{type}_i, \text{type}_j)\)</span>，能够同时编码位置差、时间差和
+Token
+类型，用来适配推荐序列里连续且非均匀的时间间隔：两次交互可能相隔几秒，也可能相隔几个月，语言序列那种离散均匀的位置编码方式在这里不再适用。不过这个偏置矩阵的规模是
+<span class="math notranslate nohighlight">\(O(N^2)\)</span>（<span class="math notranslate nohighlight">\(N\)</span>
+为序列长度），在处理长序列时，它的计算与存储开销都很大，这也正是 GenRank
+后续重点简化的对象。</p>
+<p><strong>第三处改造：门控形式的前馈网络</strong>。HSTU 把 FFN 换成门控形式，对应
+<a class="reference internal" href="#unified-dlrm-vs-gr-arch"><span class="std std-numref">图6.1.2</span></a> 中每个 HSTU
+层自下而上的三行：先用一个线性层 <span class="math notranslate nohighlight">\(f_1\)</span> 加 SiLU 激活
+<span class="math notranslate nohighlight">\(\varphi_1\)</span> 一次投影出
+<span class="math notranslate nohighlight">\(\boldsymbol{U}\)</span>、<span class="math notranslate nohighlight">\(\boldsymbol{Q}\)</span>、<span class="math notranslate nohighlight">\(\boldsymbol{K}\)</span>、<span class="math notranslate nohighlight">\(\boldsymbol{V}\)</span>
+四组向量；注意力输出归一化后与门控权重
+<span class="math notranslate nohighlight">\(\boldsymbol{U}(\boldsymbol{X})\)</span> 逐元素相乘，再过一个线性层
+<span class="math notranslate nohighlight">\(f_2\)</span> 得到 <span class="math notranslate nohighlight">\(\boldsymbol{Y}(\boldsymbol{X})\)</span>。标准
+Transformer 的 FFN 要先把隐层维度扩大到输入的四倍再压回来，HSTU
+层不再单独做这一步，省下的内存可以用来加大训练批量。</p>
+</section>
+<section id="scaling-law">
+<h2><span class="section-number">6.1.2. </span>推荐场景下 Scaling Law 的验证<a class="headerlink" href="#scaling-law" title="Permalink to this heading">¶</a></h2>
+<p>架构再高效，训练和推理超长序列仍是现实的工程挑战，HSTU
+从训练侧和推理侧分别给出了应对方案。训练侧的随机长度（Stochastic
+Length）方法利用用户行为在不同时间尺度上的冗余，随机截短长序列。记
+<span class="math notranslate nohighlight">\(N_c\)</span> 为所有用户中最长的序列长度，<span class="math notranslate nohighlight">\(\alpha\in(1,2]\)</span>
+为超参数。对长度 <span class="math notranslate nohighlight">\(n\)</span> 超过 <span class="math notranslate nohighlight">\(N_c^{\alpha/2}\)</span> 的序列，以概率
+<span class="math notranslate nohighlight">\(p=1-N_c^{\alpha}/n^2\)</span> 随机截取一段长度为 <span class="math notranslate nohighlight">\(N_c^{\alpha/2}\)</span>
+的子序列；<span class="math notranslate nohighlight">\(\alpha\)</span>
+越小，截取后保留的序列越短。这样既把注意力部分的复杂度降到
+<span class="math notranslate nohighlight">\(O(N_c^{\alpha}d)\)</span>（<span class="math notranslate nohighlight">\(d\)</span> 为隐藏维度），又起到类似 dropout
+的正则化作用，即使序列被大幅截短，模型质量仍能保持。推理侧的 M-FALCON
+针对候选项打分：先用掩码把候选项彼此隔离，再成批推理，用户历史的计算量因此不再随候选项数量
+<span class="math notranslate nohighlight">\(m\)</span>
+线性增长。候选项过多时，可以把它们切成多个微批（microbatch），在全量并行和完全串行之间取得平衡。各个微批之间复用用户历史的
+KV
+缓存；用户历史通常只做追加（append-only），到下一次请求时旧缓存仍然有效，因此还能跨请求复用。M-FALCON
+的这几项优化叠加起来，推理速度比逐候选项推理大幅提升，这是 HSTU
+部署万亿参数模型的工程基础。</p>
+<p>把 HSTU
+沿序列长度、隐藏维度、层数、注意力头数等多个维度系统扩展后，命中率（Hit
+Rate，HR）与归一化熵（Normalized
+Entropy，NE，即模型的交叉熵除以按平均点击率预测时的交叉熵，越低越好）随训练计算量
+<span class="math notranslate nohighlight">\(C\)</span>
+呈现清晰的对数线性关系（论文称为幂律）：<span class="math notranslate nohighlight">\(\text{HR&#64;100} = 0.15 + 0.0195\ln C\)</span>，<span class="math notranslate nohighlight">\(\text{NE} = 0.549-0.0053\ln C\)</span>，在三个数量级的计算量范围内稳定成立。在最大配置下，模型参数量达到
+1.5 万亿，并已部署到 Meta 的多个线上业务。</p>
+<p>HSTU
+证明了推荐模型可以走向长序列、大参数、可预测的规模化，但这套结论建立在
+Meta 级别的算力之上，门槛较高，后来者因此要分辨：HSTU
+里哪些设计是效果的根本来源，哪些只是可选的工程技巧？</p>
+</section>
+<section id="genrank">
+<h2><span class="section-number">6.1.3. </span>GenRank：自回归的必要性与结构简化<a class="headerlink" href="#genrank" title="Permalink to this heading">¶</a></h2>
+<p>小红书团队提出的 GenRank 模型<span id="id3"><sup>[<a class="reference internal" href="../chapter_references/references.html#id83" title="Huang Y, Chen Y, Cao X, et al. Towards large-scale generative ranking[PP/OL]. V2. arXiv(2025-05-08)[2026-10-09]. https://doi.org/10.48550/arXiv.2505.04180.">75</a>]</sup></span>要解决的正是资源受限场景下的落地问题：万亿参数、数千块 GPU
+组成的集群这样的门槛，大多数公司难以承担。GenRank 以 HSTU
+为基准，逐一回答 HSTU 留下的疑问。</p>
+<p>先来评估自回归的必要性。GenRank
+对比了两种削弱自回归的改动，效果都会下降。其一是在历史位置也计算损失（GenRank
+的 HSTU
+基线只在候选位置计算损失）：这看似增加了监督信号，实际会加剧对稀疏 ID
+特征的过拟合。这与“one-epoch 问题”<span id="id4"><sup>[<a class="reference internal" href="../chapter_references/references.html#id83" title="Huang Y, Chen Y, Cao X, et al. Towards large-scale generative ranking[PP/OL]. V2. arXiv(2025-05-08)[2026-10-09]. https://doi.org/10.48550/arXiv.2505.04180.">75</a>]</sup></span>相符：推荐模型通常只训练一个轮次（epoch），因为稀疏 ID
+特征呈长尾分布，大量 ID
+只出现一两次，模型一旦反复见到同样的样本就会过拟合。在历史位置补充监督信号，同样会让模型倾向于“记住”每次交互的细节，而非学习可泛化的模式。其二是在历史位置改用双向注意力：它让模型看到了“未来”的行为，容易学到虚假的时序关联，例如把后面的点赞误当成前面点击的原因，从而破坏用户兴趣演化的因果性。模型规模越大，这种偏差的影响越明显。两者共同指向一个结论：自回归机制是生成式排序取得效果的关键。因果掩码让每个位置只能利用之前的信息，以此引入因果归纳偏置，帮助模型学习行为的因果结构；只在候选位置计算损失，则避免了对稀疏
+ID 特征的过拟合。</p>
+<p>相比之下，样本组织方式对效果的影响要小得多。若模型结构不变、样本仍按用户分组，只是训练时像传统方式那样按单条曝光记录的顺序处理（即逐点顺序，point-wise），效果只略有下降。这说明效果主要来自模型结构，按用户组织样本主要带来训练吞吐、KV
+缓存复用这类工程便利。GenRank 据此简化了 HSTU 中开销较大的两处设计。</p>
+<p><strong>第一处简化：序列组织</strong>。HSTU
+的交替排列（interleaving）<span class="math notranslate nohighlight">\([\Phi_0,a_0,\Phi_1,a_1,\ldots]\)</span>
+让物品和行为各占一个 Token，序列长度为
+<span class="math notranslate nohighlight">\(2n_c+m\)</span>，注意力复杂度随之达到
+<span class="math notranslate nohighlight">\(O(4n_c^2 d)\)</span>。但排序任务要预测的是行为
+<span class="math notranslate nohighlight">\(a\)</span>，也就是点击、停留、互动，物品在这里更像是给定的上下文。GenRank
+顺着这个思路，把行为作为序列主体、物品作为行为的属性（下称行为主序，action-oriented）：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-6-unified-modeling-1-user-sequence-2">
+<span class="eqno">(6.1.3)<a class="headerlink" href="#equation-chapter-6-unified-modeling-1-user-sequence-2" title="Permalink to this equation">¶</a></span>\[[a_0^{(x_0)}, a_1^{(x_1)}, \ldots], \qquad \boldsymbol{e}_i = \varphi(x_i) + \phi(a_i)\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(x_i\)</span> 是第 <span class="math notranslate nohighlight">\(i\)</span>
+次交互的物品，<span class="math notranslate nohighlight">\(\varphi(\cdot)\)</span>、<span class="math notranslate nohighlight">\(\phi(\cdot)\)</span>
+分别是物品嵌入函数与行为嵌入函数。<a class="reference internal" href="#unified-action-oriented-arch"><span class="std std-numref">图6.1.3</span></a>
+对比了两种组织方式。图 (a) 是 HSTU
+的交替排列（图中称物品主序），物品与行为各占一个 Token。图 (b)
+是行为主序：历史物品嵌入与历史行为嵌入相加构成历史
+Token，候选物品嵌入与掩码行为嵌入（mask action embedding）相加构成候选
+Token，一起送入带候选掩码的因果 Transformer
+解码器，顶层是多任务预测层。两种方式下都只有候选位置的输出参与行为预测损失，其余位置停止梯度（图中带斜线的输出）。</p>
+<figure class="align-default" id="id9">
+<span id="unified-action-oriented-arch"></span><a class="reference internal image-reference" href="../_images/6-1-3-action_oriented_arch.svg"><img alt="../_images/6-1-3-action_oriented_arch.svg" src="../_images/6-1-3-action_oriented_arch.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图6.1.3 </span><span class="caption-text">物品主序与行为主序的序列组织方式</span><a class="headerlink" href="#id9" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>候选项的行为正是要预测的目标，所以候选 Token 用掩码行为嵌入
+<span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span>
+代替行为嵌入：<span class="math notranslate nohighlight">\(\boldsymbol{e}_j=\varphi(x_j)+\boldsymbol{M}\)</span>。历史
+Token
+之间用因果掩码，候选项可以看到全部历史，但候选项彼此屏蔽（图中红色的
+0），如 <a class="reference internal" href="#unified-action-oriented-mask"><span class="std std-numref">图6.1.4</span></a>
+所示。这样既保证了候选项打分的独立性（真实曝光时用户一次只看一个候选项），又为日后扩展序列重排（sequential
+re-ranking）留出空间。历史部分的序列长度从 <span class="math notranslate nohighlight">\(2n_c\)</span> 降到
+<span class="math notranslate nohighlight">\(n_c\)</span>，注意力计算量减少、KV
+缓存减半，训练显著加速，且几乎不损失效果：物品与行为本就高度相关（互信息很大），加法融合让两者在表示空间里彼此对齐。</p>
+<figure class="align-default" id="id10">
+<span id="unified-action-oriented-mask"></span><a class="reference internal image-reference" href="../_images/6-1-4-action_oriented_mask.svg"><img alt="../_images/6-1-4-action_oriented_mask.svg" src="../_images/6-1-4-action_oriented_mask.svg" width="330px" /></a>
+<figcaption>
+<p><span class="caption-number">图6.1.4 </span><span class="caption-text">物品主序与行为主序的掩码设计</span><a class="headerlink" href="#id10" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><strong>第二处简化：位置与时间编码</strong>。HSTU 的 <span class="math notranslate nohighlight">\(\text{rab}_{p,t}\)</span>
+用一个 <span class="math notranslate nohighlight">\(O(N^2)\)</span>
+的矩阵同时编码位置和时间信息，长序列下计算与存储开销都很大。GenRank
+把这些信息按绝对、相对两类分开处理：绝对的位置与时间信息交给轻量级嵌入，相对的距离信息交给无参数偏置。绝对信息一侧，位置嵌入（Position
+Embedding）记录序列索引，请求序号嵌入（Request Index
+Embedding）记录每个物品属于第几次请求，请求间隔嵌入（Pre-Request Time
+Embedding）编码距上次请求的时间间隔，三者相加即可，参数量很小，数据读写（I/O）复杂度降到
+<span class="math notranslate nohighlight">\(O(N)\)</span>。相对信息一侧，“距离越远影响越小”本就是先验很强的规律，GenRank
+借鉴语言模型中的 ALiBi 位置编码，直接用无参数的线性偏置表达
+<span class="math notranslate nohighlight">\(\text{bias}_{i,j} = -m_p\cdot(p_i-p_j) - m_t\cdot\text{bucket}(t_i-t_j)\)</span>（<span class="math notranslate nohighlight">\(m_p\)</span>、<span class="math notranslate nohighlight">\(m_t\)</span>
+为固定斜率，<span class="math notranslate nohighlight">\(\text{bucket}(\cdot)\)</span>
+把时间差离散分桶），无须让模型从数据里重新学习这条规律。这背后的分工原则是：复杂而非线性的模式用参数去编码，普适而线性的模式用简单规则去表达。行为主序与位置时间编码两处简化叠加，训练大幅加速，效果不降反升。</p>
+<p>GenRank
+的这些简化都建立在同一个前提上：无论交替排列还是行为主序，生成式建模都要求严格自回归，不能使用任何来自“未来”的信息。这意味着必须放弃传统
+DLRM
+里那些同时依赖用户历史统计和候选属性的交叉特征，比如“用户对该候选类目的历史点击率”。在海量数据和充足算力的场景里，这个取舍是划算的，模型能从原始序列中自动学到手工特征所刻画的模式；但一旦特征工程已经高度优化，或者资源本就受限，放弃交叉特征的代价可能过高。这引出了
+MTGR
+要回答的问题：用户级建模的效率优势，是否必须绑定在完整的生成式范式之上？</p>
+</section>
+<section id="mtgr">
+<h2><span class="section-number">6.1.4. </span>MTGR：交叉特征重新纳入生成式架构<a class="headerlink" href="#mtgr" title="Permalink to this heading">¶</a></h2>
+<p>美团团队提出的 MTGR<span id="id5"><sup>[<a class="reference internal" href="../chapter_references/references.html#id84" title="Han R, Yin B, Chen S, et al. MTGR: industrial-scale generative recommendation framework in Meituan[C]//Proceedings of the 34th ACM International Conference on Information and Knowledge Management, 2025: 5731-5738.">76</a>]</sup></span>在实验中发现，从输入中去掉交叉特征后效果明显下降，即便是最大规模的
+MTGR，相对传统 DLRM
+的优势也被完全抹平。缺失的是交叉特征所携带的信息，无法靠扩大模型规模弥补。</p>
+<p>问题的根源在生成式建模的约束上。HSTU 和 GenRank 的自回归建模里，候选项
+<span class="math notranslate nohighlight">\(\Phi_i\)</span> 与历史行为地位平等，位置 <span class="math notranslate nohighlight">\(i\)</span> 的预测只能依赖位置
+<span class="math notranslate nohighlight">\(0\)</span> 到 <span class="math notranslate nohighlight">\(i-1\)</span>
+的信息。而交叉特征（例如“用户对该类目的历史点击率”）需要同时看到用户历史统计和当前候选属性，这种依赖在严格自回归下相当于让候选项提前“看到未来”，属于被禁止的操作。GenRank
+的行为主序虽然压缩了序列长度，却没有触动这条根本限制。而从概率建模的角度看，排序任务是判别式的：它只需要
+<span class="math notranslate nohighlight">\(p(a\mid \text{历史},\text{候选项})\)</span>
+这个条件分布，并不需要建模完整的联合分布。生成式方法固然能通过分解联合分布得到条件分布，但代价是连带要建模
+<span class="math notranslate nohighlight">\(p(\text{候选项}\mid \text{历史})\)</span>，这并不是排序关心的目标，却成了那条严格因果约束的来源。</p>
+<p>MTGR
+的出发点是：用户级建模的效率来自样本聚合和计算复用，并不要求完整的生成式建模。它保留了
+Transformer 加用户级聚合的架构，但 Token
+组织不再是内容与行为交替，而改成：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-6-unified-modeling-1-user-sequence-3">
+<span class="eqno">(6.1.4)<a class="headerlink" href="#equation-chapter-6-unified-modeling-1-user-sequence-3" title="Permalink to this equation">¶</a></span>\[[\text{User},\text{Seq},\text{RealTime},[\text{Cross}_1,\text{Item}_1],\ldots,[\text{Cross}_m,\text{Item}_m]]\]</div>
+<p>历史部分包括用户（User）、历史序列（Seq）、实时序列（RealTime）三类
+Token，描述用户本身和完整的行为历史，作用与 HSTU、GenRank
+的历史部分相同。候选项部分则不再是历史的延续，而是待预测的目标，每个候选
+Token 直接把交叉特征融合进来：</p>
+<div class="math notranslate nohighlight" id="equation-chapter-6-unified-modeling-1-user-sequence-4">
+<span class="eqno">(6.1.5)<a class="headerlink" href="#equation-chapter-6-unified-modeling-1-user-sequence-4" title="Permalink to this equation">¶</a></span>\[\text{CandidateToken}_i = \text{MLP}(\text{Concat}(\text{Emb}(\text{Item}_i),\text{Emb}(\text{Cross}_i)))\]</div>
+<p>历史部分只需编码一次，<span class="math notranslate nohighlight">\(m\)</span> 个候选项并行处理，复杂度是
+<span class="math notranslate nohighlight">\(O((n+m)^2)\)</span> 而不是 <span class="math notranslate nohighlight">\(O(m\cdot n^2)\)</span>（<span class="math notranslate nohighlight">\(n\)</span>
+为历史序列长度）。候选 Token
+可以带上任意用户与候选项之间的交叉信息，模型在候选位置计算的是判别式损失，不再像
+HSTU、GenRank 那样受严格自回归的约束。整套数据组织和工作流见
+<a class="reference internal" href="#unified-mtgr-data-arrangement"><span class="std std-numref">图6.1.5</span></a>。各类原始特征先经嵌入查表（embedding
+lookup），用户的标量特征各自直接成为一个
+Token，历史序列、实时序列与候选项再各过一个 MLP
+统一维度，分别成为对应的三类 Token。</p>
+<figure class="align-default" id="id11">
+<span id="unified-mtgr-data-arrangement"></span><a class="reference internal image-reference" href="../_images/6-1-5-mtgr_data_arrangement.svg"><img alt="../_images/6-1-5-mtgr_data_arrangement.svg" src="../_images/6-1-5-mtgr_data_arrangement.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图6.1.5 </span><span class="caption-text">MTGR 的数据组织和整体工作流</span><a class="headerlink" href="#id11" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>这套混合范式要落地，还需要两处配套改造。</p>
+<p>一处是归一化。用户、历史序列、实时序列、候选项四类 Token
+的语义空间差异很大，标准 LayerNorm 对所有 Token
+一视同仁，难以兼顾不同来源的特征。MTGR 于是按 Token
+类型分组做层归一化（Group Layer Normalization）：同一类型的 Token
+归为一组，不同组分别归一化，让不同语义空间的 Token
+在进入注意力之前分布相近、彼此对齐，额外的计算开销几乎可以忽略。</p>
+<p>另一处更关键，是掩码的设计。因果掩码默认 Token 严格按时间排序，MTGR
+的序列却不满足这个前提。训练时，同一用户在一段时间窗内的候选项会聚合成一个样本。用户与历史序列
+Token
+的信息都产生在这个时间窗之前，属于静态序列，理应对所有候选项可见；实时序列记录近期行为，属于动态序列，可能与候选项的曝光时间相互交织，需按实际时间戳判断可见性。候选项之间则应当彼此不可见：真实曝光时用户一次只看一个候选项，而这些候选项聚合在同一个样本里，若直接套用因果掩码，候选项
+2 就会“看到”候选项 1 的信息。为此 MTGR 设计了一套定制化掩码（论文称
+Dynamic Masking），归纳为三条规则：静态序列对所有 Token
+可见，自身只看静态序列；动态序列中的 Token <span class="math notranslate nohighlight">\(i\)</span> 只对发生在它之后的
+Token <span class="math notranslate nohighlight">\(j\)</span>（<span class="math notranslate nohighlight">\(t_i &lt; t_j\)</span>，<span class="math notranslate nohighlight">\(j\)</span>
+也可以是候选项）可见；每个候选项只对自己可见，其他 Token
+都看不到它。掩码依据每个样本中 Token
+的实际时间戳生成，从而让模型在同一个 Transformer
+里既处理因果序列（历史），又处理非因果目标（候选项）：训练时杜绝信息泄露，推理时又能让同一请求下的所有候选项并行计算。<a class="reference internal" href="#unified-mtgr-customized-mask"><span class="std std-numref">图6.1.6</span></a>
+给出了这三条规则对应的掩码结构，每一行表示该 Token 能看到哪些列的
+Token。</p>
+<figure class="align-default" id="id12">
+<span id="unified-mtgr-customized-mask"></span><a class="reference internal image-reference" href="../_images/6-1-6-mtgr_customized_mask.svg"><img alt="../_images/6-1-6-mtgr_customized_mask.svg" src="../_images/6-1-6-mtgr_customized_mask.svg" width="283px" /></a>
+<figcaption>
+<p><span class="caption-number">图6.1.6 </span><span class="caption-text">MTGR 的定制化掩码机制</span><a class="headerlink" href="#id12" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id6">
+<h2><span class="section-number">6.1.5. </span>序列建模效率与交叉特征保留的两难<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h2>
+<p>HSTU、GenRank 和 MTGR
+为统一建模做了铺垫，也留下了两难的局面。序列建模带来了用户侧计算复用和建模长历史的能力，但传统交叉特征依然重要；生成式架构提供了统一的表示手段，而排序任务终究需要判别式的候选项建模。OneTrans、MixFormer、HyFormer
+和 Kunlun
+都是围绕这个两难继续推进的尝试，目标是既让序列与非序列特征逐层交互，又保住工业精排的效率与特征灵活性。</p>
+</section>
+</section>
+
+
+        </div>
+        <div class="side-doc-outline">
+            <div class="side-doc-outline--content"> 
+<div class="localtoc">
+    <p class="caption">
+      <span class="caption-text">Table Of Contents</span>
+    </p>
+    <ul>
+<li><a class="reference internal" href="#">6.1. 用户级序列建模</a><ul>
+<li><a class="reference internal" href="#hstu">6.1.1. HSTU：从逐候选项打分到用户级序列建模</a></li>
+<li><a class="reference internal" href="#scaling-law">6.1.2. 推荐场景下 Scaling Law 的验证</a></li>
+<li><a class="reference internal" href="#genrank">6.1.3. GenRank：自回归的必要性与结构简化</a></li>
+<li><a class="reference internal" href="#mtgr">6.1.4. MTGR：交叉特征重新纳入生成式架构</a></li>
+<li><a class="reference internal" href="#id6">6.1.5. 序列建模效率与交叉特征保留的两难</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+            </div>
+        </div>
+
+      <div class="clearer"></div>
+    </div><div class="pagenation">
+     <a id="button-prev" href="index.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="P">
+         <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
+         <div class="pagenation-text">
+            <span class="pagenation-direction">Previous</span>
+            <div>6. 序列与特征统一建模</div>
+         </div>
+     </a>
+     <a id="button-next" href="2.onetrans.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
+         <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
+        <div class="pagenation-text">
+            <span class="pagenation-direction">Next</span>
+            <div>6.2. OneTrans：序列与特征统一</div>
+        </div>
+     </a>
+  </div>
+        
+        </main>
+    </div>
+  </body>
+</html>

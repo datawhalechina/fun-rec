@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>7.3. OneReason：推荐推理 &#8212; 深度推荐算法实践: 从级联架构到生成式范式 1.0.0 documentation</title>
+
+    <link rel="stylesheet" href="../_static/material-design-lite-1.3.0/material.blue-deep_orange.min.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/sphinx_materialdesign_theme.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fontawesome/all.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/fonts.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/d2l.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/d2l.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.4. 本章总结" href="4.summary.html" />
+    <link rel="prev" title="7.2. 生成式搜索：从查询补全到商品检索" href="2.search.html" /> 
+  </head>
+<body>
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header mdl-layout--fixed-drawer"><header class="mdl-layout__header mdl-layout__header--waterfall ">
+    <div class="mdl-layout__header-row">
+        
+        <nav class="mdl-navigation breadcrumb">
+            <a class="mdl-navigation__link" href="index.html"><span class="section-number">7. </span>从端到端生成到推理</a><i class="material-icons">navigate_next</i>
+            <a class="mdl-navigation__link is-active"><span class="section-number">7.3. </span>OneReason：推荐推理</a>
+        </nav>
+        <div class="mdl-layout-spacer"></div>
+        <nav class="mdl-navigation">
+        
+<form class="form-inline pull-sm-right" action="../search.html" method="get">
+      <div class="mdl-textfield mdl-js-textfield mdl-textfield--expandable mdl-textfield--floating-label mdl-textfield--align-right">
+        <label id="quick-search-icon" class="mdl-button mdl-js-button mdl-button--icon"  for="waterfall-exp">
+          <i class="material-icons">search</i>
+        </label>
+        <div class="mdl-textfield__expandable-holder">
+          <input class="mdl-textfield__input" type="text" name="q"  id="waterfall-exp" placeholder="Search" />
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </div>
+      </div>
+      <div class="mdl-tooltip" data-mdl-for="quick-search-icon">
+      Quick search
+      </div>
+</form>
+        
+        </nav>
+    </div>
+    <div class="mdl-layout__header-row header-links">
+      <div class="mdl-layout-spacer"></div>
+      <nav class="mdl-navigation">
+          
+              <a  class="mdl-navigation__link" href="https://funrec-notebooks.s3.eu-west-3.amazonaws.com/fun-rec.zip">
+                  <i class="fas fa-download"></i>
+                  Jupyter 记事本
+              </a>
+          
+              <a  class="mdl-navigation__link" href="https://github.com/datawhalechina/fun-rec">
+                  <i class="fab fa-github"></i>
+                  GitHub
+              </a>
+      </nav>
+    </div>
+</header><header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">7. 从端到端生成到推理</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+        <main class="mdl-layout__content" tabIndex="0">
+
+	<script type="text/javascript" src="../_static/sphinx_materialdesign_theme.js "></script>
+    <header class="mdl-layout__drawer">
+    
+          <!-- Title -->
+      <span class="mdl-layout-title">
+          <a class="title" href="../index.html">
+              <img class="logo" src="../_static/logo_with_text.png" alt="深度推荐算法实践: 从级联架构到生成式范式"/>
+          </a>
+      </span>
+    
+    
+      <div class="globaltoc">
+        <span class="mdl-layout-title toc">Table Of Contents</span>
+        
+        
+            
+            <nav class="mdl-navigation">
+                <ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_preface/index.html">前言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_notation/index.html">符号</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_0_introduction/index.html">引言：推荐系统是什么</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapter_1_retrieval/index.html">1. 快速候选召回</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/1.cf/index.html">1.1. 协同过滤算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/1.itemcf.html">1.1.1. ItemCF 算法：基于物品相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/2.swing.html">1.1.2. Swing 算法：面向工业场景的相似度优化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/3.usercf.html">1.1.3. UserCF 算法：基于用户相似度的协同过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/1.cf/4.mf.html">1.1.4. 矩阵分解模型：从相似度计算到向量表示学习</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/index.html">1.2. I2I 召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/1.word2vec.html">1.2.1. Word2Vec 模型：序列建模的理论基础</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/2.item2vec.html">1.2.2. Item2Vec 模型：最直接的迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/3.eges.html">1.2.3. 增强图嵌入模型：用属性信息增强序列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/2.i2i/4.airbnb.html">1.2.4. Airbnb 房源嵌入方法：将业务目标融入序列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/index.html">1.3. 双塔模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/1.fm.html">1.3.1. 因子分解机模型：双塔模型的雏形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/2.dssm.html">1.3.2. 深度结构化语义模型：用深度网络学习语义匹配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/3.two_tower/3.youtubednn.html">1.3.3. YouTubeDNN 模型：从用户-物品匹配到预测用户下一行为</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/index.html">1.4. 序列召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/1.mind.html">1.4.1. MIND 模型：用多个向量捕捉用户的多元兴趣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/4.sequence/2.sdm.html">1.4.2. SDM 模型：融合长短期兴趣，捕捉动态变化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/index.html">1.5. 流式索引召回算法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/1.trinity.html">1.5.1. Trinity 框架：基于聚类统计的全量兴趣召回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1_retrieval/5.streaming_index/2.streaming_vq.html">1.5.2. Streaming VQ 算法：实时更新的流式索引</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_1_retrieval/6.summary.html">1.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_2_ranking/index.html">2. 精准偏好预测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/1.wide_and_deep.html">2.1. 记忆与泛化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/index.html">2.2. 特征交叉</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/1.second_order.html">2.2.1. 二阶特征交叉</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/2.feature_crossing/2.higher_order.html">2.2.2. 高阶特征交叉</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/3.sequence.html">2.3. 序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/index.html">2.4. 多目标建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/1.arch.html">2.4.1. 基础结构演进</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/2.dependency_modeling.html">2.4.2. 任务依赖建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/4.multi_objective/3.multi_loss_optim.html">2.4.3. 多目标损失融合</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/index.html">2.5. 多场景建模</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/1.multi_tower.html">2.5.1. 多塔结构建模</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2_ranking/5.multi_scenario/2.dynamic_weight.html">2.5.2. 动态权重建模</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2_ranking/6.summary.html">2.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_3_rerank/index.html">3. 重排多样性建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/1.greedy.html">3.1. 基于贪心算法的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/2.personalized.html">3.2. 基于个性化的重排策略</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3_rerank/3.summary.html">3.3. 本章小结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_4_gr_basic/index.html">4. 生成式推荐基础</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/1.gr_intro.html">4.1. 推荐范式的演进</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/4.codebook.html">4.2. 生成式推荐中的物品 Token 化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4_gr_basic/5.summary.html">4.3. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_5_feature_crossing/index.html">5. 特征交叉架构演进</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/1.rankmixer.html">5.1. RankMixer：统一交叉与弹性扩容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/2.tokenmixer_large.html">5.2. TokenMixer-Large：百亿参数扩展</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/3.ug_sep.html">5.3. UG-Sep：用户侧复用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/4.unimixer.html">5.4. UniMixer：统一混合框架</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5_feature_crossing/5.summary.html">5.5. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_6_unified_modeling/index.html">6. 序列与特征统一建模</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/1.user_sequence.html">6.1. 用户级序列建模</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/2.onetrans.html">6.2. OneTrans：序列与特征统一</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/3.mixformer.html">6.3. MixFormer：双轴共缩放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/4.hyformer.html">6.4. HyFormer：查询与序列交替增强</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/5.kunlun.html">6.5. Kunlun：效率与容量协同设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_6_unified_modeling/6.summary.html">6.6. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">7. 从端到端生成到推理</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1.recommendation.html">7.1. OneRec：端到端生成推荐</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2.search.html">7.2. 生成式搜索：从查询补全到商品检索</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">7.3. OneReason：推荐推理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4.summary.html">7.4. 本章总结</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_9_projects/index.html">8. 生产级推荐系统构建</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/1.intro.html">8.1. 项目背景与目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/2.architecture.html">8.2. 系统架构设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/3.offline_pipeline.html">8.3. 离线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/4.online_pipeline.html">8.4. 在线流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/5.frontend.html">8.5. 前端与交互</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/6.deployment.html">8.6. 部署与运维</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_9_projects/7.summary.html">8.7. 本章总结</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../chapter_references/references.html">参考文献</a></li>
+</ul>
+
+            </nav>
+        
+        </div>
+    
+</header>
+
+    <div class="document">
+        <div class="page-content" role="main">
+        
+  <section id="onereason">
+<span id="id1"></span><h1><span class="section-number">7.3. </span>OneReason：推荐推理<a class="headerlink" href="#onereason" title="Permalink to this heading">¶</a></h1>
+<p>OneRec 把检索与排序统一为语义 ID 序列的生成问题，OneSug 和 OneSearch
+则证明这套范式可以扩展到查询补全与商品检索。这些模型已经能够根据用户上下文生成合适的结果，但“能生成”并不等于“能推理”：模型可以记住“看过
+A 的用户经常会选 B”，却未必理解 A 和 B
+之间的语义关系，也未必能区分长期偏好、短期需求与偶然点击。</p>
+<p>OneRec-Think<span id="id2"><sup>[<a class="reference internal" href="../chapter_references/references.html#id138" title="Liu Z, Wang S, Wang X, et al. OneRec-Think: in-text reasoning for generative recommendation[C]//Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 2026: 2664-2681.">84</a>]</sup></span>首先尝试在物品生成之前加入文本思维链（Chain-of-Thought，CoT），将对话、推理与推荐纳入同一模型。随后的
+OneReason<span id="id3"><sup>[<a class="reference internal" href="../chapter_references/references.html#id139" title="OneRec Team. OneReason technical report[PP/OL]. V1. arXiv(2026-06-04)[2026-10-09]. https://doi.org/10.48550/arXiv.2606.06260.">85</a>]</sup></span>把问题推进了一步：它不再把“生成了一段理由”视为推理成立，而是直接检验这段思考是否真的提高了正确物品的生成概率。OneReason
+论文还指出一个反直觉现象：在 OneRec-Think
+等此前的尝试中，“先思考再推荐”并不比直接生成更好。只有物品 Token
+与语言语义对齐、兴趣推理得到推荐结果的反馈，思考才可能有帮助。</p>
+<section id="llm">
+<h2><span class="section-number">7.3.1. </span>LLM 与推荐模型：建模范式的差异<a class="headerlink" href="#llm" title="Permalink to this heading">¶</a></h2>
+<p>现代大语言模型通常经历预训练、监督微调（SFT）和偏好对齐三个阶段。这套三阶段流程同样出现在
+OneReason
+中，但每个阶段的数据、目标和验证方式都必须针对推荐场景重新设计。两种范式的差异如
+<a class="reference internal" href="#llm-rec-reasoning-comparison"><span class="std std-numref">表7.3.1</span></a> 所示。</p>
+<span id="llm-rec-reasoning-comparison"></span><table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表7.3.1 </span><span class="caption-text">LLM 建模与生成式推荐的关键差异</span><a class="headerlink" href="#id7" title="Permalink to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>大语言模型</p></th>
+<th class="head"><p>生成式推荐</p></th>
+<th class="head"><p>OneReason 的适配</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>基本 Token</p></td>
+<td><p>词或子词，天然承载语义</p></td>
+<td><p>原始物品 ID 只是索引</p></td>
+<td><p>将内容与协同信号压缩为 Itemic
+Token（物品语义 Token）</p></td>
+</tr>
+<tr class="row-odd"><td><p>上下文</p></td>
+<td><p>文本、指令和对话</p></td>
+<td><p>用户画像、异构行为与物品内容</p></td>
+<td><p>将噪声序列整理为可验证的兴趣线索</p></td>
+</tr>
+<tr class="row-even"><td><p>生成目标</p></td>
+<td><p>开放文本，合理答案可能很多</p></td>
+<td><p>从巨大物品库中生成少量合法目标</p></td>
+<td><p>先生成兴趣推理，再生成物品 Token</p></td>
+</tr>
+<tr class="row-odd"><td><p>预训练</p></td>
+<td><p>下一文本 Token 预测</p></td>
+<td><p>学习物品语义、行为转移与协同关系</p></td>
+<td><p>联合语言、物品和用户层面的语义对齐</p></td>
+</tr>
+<tr class="row-even"><td><p>SFT</p></td>
+<td><p>学习按指令生成回答</p></td>
+<td><p>学习按任务生成物品</p></td>
+<td><p>学习画像抽象、兴趣扩展和转移推断</p></td>
+</tr>
+<tr class="row-odd"><td><p>对齐信号</p></td>
+<td><p>人类偏好、有用性与安全性</p></td>
+<td><p>点击、时长、转化及多样性</p></td>
+<td><p>用推荐结果的可验证反馈筛选和强化推理</p></td>
+</tr>
+<tr class="row-even"><td><p>在线约束</p></td>
+<td><p>通常允许较长的生成延迟</p></td>
+<td><p>毫秒级响应、稳定回退和高吞吐</p></td>
+<td><p>以近线慢推理配合在线快生成</p></td>
+</tr>
+</tbody>
+</table>
+<p>这些差异中，最根本的是 Token
+和反馈。语言模型看到“手机”时已经能借助预训练知识理解它的含义，但原始物品
+ID 对模型来说只像随机字符串。即使改用语义 ID
+表示物品，模型也仍要学会把层次化的编号对应回内容语义。否则，思维链只是在几个不明所指的符号之间编造连贯叙述。</p>
+<p>反馈的差异同样重要。通用问答的正确性往往可以通过标准答案或人类评价判断；推荐则是一个多解问题，反馈也不完整：用户没有点击某个物品，可能是不感兴趣，也可能只是它没有获得曝光。因此，一段读起来合理的兴趣分析并不能自证有效，还必须检验它是否让模型更容易生成用户真实交互的物品。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">7.3.2. </span>感知与认知：推荐推理框架<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h2>
+<p>OneReason
+把有效推理拆成两个互相依赖的条件。<strong>感知（perception）</strong>指模型能否把离散的物品
+Token
+对齐到语言模型能理解的语义空间；<strong>认知（cognition）</strong>指模型能否从嘈杂、异构且不完整的用户行为中抽取有证据支撑的兴趣，并推断兴趣如何演化。前者解决“模型看懂了什么”，后者解决“模型如何利用看懂的信息做决策”。</p>
+<figure class="align-default" id="id8">
+<span id="or2-main-pipeline"></span><a class="reference internal image-reference" href="../_images/8-0-1-onereason_main_pipeline.svg"><img alt="../_images/8-0-1-onereason_main_pipeline.svg" src="../_images/8-0-1-onereason_main_pipeline.svg" width="480px" /></a>
+<figcaption>
+<p><span class="caption-number">图7.3.1 </span><span class="caption-text">OneReason 从物品感知、推荐认知到强化学习验证的整体流程</span><a class="headerlink" href="#id8" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>如 <a class="reference internal" href="#or2-main-pipeline"><span class="std std-numref">图7.3.1</span></a> 所示，OneReason
+围绕感知与认知来组织数据、训练和评测。模型首先要理解单个 Itemic Token
+代表的内容，再建立物品间的语义与协同关系，然后从时序行为中提炼兴趣演化，最终才是生成下一个物品。为了定位推理在哪一环出错，OneReason
+将这条能力链分为四个层次，如 <a class="reference internal" href="#onereason-reasoning-levels"><span class="std std-numref">表7.3.2</span></a>
+所示。</p>
+<span id="onereason-reasoning-levels"></span><table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表7.3.2 </span><span class="caption-text">OneReason 的四层推理能力</span><a class="headerlink" href="#id9" title="Permalink to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>层次</p></th>
+<th class="head"><p>核心问题</p></th>
+<th class="head"><p>在推荐链路中的作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R0：感知</p></td>
+<td><p>能否在 Itemic Token
+与物品内容之间双向映射</p></td>
+<td><p>为推理建立语义地基</p></td>
+</tr>
+<tr class="row-odd"><td><p>R1：推导</p></td>
+<td><p>能否说明两个物品为何有关</p></td>
+<td><p>将共现信号转化为关系线索</p></td>
+</tr>
+<tr class="row-even"><td><p>R2：演化</p></td>
+<td><p>能否识别兴趣随时间的延续、细化或转移</p></td>
+<td><p>避免把所有历史行为等量齐观</p></td>
+</tr>
+<tr class="row-odd"><td><p>R3：推荐</p></td>
+<td><p>能否结合画像与历史生成目标物品</p></td>
+<td><p>将前三层能力落到最终决策</p></td>
+</tr>
+</tbody>
+</table>
+<p>物品表示上，OneReason 将多模态内容压缩为稠密向量，再用多层残差量化得到
+Itemic
+Token，它由一个域标识（标明物品所属的业务域，如短视频、电商）和三层子
+Token 构成（<a class="reference internal" href="#or2-main-pipeline"><span class="std std-numref">图7.3.1</span></a> 中的示例省略了域标识）。这和第
+4 章的语义 ID 是同一技术主线：靠前的子 Token
+表示较粗的语义类别，靠后的子 Token 表示更细的差异。与原始 ID
+相比，新物品只要与已知物品共享部分语义模式，模型就有机会借助组合结构实现泛化，而不必完全依赖对某个
+ID 的记忆。</p>
+<p>但语义编码本身并不保证模型会正确推理。推荐日志中的共现可能来自真实兴趣，也可能来自旧系统的曝光偏差。为此，OneReason
+要求推理过程明确引用用户历史中的证据，并区分画像中的稳定属性、序列中的主要兴趣与最近发生的需求转移。这样生成的
+CoT 才不会只是泛泛复述热门品类。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">7.3.3. </span>预训练、监督微调与强化学习<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h2>
+<p>OneReason
+沿用了语言模型的三阶段流程，但内部的训练任务都围绕“感知—认知—验证”重新组织。</p>
+<section id="token">
+<h3><span class="section-number">7.3.3.1. </span>预训练：让物品 Token 获得语义<a class="headerlink" href="#token" title="Permalink to this heading">¶</a></h3>
+<p>新加入词表的 Itemic Token
+没有经历过通用语料的预训练，它们的嵌入初始时只是随机向量。除了“行为序列→下一物品”这个目标，OneReason
+还从四个粒度设计语义对齐任务。Token 粒度的任务学习子 Token
+及其组合的含义，物品粒度的任务建立整个 Itemic Token
+与内容描述的双向映射；关系粒度的任务用语言解释用户从一个物品转向另一个物品的原因，用户粒度的任务则把画像、跨域行为和时间序列放进同一上下文。</p>
+<p>这些任务同时保留两种信息。内容语义帮助模型理解新物品和长尾物品，行为关系则补足仅从文本、图像无法推导的协同信号。二者缺一不可：只学内容，模型容易停留在表面相似；只学共现，模型又可能退化为不可解释的
+ID 记忆器。</p>
+</section>
+<section id="sft">
+<h3><span class="section-number">7.3.3.2. </span>SFT：把行为序列组织成推理<a class="headerlink" href="#sft" title="Permalink to this heading">¶</a></h3>
+<p>预训练让模型理解物品语义，SFT 则要让模型学会兴趣推理。OneReason
+将面向最终推荐的思维链概括为依次进行的三步。</p>
+<ul class="simple">
+<li><p><strong>画像抽象</strong>：从性别、年龄、地域、长期行为等信息中提炼相对稳定的偏好，但不能因为粗粒度的画像而忽略最近的行为。</p></li>
+<li><p><strong>兴趣扩展</strong>：围绕历史中的主要线索提出若干后续方向，同时考虑延续、细化、互补与跨域转移。</p></li>
+<li><p><strong>转移推断</strong>：按证据强弱、行为发生时间的远近和目标场景的约束比较候选方向，选出最可能的下一步需求。</p></li>
+</ul>
+<p>这种训练不要求模型把用户历史逐条复述成长文，而是学会做信息压缩：哪些行为构成主要证据，哪些只是噪声，哪个弱信号可能标志着新兴趣的开始。推理也不能借用只在目标物品中出现的信息倒推理由，否则会变成“先看答案，再编解释”的事后归因。</p>
+</section>
+<section id="id6">
+<h3><span class="section-number">7.3.3.3. </span>强化学习：让思考改善结果<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h3>
+<p>SFT
+让模型模仿教师模型（构造训练数据时写出思维链的模型）给出的推理，却不能保证模型自己生成的推理对最终预测有帮助。这些文字可以很流畅，但可能只是复述明显的兴趣，没有为正确物品增加新证据。OneReason
+因此把思考带来的正确目标生成概率变化作为核心诊断指标。OneReason
+论文的实验显示，仅经过 SFT
+时，在短视频、广告、直播、电商四个域上，思考模式（thinking，先思考再预测）下正确目标的对数似然都低于直接预测（non-thinking）下的对数似然，思维链反而干扰了预测。经过下文的强化学习与整合之后，两者之差在四个域都转为正。</p>
+<p>这四个域的数据分布和业务目标差异较大，OneReason
+因此采用“先专精、再统一”的思路。第一步先在各域分别做强化学习，避免不同反馈分布直接混合时互相干扰；第二步再将各专精模型的有效推理整合回统一模型。整合有两条路径：拒绝采样微调（Rejection
+Sampling
+Fine-Tuning，RFT）从各专精模型采样的轨迹（推理加推荐输出）中挑出经验证正确的，用来继续微调统一模型；多教师在线策略蒸馏（Multi-teacher
+On-Policy
+Distillation，MOPD）则让统一模型在自己生成的轨迹上，向对应域的专精模型学习。两条路径的细节不同，目标都是把各专精模型学到的推理能力汇入同一个统一模型。</p>
+</section>
+</section>
+<section id="onereason-onerec">
+<h2><span class="section-number">7.3.4. </span>快慢协同：OneReason 与 OneRec<a class="headerlink" href="#onereason-onerec" title="Permalink to this heading">¶</a></h2>
+<p>显式推理需要额外生成思考
+Token，计算成本更高。如果每一次在线请求都串行调用完整的
+OneReason，很难同时满足延迟、吞吐和稳定性要求。OneReason
+因此把慢速推理放到近线（nearline，不在请求路径上，按周期批量计算，结果供在线读取）执行，与
+OneRec 的在线快速生成解耦，形成 Fast-Slow Thinking（快慢思考）架构。</p>
+<figure class="align-default" id="id10">
+<span id="or2-online-deployment"></span><a class="reference internal image-reference" href="../_images/8-4-8-onereason_online_deployment.svg"><img alt="../_images/8-4-8-onereason_online_deployment.svg" src="../_images/8-4-8-onereason_online_deployment.svg" width="510px" /></a>
+<figcaption>
+<p><span class="caption-number">图7.3.2 </span><span class="caption-text">OneReason 近线慢速推理与 OneRec 在线快速生成的协同架构</span><a class="headerlink" href="#id10" title="Permalink to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>如 <a class="reference internal" href="#or2-online-deployment"><span class="std std-numref">图7.3.2</span></a>
+所示，慢链路按周期聚合用户画像、行为序列与新物品内容，由 OneReason
+生成推理结果和候选 Itemic Token。候选 Itemic Token 解码为物品 ID
+后写入近线候选池（图中的物品 ID Redis，Redis
+是一种内存数据库）；推理结果同时以 Itemic Token 的形式写入另一个
+Redis，供 OneRec 在线检索时读取。图的下半部分是 OneReason
+自身的增量训练：每日过滤出的增量数据用来更新模型，更新后的检查点（保存下来的模型参数）也供近线推理加载。快链路仍由
+OneRec
+处理实时上下文，其生成的候选项与近线候选项一起进入下游排序模型统一竞争。当慢链路结果缺失或过期时，系统可以回退到原有
+OneRec 链路，不让大模型推理成为在线可用性的单点风险。</p>
+<p>两个模型由此分工清晰。OneRec 关心如何在严格时延内将实时上下文映射为物品
+Token，统一检索与排序并保证吞吐和新鲜度；OneReason
+则用更充足的近线计算预算理解物品、整理用户历史，为快链路补充语义候选项，以及长周期和长尾兴趣的转移线索。</p>
+<p>OneReason
+的价值因而在于建立一条可验证的推理链：先让离散物品具有可感知的语义，再把行为历史压缩成兴趣假设，然后用推荐反馈检验这些假设是否真的有助于生成正确物品，最后通过快慢链路分工将能力接入实时系统。</p>
+</section>
+</section>
+
+
+        </div>
+        <div class="side-doc-outline">
+            <div class="side-doc-outline--content"> 
+<div class="localtoc">
+    <p class="caption">
+      <span class="caption-text">Table Of Contents</span>
+    </p>
+    <ul>
+<li><a class="reference internal" href="#">7.3. OneReason：推荐推理</a><ul>
+<li><a class="reference internal" href="#llm">7.3.1. LLM 与推荐模型：建模范式的差异</a></li>
+<li><a class="reference internal" href="#id4">7.3.2. 感知与认知：推荐推理框架</a></li>
+<li><a class="reference internal" href="#id5">7.3.3. 预训练、监督微调与强化学习</a><ul>
+<li><a class="reference internal" href="#token">7.3.3.1. 预训练：让物品 Token 获得语义</a></li>
+<li><a class="reference internal" href="#sft">7.3.3.2. SFT：把行为序列组织成推理</a></li>
+<li><a class="reference internal" href="#id6">7.3.3.3. 强化学习：让思考改善结果</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#onereason-onerec">7.3.4. 快慢协同：OneReason 与 OneRec</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+            </div>
+        </div>
+
+      <div class="clearer"></div>
+    </div><div class="pagenation">
+     <a id="button-prev" href="2.search.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="P">
+         <i class="pagenation-arrow-L fas fa-arrow-left fa-lg"></i>
+         <div class="pagenation-text">
+            <span class="pagenation-direction">Previous</span>
+            <div>7.2. 生成式搜索：从查询补全到商品检索</div>
+         </div>
+     </a>
+     <a id="button-next" href="4.summary.html" class="mdl-button mdl-js-button mdl-js-ripple-effect mdl-button--colored" role="botton" accesskey="N">
+         <i class="pagenation-arrow-R fas fa-arrow-right fa-lg"></i>
+        <div class="pagenation-text">
+            <span class="pagenation-direction">Next</span>
+            <div>7.4. 本章总结</div>
+        </div>
+     </a>
+  </div>
+        
+        </main>
+    </div>
+  </body>
+</html>

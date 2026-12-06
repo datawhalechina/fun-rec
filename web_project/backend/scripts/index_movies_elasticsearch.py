@@ -12,6 +12,9 @@
 import sys
 import argparse
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv("../.env")
 
 # 添加父目录到路径以导入 app 模块
 sys.path.insert(0, str(Path(__file__).parent.parent))

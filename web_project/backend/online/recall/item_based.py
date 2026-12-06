@@ -27,7 +27,7 @@ class ItemEmbeddingRecallStrategy(RecallStrategy):
                 return []
                 
             # 获取最近观看的电影
-            last_movie_id = hist_movie_ids[0]
+            last_movie_id = hist_movie_ids[-1]  # 历史为时间正序，尾部为最近一次
             
             # 查找其编码索引
             encoders = self.resource_manager.encoders

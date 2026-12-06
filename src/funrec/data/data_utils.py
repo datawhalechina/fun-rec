@@ -1,7 +1,5 @@
-import pickle
+"""Compatibility imports for the shared cache reader."""
 
+from funrec_core.data.data_utils import read_pkl_data
 
-def read_pkl_data(path):
-    with open(path, "rb") as f:
-        data_dict = pickle.load(f)
-    return data_dict
+__all__ = ["read_pkl_data"]

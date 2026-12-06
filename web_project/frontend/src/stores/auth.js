@@ -29,7 +29,7 @@ export const useAuthStore = defineStore('auth', () => {
       
       return { success: true }
     } catch (err) {
-      error.value = err.response?.data?.detail || 'Signup failed'
+      error.value = err.response?.data?.detail || '注册失败'
       return { success: false, error: error.value }
     } finally {
       loading.value = false
@@ -54,7 +54,7 @@ export const useAuthStore = defineStore('auth', () => {
       
       return { success: true }
     } catch (err) {
-      error.value = err.response?.data?.detail || 'Login failed'
+      error.value = err.response?.data?.detail || '登录失败'
       return { success: false, error: error.value }
     } finally {
       loading.value = false
@@ -93,7 +93,7 @@ export const useAuthStore = defineStore('auth', () => {
       localStorage.setItem('user', JSON.stringify(user.value))
       return { success: true }
     } catch (err) {
-      error.value = err.response?.data?.detail || 'Update failed'
+      error.value = err.response?.data?.detail || '更新失败'
       return { success: false, error: error.value }
     } finally {
       loading.value = false

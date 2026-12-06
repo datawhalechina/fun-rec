@@ -3,8 +3,8 @@
     <div class="max-w-4xl mx-auto">
       <!-- 页面标题 -->
       <div class="mb-8">
-        <h1 class="text-gray-800 text-4xl font-bold mb-2">Account</h1>
-        <p class="text-gray-500">Manage your profile information</p>
+        <h1 class="text-gray-800 text-4xl font-bold mb-2">账户</h1>
+        <p class="text-gray-500">管理个人资料</p>
       </div>
 
       <!-- 加载状态 -->
@@ -12,7 +12,7 @@
         <div class="flex justify-center items-center py-12">
           <div class="text-gray-700 text-center">
             <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-datawhale-blue mx-auto mb-4"></div>
-            <p>Loading profile...</p>
+            <p>正在加载…</p>
           </div>
         </div>
       </div>
@@ -21,7 +21,7 @@
       <div v-else class="bg-white rounded-lg p-8 shadow-lg border border-datawhale-gray">
         <!-- 用户信息区域 -->
         <div class="mb-8 pb-8 border-b border-datawhale-gray">
-          <h2 class="text-gray-800 text-2xl font-semibold mb-4">Profile Information</h2>
+          <h2 class="text-gray-800 text-2xl font-semibold mb-4">个人资料</h2>
           
           <div v-if="!editing" class="space-y-3">
             <div class="flex items-center space-x-4">
@@ -32,28 +32,28 @@
               </div>
               <div>
                 <p class="text-gray-800 text-xl font-semibold">{{ authStore.user?.email }}</p>
-                <p class="text-gray-500 text-sm">Email / Username</p>
+                <p class="text-gray-500 text-sm">邮箱 / 用户名</p>
               </div>
             </div>
             
             <div class="grid grid-cols-2 gap-4 mt-6">
               <div>
-                <p class="text-gray-500 text-sm">Gender</p>
-                <p class="text-gray-800">{{ authStore.user?.gender || 'Not specified' }}</p>
+                <p class="text-gray-500 text-sm">性别</p>
+                <p class="text-gray-800">{{ GENDER_LABELS[authStore.user?.gender] || authStore.user?.gender || '未填写' }}</p>
               </div>
               <div>
-                <p class="text-gray-500 text-sm">Age</p>
-                <p class="text-gray-800">{{ authStore.user?.age || 'Not specified' }}</p>
+                <p class="text-gray-500 text-sm">年龄</p>
+                <p class="text-gray-800">{{ authStore.user?.age || '未填写' }}</p>
               </div>
               <div>
-                <p class="text-gray-500 text-sm">Occupation</p>
-                <p class="text-gray-800">{{ authStore.user?.occupation || 'Not specified' }}</p>
+                <p class="text-gray-500 text-sm">职业</p>
+                <p class="text-gray-800">{{ authStore.user?.occupation || '未填写' }}</p>
               </div>
             </div>
 
             <!-- 偏好类型（在个人资料信息中） -->
             <div class="mt-6">
-              <p class="text-gray-500 text-sm mb-2">Preferred Genres</p>
+              <p class="text-gray-500 text-sm mb-2">偏好类型</p>
               <div v-if="authStore.user?.preferred_genres?.length" class="flex flex-wrap gap-2">
                 <span 
                   v-for="genre in authStore.user.preferred_genres" 
@@ -63,14 +63,14 @@
                   {{ genre }}
                 </span>
               </div>
-              <p v-else class="text-gray-400 text-sm">Not specified</p>
+              <p v-else class="text-gray-400 text-sm">未填写</p>
             </div>
 
             <button
               @click="startEditing"
               class="mt-6 px-6 py-2 bg-datawhale-blue text-white font-semibold rounded hover:bg-blue-700 transition-colors"
             >
-              Edit Profile
+              编辑资料
             </button>
           </div>
 
@@ -81,18 +81,18 @@
             </div>
 
             <div>
-              <label class="text-gray-500 text-sm block mb-2">Email / Username</label>
+              <label class="text-gray-500 text-sm block mb-2">邮箱 / 用户名</label>
               <input
                 :value="authStore.user?.email"
                 type="text"
                 disabled
                 class="w-full bg-datawhale-lightgray text-gray-400 px-4 py-2 rounded border border-datawhale-gray cursor-not-allowed"
               />
-              <p class="text-gray-400 text-xs mt-1">Email cannot be changed</p>
+              <p class="text-gray-400 text-xs mt-1">邮箱不可修改</p>
             </div>
 
             <div>
-              <label class="text-gray-500 text-sm block mb-2">Gender</label>
+              <label class="text-gray-500 text-sm block mb-2">性别</label>
               <div class="flex items-center space-x-6 bg-datawhale-lightgray px-4 py-2 rounded border border-datawhale-gray">
                 <label class="flex items-center space-x-2 cursor-pointer">
                   <input
@@ -101,7 +101,7 @@
                     value="M"
                     class="w-4 h-4 text-datawhale-blue border-gray-300 focus:ring-datawhale-blue focus:ring-2"
                   />
-                  <span class="text-gray-700">Male</span>
+                  <span class="text-gray-700">男</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
                   <input
@@ -110,7 +110,7 @@
                     value="F"
                     class="w-4 h-4 text-datawhale-blue border-gray-300 focus:ring-datawhale-blue focus:ring-2"
                   />
-                  <span class="text-gray-700">Female</span>
+                  <span class="text-gray-700">女</span>
                 </label>
                 <label class="flex items-center space-x-2 cursor-pointer">
                   <input
@@ -119,13 +119,13 @@
                     value=""
                     class="w-4 h-4 text-datawhale-blue border-gray-300 focus:ring-datawhale-blue focus:ring-2"
                   />
-                  <span class="text-gray-700">Not specified</span>
+                  <span class="text-gray-700">不填写</span>
                 </label>
               </div>
             </div>
 
             <div>
-              <label class="text-gray-500 text-sm block mb-2">Age</label>
+              <label class="text-gray-500 text-sm block mb-2">年龄</label>
               <input
                 v-model="editForm.age"
                 type="text"
@@ -134,7 +134,7 @@
             </div>
 
             <div>
-              <label class="text-gray-500 text-sm block mb-2">Occupation</label>
+              <label class="text-gray-500 text-sm block mb-2">职业</label>
               <input
                 v-model="editForm.occupation"
                 type="text"
@@ -145,7 +145,7 @@
             <!-- 偏好类型（可编辑） -->
             <div>
               <label class="text-gray-500 text-sm block mb-2">
-                Preferred Genres (for personalized recommendations)
+                偏好类型（用于个性化推荐）
               </label>
               <div class="flex flex-wrap gap-2 bg-datawhale-lightgray p-3 rounded border border-datawhale-gray max-h-40 overflow-y-auto">
                 <button
@@ -164,7 +164,7 @@
                 </button>
               </div>
               <p v-if="editForm.preferred_genres.length > 0" class="text-gray-500 text-xs mt-2">
-                Selected: {{ editForm.preferred_genres.join(', ') }}
+                已选：{{ editForm.preferred_genres.join('、') }}
               </p>
             </div>
 
@@ -174,14 +174,14 @@
                 :disabled="loading"
                 class="px-6 py-2 bg-datawhale-blue text-white font-semibold rounded hover:bg-blue-700 transition-colors disabled:opacity-50"
               >
-                {{ loading ? 'Saving...' : 'Save Changes' }}
+                {{ loading ? '保存中…' : '保存' }}
               </button>
               <button
                 type="button"
                 @click="cancelEditing"
                 class="px-6 py-2 bg-gray-200 text-gray-700 font-semibold rounded hover:bg-gray-300 transition-colors"
               >
-                Cancel
+                取消
               </button>
             </div>
           </form>
@@ -189,8 +189,8 @@
 
         <!-- 常看类型（根据评分历史计算） -->
         <div class="mb-8 pb-8 border-b border-datawhale-gray">
-          <h2 class="text-gray-800 text-2xl font-semibold mb-4">Frequent Genres</h2>
-          <p class="text-gray-400 text-sm mb-3">Genres from movies you've rated (computed automatically)</p>
+          <h2 class="text-gray-800 text-2xl font-semibold mb-4">偏好类目</h2>
+          <p class="text-gray-400 text-sm mb-3">根据你评过分的电影自动统计</p>
           <div v-if="authStore.user?.frequent_genres?.length" class="flex flex-wrap gap-2">
             <span 
               v-for="genre in authStore.user.frequent_genres" 
@@ -200,12 +200,12 @@
               {{ genre }}
             </span>
           </div>
-          <p v-else class="text-gray-500">No rating data yet. Rate some movies!</p>
+          <p v-else class="text-gray-500">还没有评分记录，去给几部电影评分吧！</p>
         </div>
 
         <!-- 最近评分 -->
         <div class="mb-8 pb-8 border-b border-datawhale-gray">
-          <h2 class="text-gray-800 text-2xl font-semibold mb-4">Recent Ratings</h2>
+          <h2 class="text-gray-800 text-2xl font-semibold mb-4">最近评分</h2>
           <div v-if="authStore.user?.recent_ratings?.length" class="space-y-4">
             <div 
               v-for="rating in authStore.user.recent_ratings" 
@@ -228,7 +228,7 @@
                   </div>
                 </div>
                 <p class="text-gray-500 text-xs mt-1">
-                  Rated on {{ new Date(rating.timestamp * 1000).toLocaleDateString() }}
+                  评分于 {{ new Date(rating.timestamp * 1000).toLocaleDateString('zh-CN') }}
                 </p>
               </div>
               <div class="flex items-center">
@@ -238,7 +238,7 @@
               </div>
             </div>
           </div>
-          <p v-else class="text-gray-500">No ratings yet.</p>
+          <p v-else class="text-gray-500">还没有评分。</p>
         </div>
 
         <!-- 退出登录区域 -->
@@ -247,7 +247,7 @@
             @click="handleLogout"
             class="px-6 py-2 border border-gray-300 text-gray-700 font-semibold rounded hover:bg-gray-100 transition-colors"
           >
-            Sign Out
+            退出登录
           </button>
         </div>
       </div>
@@ -262,6 +262,7 @@ import { useAuthStore } from '../stores/auth'
 import axios from 'axios'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const GENDER_LABELS = { M: '男', F: '女' }
 
 const router = useRouter()
 const authStore = useAuthStore()

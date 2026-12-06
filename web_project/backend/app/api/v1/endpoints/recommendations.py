@@ -77,7 +77,8 @@ async def enrich_user_features(
             .limit(50)
             .all()
         )
-        feat_dict["hist_movie_ids"] = [r.movie_id for r in recent_ratings]
+        # 取最近 50 条后反转为时间正序（旧→新），与 Redis history 的存储口径一致
+        feat_dict["hist_movie_ids"] = [r.movie_id for r in reversed(recent_ratings)]
     
     # 如果缺少人口统计信息，则获取
     if not features.gender:

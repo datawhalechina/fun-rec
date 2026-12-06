@@ -1,0 +1,47 @@
+/* Notion-style tinted admonition callout
+ * Editor feedback 0416 (C5/C15/C16): 引出性小例子需要"铺色"样式。
+ * Target: book/.cursor/skills/writing-conventions/SKILL.md W3.
+ */
+
+.page-content div.admonition,
+.page-content .admonition {
+    background-color: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0 4px 4px 0;
+    box-shadow: none;
+    padding: 12px 16px;
+    margin: 1.2em 0;
+}
+
+.page-content div.admonition > p.admonition-title,
+.page-content .admonition > .admonition-title,
+.page-content .admonition > p.first.admonition-title {
+    color: #1976d2;
+    font-weight: 600;
+    font-size: 1em;
+    margin: 0 0 6px 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.page-content .admonition > p:last-child {
+    margin-bottom: 0;
+}
+
+/* 伪代码：铺与代码块相同的浅灰底色，不编公式号（编辑 2026-10-09 #59） */
+.page-content div.pseudocode {
+    background-color: #f0f0f0;
+    border-radius: 3px;
+    padding: 2px 16px;
+    margin: 1em 0;
+    overflow-x: auto;
+}
+
+/* 参考文献按 GB/T 7714—2025 顺序编码制：序号「[1]」在左，条目回行与正文对齐 */
+.page-content div.citation { display: flex; margin-bottom: 0.4em; }
+.page-content div.citation > span.label { flex: 0 0 3em; }
+.page-content div.citation > p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }

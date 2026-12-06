@@ -10,8 +10,9 @@
     from funrec.config.config_fm import CONFIG
     config = CONFIG
 """
-from dataclasses import dataclass
 from typing import Dict, Any
+
+from funrec_core.config import Config
 
 from .config_afm import CONFIG as AFM_CONFIG
 from .config_apg import CONFIG as APG_CONFIG
@@ -47,6 +48,7 @@ from .config_sdm import CONFIG as SDM_CONFIG
 from .config_shared_bottom import CONFIG as SHARED_BOTTOM_CONFIG
 from .config_star import CONFIG as STAR_CONFIG
 from .config_swing import CONFIG as SWING_CONFIG
+from .config_unified_ranking import UNIFIED_RANKING_CONFIGS
 from .config_user_cf import CONFIG as USER_CF_CONFIG
 from .config_wide_deep import CONFIG as WIDE_DEEP_CONFIG
 from .config_xdeepfm import CONFIG as XDEEPFM_CONFIG
@@ -93,6 +95,7 @@ CONFIG_MAPPING: Dict[str, Dict[str, Any]] = {
     "wide_deep": WIDE_DEEP_CONFIG,
     "xdeepfm": XDEEPFM_CONFIG,
     "youtubednn": YOUTUBEDNN_CONFIG,
+    **UNIFIED_RANKING_CONFIGS,
 }
 
 
@@ -114,15 +117,6 @@ def get_config(model_name: str) -> Dict[str, Any]:
         raise KeyError(f"模型 \"{model_name}\" 的配置不存在。可用模型: {available_models}")
     
     return CONFIG_MAPPING[model_name]
-
-@dataclass
-class Config:
-    """配置类，包含所有配置部分。"""
-
-    data: Dict[str, Any]
-    features: Dict[str, Any]
-    training: Dict[str, Any]
-    evaluation: Dict[str, Any]
 
 def load_config(model_name: str) -> Config:
     """

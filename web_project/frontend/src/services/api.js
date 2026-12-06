@@ -140,6 +140,20 @@ export const searchApi = {
   }
 }
 
+// 数据集设定（首页各行、类型表、是否有 IMDb 信息），整个页面只取一次
+let datasetPromise = null
+export const getDatasetProfile = () => {
+  if (!datasetPromise) {
+    datasetPromise = api.get('/dataset')
+      .then(response => response.data)
+      .catch(error => {
+        datasetPromise = null
+        throw error
+      })
+  }
+  return datasetPromise
+}
+
 // 获取海报 URL 的工具函数
 export const getPosterUrl = (movieId) => {
   return `${API_BASE_URL}/api/posters/${movieId}.png`

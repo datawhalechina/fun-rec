@@ -31,14 +31,14 @@
     <!-- 登录提示或加载状态 -->
     <div class="text-sm">
       <p v-if="!isAuthenticated" class="text-gray-500">
-        <router-link to="/auth" class="text-datawhale-blue hover:underline">Sign in</router-link> to rate this movie
+        <router-link to="/auth" class="text-datawhale-blue hover:underline">登录</router-link>后即可评分
       </p>
-      <p v-else-if="loading" class="text-gray-500">Saving...</p>
+      <p v-else-if="loading" class="text-gray-500">保存中…</p>
       <p v-else-if="userRating" class="text-gray-500">
-        Your rating • 
-        <button @click="handleRemove" class="text-datawhale-blue hover:underline ml-1">Remove</button>
+        你的评分 · 
+        <button @click="handleRemove" class="text-datawhale-blue hover:underline ml-1">删除</button>
       </p>
-      <p v-else class="text-gray-500">Click to rate</p>
+      <p v-else class="text-gray-500">点击星星评分</p>
     </div>
 
     <!-- 错误信息 -->
@@ -98,7 +98,7 @@ const handleRate = async (rating) => {
     emit('rated', rating)
   } catch (err) {
     console.error('Failed to rate:', err)
-    error.value = 'Failed to save rating. Please try again.'
+    error.value = '评分保存失败，请重试。'
   } finally {
     loading.value = false
   }
@@ -116,7 +116,7 @@ const handleRemove = async () => {
     emit('removed')
   } catch (err) {
     console.error('Failed to remove rating:', err)
-    error.value = 'Failed to remove rating. Please try again.'
+    error.value = '评分删除失败，请重试。'
   } finally {
     loading.value = false
   }
