@@ -2,20 +2,22 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="593.475302pt" height="224.324914pt" viewBox="0 0 593.475302 224.324914" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-08T17:21:47.874869</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
+<metadata id="funrec-metadata">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#">
+    <cc:Work rdf:about="">
+      <dc:format>image/svg+xml</dc:format>
+      <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+      <dc:creator>
+        <cc:Agent>
+          <dc:title>Bo Kang (https://bokang.io)</dc:title>
+        </cc:Agent>
+      </dc:creator>
+      <dc:source>FunRec (https://datawhalechina.github.io/fun-rec/)</dc:source>
+      <dc:rights>Copyright (c) Bo Kang. Licensed under CC BY-NC-SA 4.0.</dc:rights>
+      <cc:license rdf:resource="https://creativecommons.org/licenses/by-nc-sa/4.0/"/>
+    </cc:Work>
   </rdf:RDF>
- </metadata>
+</metadata>
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>

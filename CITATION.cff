@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this book, its code, or its figures, please cite it as below."
+title: "Deep Recommendation Algorithms in Practice: From Cascade Architecture to Generative Paradigm"
+authors:
+  - family-names: "Luo"
+    given-names: "Ruyi"
+  - family-names: "Kang"
+    given-names: "Bo"
+    website: "https://bokang.io"
+repository-code: "https://github.com/datawhalechina/fun-rec"
+url: "https://datawhalechina.github.io/fun-rec/"
+license: "CC-BY-NC-SA-4.0"
+preferred-citation:
+  type: book
+  title: "Deep Recommendation Algorithms in Practice: From Cascade Architecture to Generative Paradigm"
+  authors:
+    - family-names: "Luo"
+      given-names: "Ruyi"
+    - family-names: "Kang"
+      given-names: "Bo"
+      website: "https://bokang.io"
+  year: 2026
+  url: "https://datawhalechina.github.io/fun-rec/"

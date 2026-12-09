@@ -16,24 +16,24 @@ This book traces recommendation systems from cascade architectures to generative
 
 ## 📖 Table of Contents
 
-Front matter: [Preface](https://datawhalechina.github.io/fun-rec/chapter_preface/index.html) · [Notation](https://datawhalechina.github.io/fun-rec/chapter_notation/index.html) · [Introduction: What Is a Recommendation System?](https://datawhalechina.github.io/fun-rec/chapter_0_introduction/index.html)
+Front matter: [Preface](book/chapter_preface/index.md) · [Notation](book/chapter_notation/index.md) · [Introduction: What Is a Recommendation System?](book/chapter_0_introduction/index.md)
 
 **Cascade architecture (Chapters 1–3)**
 
-- **[1. Fast Candidate Retrieval](https://datawhalechina.github.io/fun-rec/chapter_1_retrieval/index.html)**: collaborative filtering, I2I retrieval, two-tower models, sequential retrieval, and streaming-index retrieval.
-- **[2. Precise Preference Prediction](https://datawhalechina.github.io/fun-rec/chapter_2_ranking/index.html)**: memorization and generalization, feature crossing, sequence modeling, multi-objective modeling, and multi-scenario modeling.
-- **[3. Re-ranking and Diversity Modeling](https://datawhalechina.github.io/fun-rec/chapter_3_rerank/index.html)**: greedy and personalized re-ranking strategies.
+- **[1. Fast Candidate Retrieval](book/chapter_1_retrieval/index.md)**: collaborative filtering, I2I retrieval, two-tower models, sequential retrieval, and streaming-index retrieval.
+- **[2. Precise Preference Prediction](book/chapter_2_ranking/index.md)**: memorization and generalization, feature crossing, sequence modeling, multi-objective modeling, and multi-scenario modeling.
+- **[3. Re-ranking and Diversity Modeling](book/chapter_3_rerank/index.md)**: greedy and personalized re-ranking strategies.
 
 **Generative approaches and architecture evolution (Chapters 4–7)**
 
-- **[4. Foundations of Generative Recommendation](https://datawhalechina.github.io/fun-rec/chapter_4_gr_basic/index.html)**: the evolution of recommendation paradigms and item tokenization.
-- **[5. Evolution of Feature-Crossing Architectures](https://datawhalechina.github.io/fun-rec/chapter_5_feature_crossing/index.html)**: RankMixer, TokenMixer-Large, UG-Sep, and UniMixer.
-- **[6. Unified Sequence and Feature Modeling](https://datawhalechina.github.io/fun-rec/chapter_6_unified_modeling/index.html)**: user-level sequence modeling, OneTrans, MixFormer, HyFormer, and Kunlun.
-- **[7. From End-to-End Generation to Reasoning](https://datawhalechina.github.io/fun-rec/chapter_7_gr_e2e/index.html)**: OneRec, OneSug and OneSearch, and OneReason.
+- **[4. Foundations of Generative Recommendation](book/chapter_4_gr_basic/index.md)**: the evolution of recommendation paradigms and item tokenization.
+- **[5. Evolution of Feature-Crossing Architectures](book/chapter_5_feature_crossing/index.md)**: RankMixer, TokenMixer-Large, UG-Sep, and UniMixer.
+- **[6. Unified Sequence and Feature Modeling](book/chapter_6_unified_modeling/index.md)**: user-level sequence modeling, OneTrans, MixFormer, HyFormer, and Kunlun.
+- **[7. From End-to-End Generation to Reasoning](book/chapter_7_gr_e2e/index.md)**: OneRec, OneSug and OneSearch, and OneReason.
 
 **System project**
 
-- **[8. Building a Production-Grade Recommendation System](https://datawhalechina.github.io/fun-rec/chapter_9_projects/index.html)**: project goals, system architecture, offline and online pipelines, frontend interaction, deployment, and operations.
+- **[8. Building a Production-Grade Recommendation System](book/chapter_9_projects/index.md)**: project goals, system architecture, offline and online pipelines, frontend interaction, deployment, and operations.
 
 We also establish a **FunRec learning community (WeChat group + knowledge planet)**, where the WeChat group is convenient for daily communication and discussion, and the knowledge planet is convenient for content retention. Some early recorded videos related to technology are also on Bilibili [All technical sharing content is on Bilibili](https://space.bilibili.com/431850986/channel/collectiondetail?sid=339597). Since the WeChat group's QR code is only valid for 7 days, just add the following WeChat Code, with remark: **Fun-Rec**, you will be added into a Fun-Rec discussion group. If you think the WeChat group is too noisy, it is recommended to add the knowledge planet directly!
 
@@ -72,6 +72,27 @@ Special thanks to [kenken-xr](https://github.com/kenken-xr)、[swallown1](https:
 </div>
 
 Datawhale, a learning community focused on the field of AI. Our mission is for the learner, and grow together with learners. Currently, there are thousands of people have joined the learning community, and we have organized learning in various fields such as machine learning, deep learning, data analysis, data mining, web crawling, programming, statistics, MySQL, and data competitions. You can join us by searching for the Datawhale Official Account on WeChat.
+
+
+## Citation
+
+If you use the content, code, or figures from this book in your articles, slides, courses, or projects, please attribute the source under CC BY-NC-SA 4.0, for example:
+
+> Source: Ruyi Luo and Bo Kang, *Deep Recommendation Algorithms in Practice: From Cascade Architecture to Generative Paradigm*, https://datawhalechina.github.io/fun-rec/ (CC BY-NC-SA 4.0).
+
+For commercial use or republication, please contact the authors in advance for permission.
+
+For academic papers or technical reports, you can cite this work using the following BibTeX entry:
+
+```bibtex
+@book{luo2026funrec,
+  title  = {Deep Recommendation Algorithms in Practice: From Cascade Architecture to Generative Paradigm},
+  author = {Luo, Ruyi and Kang, Bo},
+  year   = {2026},
+  url    = {https://datawhalechina.github.io/fun-rec/},
+  note   = {Datawhale Open-Source Book}
+}
+```
 
 
 ## LICENSE
