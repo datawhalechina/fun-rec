@@ -42,9 +42,23 @@
 ## 本地运行
 ### 1. 下载数据[funrec-movielens-1m.zip](https://funrec-datasets.s3.eu-west-3.amazonaws.com/funrec-movielens-1m.zip)并且解压，记录数据绝对路径
 
-### 2. 复制.env.example为.env，并设置数据绝对路径`FUNREC_RAW_DATA_PATH`为第一步记录的数据绝对路径。`FUNREC_PROCESSED_DATA_PATH`为处理后的数据的缓存**绝对路径**，自由设置。
+### 2. 配置数据目录
 
-### 3. 运行infra
+在 `web_project` 下将 `.env.example` 复制为 `.env`，按运行离线流水线的系统填写绝对路径：
+
+- `FUNREC_RAW_DATA_PATH` 指向包含 `users.pkl`、`movies.pkl` 和 `ratings.pkl` 的目录。
+- `FUNREC_PROCESSED_DATA_PATH` 指向处理结果的缓存目录。使用默认 Compose 配置时，请设为仓库根目录下的 `tmp`，这样后端可通过 `/app/tmp` 读取部署的模型。
+
+例如，原始数据位于 `C:\data\ml-1m` 时，可按下表配置。请替换为你的实际路径，并在同一系统中执行 Compose 和离线命令。
+
+| 终端 | `FUNREC_RAW_DATA_PATH` | `FUNREC_PROCESSED_DATA_PATH` |
+| --- | --- | --- |
+| Windows PowerShell | `C:/data/ml-1m` | `C:/work/fun-rec/tmp` |
+| WSL2 | `/mnt/c/data/ml-1m` | `/home/alice/fun-rec/tmp` |
+
+在 WSL2 中建议将仓库放在 Linux 文件系统中（如 `/home/alice/fun-rec`），在该仓库内单独同步依赖。原始数据可从 `/mnt/c` 读取。若挂载盘不允许修改文件时间戳，部署时向该盘复制模型文件可能会报 `PermissionError`。
+
+### 3. 在 `web_project` 目录启动服务
 ```bash
 docker compose up --build
 ```
@@ -56,10 +70,12 @@ docker compose up --build
 cd backend
 ```
 
-* 同步依赖（需要 Python 3.11，因为 TensorFlow 2.15 仅支持该版本）
+* 同步依赖（项目要求 Python 3.11）
 ```bash
 uv sync --python 3.11
 ```
+
+只验证离线流水线时，确认 Redis 已启动后可直接跳到[运行离线流水线](#运行离线流水线)。
 
 * 加载数据到数据库
 ```bash
@@ -85,11 +101,24 @@ make index-movies-to-elasticsearch
 3. 批量写入 Elasticsearch（含标题、类型、年份、评分等字段）
 4. 完成后即可使用前端搜索功能
 
-* 运行离线 pipeline（特征处理、模型训练、部署上线）
+#### 运行离线流水线
+
+`docker compose up` 启动服务后，离线脚本仍在当前终端运行。在 `web_project/backend` 目录选择下方命令。请保留仓库的 `src/` 目录，训练会从中导入 `funrec` 和 `funrec_core`。
+
+> 这两种命令都会清空 `REDIS_URL` 指定的 Redis 数据库（默认 `redis://localhost:6379/0`）。请先确认它是本项目专用的测试库。
+
+Linux、macOS 或 WSL2（需安装 `make`）：
 ```bash
 make run-offline-pipeline
 ```
-此命令会按顺序执行以下步骤：
+
+Windows x64（PowerShell）：
+```powershell
+$env:PYTHONUTF8 = "1"
+uv run python -m offline.pipeline --steps all --flush-redis
+```
+
+流水线会按顺序执行以下步骤：
 
 | 步骤 | 说明 | 代码 |
 |------|------|------|
